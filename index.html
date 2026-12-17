@@ -114,6 +114,7 @@ h2.sec{font-size:clamp(24px,3vw,32px);font-weight:800;margin:clamp(26px,4vw,44px
       <a href="#home" data-v="home">總覽</a>
       <a href="#notes" data-v="notes">互動複習</a>
       <a href="#quiz" data-v="quiz">是非題</a>
+      <a href="#mc" data-v="mc">選擇題</a>
       <a href="#midterm" data-v="midterm">期中考詳解</a>
     </nav>
   </div>
@@ -125,7 +126,7 @@ h2.sec{font-size:clamp(24px,3vw,32px);font-weight:800;margin:clamp(26px,4vw,44px
     <div class="hero">
       <div>
         <div class="big" id="hPct">0%</div>
-        <p class="lead" id="hLead">CH6–CH9 的整體學習進度。互動複習算「已讀的單元」，是非題算「答對過的題目」，期中考算「標記已會的配分」，三者各占三分之一。</p>
+        <p class="lead" id="hLead">CH6–CH9 的整體學習進度。互動複習算「已讀的單元」，是非題算「答對過的題目」，選擇題算「答對過的題目」，期中考算「標記已會的配分」，四者各占四分之一。</p>
       </div>
       <div class="mods" id="mods"></div>
     </div>
@@ -157,6 +158,7 @@ h2.sec{font-size:clamp(24px,3vw,32px);font-weight:800;margin:clamp(26px,4vw,44px
 
 <section class="view" id="v-notes" hidden><iframe class="frame" id="fNotes" title="互動複習" sandbox="allow-scripts allow-forms" data-src="notes.html"></iframe></section>
 <section class="view" id="v-quiz" hidden><iframe class="frame" id="fQuiz" title="是非題測驗" sandbox="allow-scripts allow-forms" data-src="tf.html"></iframe></section>
+<section class="view" id="v-mc" hidden><iframe class="frame" id="fMc" title="選擇題" sandbox="allow-scripts allow-forms" data-src="mc.html"></iframe></section>
 
 <section class="view" id="v-midterm" hidden>
 <div class="wrap band">
@@ -302,7 +304,7 @@ h2.sec{font-size:clamp(24px,3vw,32px);font-weight:800;margin:clamp(26px,4vw,44px
 </section>
 </main>
 
-<script type="application/json" id="meta">{"tf": {"CH6": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17", "Q18", "Q19", "Q20", "Q21", "Q22", "Q23", "Q24", "Q25", "Q26", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32", "Q33", "Q34", "Q35", "Q36", "Q37", "Q38", "Q39", "Q40", "Q41", "Q42", "Q43", "Q44", "Q45", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S31", "S32", "S33", "S34", "S44", "S45"], "CH7": ["Q46", "Q47", "Q48", "Q49", "Q50", "Q51", "Q52", "Q53", "Q54", "Q55", "Q56", "Q57", "Q58", "Q59", "Q60", "Q61", "Q62", "Q63", "Q64", "Q65", "Q66", "Q67", "Q68", "Q69", "Q70", "Q71", "Q72", "Q73", "Q74", "Q75", "Q76", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S35", "S36", "S37", "S38", "S42", "S43"], "CH8": ["Q77", "Q78", "Q79", "Q80", "Q81", "Q82", "Q83", "Q84", "Q85", "Q86", "Q87", "Q88", "Q89", "Q90", "Q91", "Q92", "Q93", "Q94", "Q95", "Q96", "S19", "S20", "S21", "S22", "S23", "S24", "S39", "S40", "S48"], "CH9": ["Q97", "Q98", "Q99", "Q100", "Q101", "Q102", "Q103", "Q104", "Q105", "Q106", "Q107", "Q108", "Q109", "Q110", "Q111", "Q112", "S25", "S26", "S27", "S28", "S29", "S30", "S41", "S46", "S47"], "MIX": ["Q113", "Q114", "Q115", "Q116", "Q117", "Q118", "Q119"]}, "notes": [["CH6-0", "膜的分類與合成膜"], ["CH6-1", "滲透 vs 逆滲透"], ["CH6-2", "壓力對通量的影響"], ["CH6-3", "透析的三段串聯阻力"], ["CH6-4", "例題 2：比通量的溫度校正"], ["CH6-5", "例題 3–5：滲透壓、截留率、回收率"], ["CH6-6", "例題 1：產水 75,700 m³/d 的 MF/UF 廠要幾架、幾個模組？"], ["CH6-7", "積垢機制與反洗"], ["CH6-8", "滲透蒸發與膜蒸餾"], ["CH6-A1", "各膜程序總比較"], ["CH6-A2", "UF：濃度極化與凝膠層"], ["CH6-A3", "RO：擴散型模型與完全混合模型"], ["CH7-9", "電混凝＋電浮除"], ["CH7-10", "DLVO：能障決定凝不凝"], ["CH7-11", "浮除理論：接觸角"], ["CH7-12", "電透析：離子交換膜讓離子選邊站"], ["CH7-13", "極限電流：膜面濃度降到 0 的那一刻"], ["CH7-14", "電容去離子：CDI vs MCDI"], ["CH7-15", "練習：法拉第定律（自出數字）"], ["CH7-16", "電浮除：電極反應與參數"], ["CH7-A1", "電極反應總整理"], ["CH7-A2", "DLVO 曲線與臨界粒徑怎麼讀"], ["CH7-A3", "電透析槽與極限電流三區"], ["CH7-A4", "電容、電雙層與儲能材料"], ["CH8-17", "槓桿法則（例題 2）"], ["CH8-18", "苯甲酸的分配比 D（例題 1）"], ["CH8-19", "單段平衡級與程序開發"], ["CH8-20", "例題 4：用己烷浸出大豆油"], ["CH8-21", "浸出速率"], ["CH8-22", "例題 3：丙酮從水轉移到苯"], ["CH8-23", "浸出劑速查"], ["CH8-A1", "平衡圖怎麼讀"], ["CH8-A2", "苯甲酸平衡式（例題 1 的式子）"], ["CH9-24", "成核與成長"], ["CH9-25", "MSMPR 粒徑分布"], ["CH9-26", "Miller 指數（例題 2）"], ["CH9-27", "例題 1：Na₂CO₃·10H₂O 結晶產率"], ["CH9-28", "成長速率：兩步串聯"], ["CH9-A1", "粒徑分布圖與族群密度"], ["CH9-A2", "堆積單元與晶體對稱性"]]}</script>
+<script type="application/json" id="meta">{"mc": {"CH6": ["M6-01", "M6-02", "M6-03", "M6-04", "M6-05", "M6-06", "M6-07", "M6-08", "M6-09", "M6-10", "M6-11", "M6-12", "M6-13", "M6-14", "M6-15", "M6-16", "M6-17", "M6-18", "M6-19", "M6-20", "M6-21", "M6-22", "M6-23", "M6-24", "M6-25", "M6-26", "M6-27", "M6-28", "M6-29", "M6-30", "M6-31", "M6-32", "M6-33", "M6-34", "M6-35", "M6-36", "M6-37", "M6-38", "M6-39", "M6-40", "M6-41", "M6-42", "M6-43", "M6-44", "M6-45", "M6-46", "M6-47", "M6-48", "M6-49", "M6-50", "M6-51", "M6-52", "M6-53", "M6-54", "M6-55", "M6-56", "M6-57", "M6-58", "M6-59", "M6-60", "M6-61"], "CH7": ["M7-01", "M7-02", "M7-03", "M7-04", "M7-05", "M7-06", "M7-07", "M7-08", "M7-09", "M7-10", "M7-11", "M7-12", "M7-13", "M7-14", "M7-15", "M7-16", "M7-17", "M7-18", "M7-19", "M7-20", "M7-21", "M7-22", "M7-23", "M7-24", "M7-25", "M7-26", "M7-27", "M7-28", "M7-29", "M7-30", "M7-31", "M7-32", "M7-33", "M7-34", "M7-35", "M7-36", "M7-37", "M7-38", "M7-39", "M7-40", "M7-41", "M7-42", "M7-43", "M7-44", "M7-45", "M7-46", "M7-47"], "CH8": ["M8-01", "M8-02", "M8-03", "M8-04", "M8-05", "M8-06", "M8-07", "M8-08", "M8-09", "M8-10", "M8-11", "M8-12", "M8-13", "M8-14", "M8-15", "M8-16", "M8-17", "M8-18", "M8-19", "M8-20", "M8-21", "M8-22", "M8-23", "M8-24", "M8-25", "M8-26", "M8-27", "M8-28"], "CH9": ["M9-01", "M9-02", "M9-03", "M9-04", "M9-05", "M9-06", "M9-07", "M9-08", "M9-09", "M9-10", "M9-11", "M9-12", "M9-13", "M9-14", "M9-15", "M9-16", "M9-17", "M9-18", "M9-19", "M9-20", "M9-21", "M9-22", "M9-23", "M9-24", "M9-25", "M9-26", "M9-27", "M9-28", "M9-29", "M9-30"], "MIX": ["MX-01", "MX-02", "MX-03", "MX-04", "MX-05", "MX-06"]}, "tf": {"CH6": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17", "Q18", "Q19", "Q20", "Q21", "Q22", "Q23", "Q24", "Q25", "Q26", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32", "Q33", "Q34", "Q35", "Q36", "Q37", "Q38", "Q39", "Q40", "Q41", "Q42", "Q43", "Q44", "Q45", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S31", "S32", "S33", "S34", "S44", "S45"], "CH7": ["Q46", "Q47", "Q48", "Q49", "Q50", "Q51", "Q52", "Q53", "Q54", "Q55", "Q56", "Q57", "Q58", "Q59", "Q60", "Q61", "Q62", "Q63", "Q64", "Q65", "Q66", "Q67", "Q68", "Q69", "Q70", "Q71", "Q72", "Q73", "Q74", "Q75", "Q76", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S35", "S36", "S37", "S38", "S42", "S43"], "CH8": ["Q77", "Q78", "Q79", "Q80", "Q81", "Q82", "Q83", "Q84", "Q85", "Q86", "Q87", "Q88", "Q89", "Q90", "Q91", "Q92", "Q93", "Q94", "Q95", "Q96", "S19", "S20", "S21", "S22", "S23", "S24", "S39", "S40", "S48"], "CH9": ["Q97", "Q98", "Q99", "Q100", "Q101", "Q102", "Q103", "Q104", "Q105", "Q106", "Q107", "Q108", "Q109", "Q110", "Q111", "Q112", "S25", "S26", "S27", "S28", "S29", "S30", "S41", "S46", "S47"], "MIX": ["Q113", "Q114", "Q115", "Q116", "Q117", "Q118", "Q119"]}, "notes": [["CH6-0", "膜的分類與合成膜"], ["CH6-1", "滲透 vs 逆滲透"], ["CH6-2", "壓力對通量的影響"], ["CH6-3", "透析的三段串聯阻力"], ["CH6-4", "例題 2：比通量的溫度校正"], ["CH6-5", "例題 3–5：滲透壓、截留率、回收率"], ["CH6-6", "例題 1：產水 75,700 m³/d 的 MF/UF 廠要幾架、幾個模組？"], ["CH6-7", "積垢機制與反洗"], ["CH6-8", "滲透蒸發與膜蒸餾"], ["CH6-A1", "各膜程序總比較"], ["CH6-A2", "UF：濃度極化與凝膠層"], ["CH6-A3", "RO：擴散型模型與完全混合模型"], ["CH7-9", "電混凝＋電浮除"], ["CH7-10", "DLVO：能障決定凝不凝"], ["CH7-11", "浮除理論：接觸角"], ["CH7-12", "電透析：離子交換膜讓離子選邊站"], ["CH7-13", "極限電流：膜面濃度降到 0 的那一刻"], ["CH7-14", "電容去離子：CDI vs MCDI"], ["CH7-15", "練習：法拉第定律（自出數字）"], ["CH7-16", "電浮除：電極反應與參數"], ["CH7-A1", "電極反應總整理"], ["CH7-A2", "DLVO 曲線與臨界粒徑怎麼讀"], ["CH7-A3", "電透析槽與極限電流三區"], ["CH7-A4", "電容、電雙層與儲能材料"], ["CH8-17", "槓桿法則（例題 2）"], ["CH8-18", "苯甲酸的分配比 D（例題 1）"], ["CH8-19", "單段平衡級與程序開發"], ["CH8-20", "例題 4：用己烷浸出大豆油"], ["CH8-21", "浸出速率"], ["CH8-22", "例題 3：丙酮從水轉移到苯"], ["CH8-23", "浸出劑速查"], ["CH8-A1", "平衡圖怎麼讀"], ["CH8-A2", "苯甲酸平衡式（例題 1 的式子）"], ["CH9-24", "成核與成長"], ["CH9-25", "MSMPR 粒徑分布"], ["CH9-26", "Miller 指數（例題 2）"], ["CH9-27", "例題 1：Na₂CO₃·10H₂O 結晶產率"], ["CH9-28", "成長速率：兩步串聯"], ["CH9-A1", "粒徑分布圖與族群密度"], ["CH9-A2", "堆積單元與晶體對稱性"]]}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -312,17 +314,18 @@ const META = JSON.parse($('meta').textContent);
 const CHS = [['CH6', '薄膜分離', '--c6'], ['CH7', '電化學分離', '--c7'], ['CH8', '萃取', '--c8'], ['CH9', '結晶', '--c9']];
 const NOTES = META.notes, TF = META.tf;
 const TF_ALL = Object.values(TF).flat();
+const MC = META.mc, MC_ALL = Object.values(MC).flat();
 const MID_PTS = { 1: 20, 2: 15, 3: 20, 4: 10, 5: 10, 6: 20, 7: 30 }, MID_TOT = 125;
 const KEY = 'sepApp.v1';
 
 /* ---------- state: each entry [value, time]; later time wins when merging ---------- */
-const blank = () => ({ seen: {}, tf: {}, ok: {}, mid: {}, wrong: { list: [], t: 0 }, reset: 0 });
+const blank = () => ({ seen: {}, tf: {}, ok: {}, mid: {}, mc: {}, mcOk: {}, wrong: { list: [], t: 0 }, reset: 0 });
 let S = blank();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.seen) S = Object.assign(blank(), s); } catch (e) {}
 const merge = (a, b) => {
   const r = blank(); r.reset = Math.max(a.reset || 0, b.reset || 0);
-  for (const f of ['seen', 'tf', 'mid']) for (const src of [a[f] || {}, b[f] || {}]) for (const [k, v] of Object.entries(src)) if (v[1] > r.reset && (!r[f][k] || v[1] > r[f][k][1])) r[f][k] = v;
-  for (const src of [a.ok || {}, b.ok || {}]) for (const [k, t] of Object.entries(src)) if (t > r.reset && (!r.ok[k] || t < r.ok[k])) r.ok[k] = t;
+  for (const f of ['seen', 'tf', 'mid', 'mc']) for (const src of [a[f] || {}, b[f] || {}]) for (const [k, v] of Object.entries(src)) if (v[1] > r.reset && (!r[f][k] || v[1] > r[f][k][1])) r[f][k] = v;
+  for (const g of ['ok', 'mcOk']) for (const src of [a[g] || {}, b[g] || {}]) for (const [k, t] of Object.entries(src)) if (t > r.reset && (!r[g][k] || t < r[g][k])) r[g][k] = t;
   const w = [a.wrong, b.wrong].filter(x => x && x.t > r.reset).sort((x, y) => y.t - x.t)[0]; if (w) r.wrong = w;
   return r;
 };
@@ -339,27 +342,31 @@ function calc() {
   const nSeen = NOTES.filter(([k]) => seen.has(k)).length;
   const nOk = TF_ALL.filter(id => ok.has(id)).length, nAns = TF_ALL.filter(id => ans.has(id)).length;
   const midDone = on(S.mid), pts = midDone.reduce((s, n) => s + (MID_PTS[n] || 0), 0);
-  const p = [nSeen / NOTES.length, nOk / TF_ALL.length, pts / MID_TOT];
+  const mok = new Set(Object.keys(S.mcOk || {})), nMc = MC_ALL.filter(id => mok.has(id)).length, nMcAns = MC_ALL.filter(id => (S.mc || {})[id]).length;
+  const p = [nSeen / NOTES.length, nOk / TF_ALL.length, pts / MID_TOT, nMc / MC_ALL.length];
   const ch = CHS.map(([c]) => { const u = NOTES.filter(([k]) => k.startsWith(c + '-')), q = TF[c] || [];
-    return { u: u.length, us: u.filter(([k]) => seen.has(k)).length, q: q.length, qo: q.filter(id => ok.has(id)).length }; });
-  return { nSeen, nOk, nAns, pts, midDone, p, all: (p[0] + p[1] + p[2]) / 3, ch, seen };
+    const mq = MC[c] || [];
+    return { u: u.length, us: u.filter(([k]) => seen.has(k)).length, q: q.length, qo: q.filter(id => ok.has(id)).length, m: mq.length, mo: mq.filter(id => mok.has(id)).length }; });
+  return { nSeen, nOk, nAns, pts, midDone, nMc, nMcAns, p, all: (p[0] + p[1] + p[2] + p[3]) / 4, ch, seen };
 }
 const pc = x => Math.round(x * 100) + '%';
 function render() {
   const c = calc();
   $('gPct').textContent = pc(c.all); $('hPct').textContent = pc(c.all);
-  const segs = [['#3cc7bf', c.p[0]], ['#89a5ff', c.p[1]], ['#ffd166', c.p[2]]];
-  $('gBar').innerHTML = segs.map(([col, v]) => `<i style="width:${v / 3 * 100}%;background:${col}"></i>`).join('');
-  $('gSub').innerHTML = `<span style="--d:#3cc7bf">講義已讀 ${c.nSeen}/${NOTES.length}</span><span style="--d:#89a5ff">是非題答對 ${c.nOk}/${TF_ALL.length}</span><span style="--d:#ffd166">期中考已會 ${c.pts}/${MID_TOT} 分</span>`;
+  const segs = [['#3cc7bf', c.p[0]], ['#89a5ff', c.p[1]], ['#ffd166', c.p[2]], ['#c2a0ff', c.p[3]]];
+  $('gBar').innerHTML = segs.map(([col, v]) => `<i style="width:${v / 4 * 100}%;background:${col}"></i>`).join('');
+  $('gSub').innerHTML = `<span style="--d:#3cc7bf">講義已讀 ${c.nSeen}/${NOTES.length}</span><span style="--d:#89a5ff">是非題答對 ${c.nOk}/${TF_ALL.length}</span><span style="--d:#ffd166">期中考已會 ${c.pts}/${MID_TOT} 分</span><span style="--d:#c2a0ff">選擇題答對 ${c.nMc}/${MC_ALL.length}</span>`;
   const mods = [
     ['互動複習', `已讀 ${c.nSeen} / ${NOTES.length} 個單元。單元停在畫面上 8 秒會自動記為已讀，也可以手動按「標記為已讀」。`, c.p[0], '--c6', 'notes'],
     ['是非題', `答對過 ${c.nOk} / ${TF_ALL.length} 題，已作答 ${c.nAns} 題，錯題本 ${S.wrong.list.length} 題。`, c.p[1], '--c7', 'quiz'],
+    ['選擇題', `答對過 ${c.nMc} / ${MC_ALL.length} 題，已作答 ${c.nMcAns} 題。`, c.p[3], '--c9', 'mc'],
     ['期中考詳解', `已會 ${c.midDone.length} / 7 題，共 ${c.pts} / ${MID_TOT} 分。`, c.p[2], '--ok', 'midterm']];
   $('mods').innerHTML = mods.map(([t, d, v, k, go]) => `<div class="mod" style="--k:var(${k})"><div><h3>${t}　${pc(v)}</h3><p>${d}</p></div><button data-go="${go}">${v ? '繼續' : '開始'}</button><span class="tr"><i style="width:${v * 100}%"></i></span></div>`).join('');
-  $('chs').innerHTML = CHS.map(([id, nm, k], i) => { const x = c.ch[i], tot = (x.us + x.qo) / (x.u + x.q);
+  $('chs').innerHTML = CHS.map(([id, nm, k], i) => { const x = c.ch[i], tot = (x.us + x.qo + x.mo) / (x.u + x.q + x.m);
     return `<div class="chb" style="--k:var(${k})"><h3>${id} ${nm}　${pc(tot)}</h3>
       <div class="row"><span>講義</span><span class="tr"><i style="width:${x.us / x.u * 100}%"></i></span><span>${x.us}/${x.u}</span></div>
       <div class="row"><span>是非題答對</span><span class="tr"><i style="width:${x.qo / x.q * 100}%"></i></span><span>${x.qo}/${x.q}</span></div>
+      <div class="row"><span>選擇題答對</span><span class="tr"><i style="width:${x.m ? x.mo / x.m * 100 : 0}%"></i></span><span>${x.mo}/${x.m}</span></div>
       <button data-goch="${id.toLowerCase()}" style="justify-self:start;min-height:38px">讀 ${id}</button></div>`; }).join('');
   const nx = NOTES.filter(([k]) => !c.seen.has(k)).slice(0, 4);
   $('next').innerHTML = nx.length ? nx.map(([k, t]) => { const ch = CHS.find(x => k.startsWith(x[0] + '-'));
@@ -371,7 +378,8 @@ function render() {
 }
 
 /* ---------- frames ---------- */
-const F = { notes: $('fNotes'), quiz: $('fQuiz') };
+const F = { notes: $('fNotes'), quiz: $('fQuiz'), mc: $('fMc') };
+const mcInit = () => ({ kind: 'init', ok: Object.keys(S.mcOk || {}), last: Object.fromEntries(Object.entries(S.mc || {}).map(([k, v]) => [k, !!v[0]])) });
 let pending = null;
 const post = (f, m) => { try { f.contentWindow.postMessage(Object.assign({ __sep: 1 }, m), '*'); } catch (e) {} };
 const theme = () => document.documentElement.getAttribute('data-theme') || '';
@@ -384,21 +392,23 @@ addEventListener('message', e => {
     post(f, { kind: 'theme', v: theme() });
     if (m.page === 'notes') { post(f, { kind: 'init', seen: on(S.seen) }); if (pending) { post(f, pending); pending = null; } }
     if (m.page === 'tf') post(f, { kind: 'init', store: { wrong: S.wrong.list.slice() } });
+    if (m.page === 'mc') post(f, mcInit());
   } else if (m.kind === 'seen' && typeof m.k === 'string') { S.seen[m.k] = [!!m.v, t]; save(); render(); }
   else if (m.kind === 'tf' && typeof m.id === 'string') { S.tf[m.id] = [!!m.ok, t]; if (m.ok && !S.ok[m.id]) S.ok[m.id] = t; save(); render(); }
+  else if (m.kind === 'mc' && typeof m.id === 'string') { S.mc[m.id] = [!!m.ok, t]; if (m.ok && !S.mcOk[m.id]) S.mcOk[m.id] = t; save(); render(); }
   else if (m.kind === 'store' && m.store && Array.isArray(m.store.wrong)) { S.wrong = { list: m.store.wrong.filter(x => typeof x === 'string'), t }; save(); render(); }
 });
 new MutationObserver(() => Object.values(F).forEach(f => f.src && post(f, { kind: 'theme', v: theme() }))).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 const goNotes = msg => { location.hash = 'notes'; view(); if (F.notes.dataset.ready) setTimeout(() => post(F.notes, msg), 60); else pending = msg; };
 
 /* ---------- views ---------- */
-const VIEWS = ['home', 'notes', 'quiz', 'midterm'];
+const VIEWS = ['home', 'notes', 'quiz', 'mc', 'midterm'];
 function view() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   load(v); if (v === 'midterm') typesetMid();
-  if (v !== 'notes' && v !== 'quiz') scrollTo(0, 0);
+  if (v !== 'notes' && v !== 'quiz' && v !== 'mc') scrollTo(0, 0);
 }
 addEventListener('hashchange', view);
 const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', $('hdr').offsetHeight + 'px')); ro.observe($('hdr'));
@@ -445,7 +455,7 @@ window.sepSync = {
     S = merge(S, data);
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     render();
-    Object.values(F).forEach(f => { if (f.dataset.ready) post(f, f === F.quiz ? { kind: 'init', store: { wrong: S.wrong.list.slice() } } : { kind: 'init', seen: on(S.seen) }); });
+    Object.values(F).forEach(f => { if (f.dataset.ready) post(f, f === F.quiz ? { kind: 'init', store: { wrong: S.wrong.list.slice() } } : f === F.mc ? mcInit() : { kind: 'init', seen: on(S.seen) }); });
   },
 };
 

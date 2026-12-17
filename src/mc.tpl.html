@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<script>(()=>{const send=m=>{try{parent.postMessage(Object.assign({__sep:1},m),'*')}catch(e){}};
+window.__B={send,on:{}};
+addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(!m||m.__sep!==1)return;
+if(m.kind==='theme'){const r=document.documentElement;m.v?r.setAttribute('data-theme',m.v):r.removeAttribute('data-theme')}
+const f=__B.on[m.kind];if(f)f(m)});})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分離程序選擇題</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0d1418);--ink:light-dark(#12202b,#e6edf1);--soft:light-dark(#4b5967,#a7b4bf);--line:light-dark(#dde2e5,#26343d);--panel:light-dark(#fff,#13212a);--tint:light-dark(#eef2f3,#1a2c37);
+--k:light-dark(#7a3fc4,#c2a0ff);--ok:light-dark(#11804a,#5ee38f);--okb:light-dark(#e3f6ea,#123524);--no:light-dark(#c0253d,#ff8a9a);--nob:light-dark(#fde6ea,#3e1820);
+--c6:light-dark(#08807b,#3cc7bf);--c7:light-dark(#2d54d8,#89a5ff);--c8:light-dark(#b45f06,#f2b25c);--c9:light-dark(#b8235a,#ff8ab4);--cx:light-dark(#4b5967,#a7b4bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans TC',system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(14px,3vw,28px) max(4vw,14px) 60px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+h1{font:800 clamp(24px,3.6vw,34px)/1.15 'Figtree','Noto Sans TC',sans-serif;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 16px;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin-bottom:14px}
+.stats b{color:var(--ink);font-family:'Figtree',sans-serif;font-size:18px}
+.bar{height:10px;border-radius:5px;background:var(--tint);overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--k);transition:width .4s}
+.filters{display:grid;gap:8px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.row>span{font-size:13px;color:var(--soft);width:3.5em}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-size:14.5px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+.card{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(16px,3vw,26px);box-shadow:inset 0 5px 0 var(--cc,var(--k))}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:10px}
+.tag{padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--cc,var(--k));font-weight:700}
+.st{margin-left:auto;font-weight:700}.st.ok{color:var(--ok)}.st.no{color:var(--no)}
+.qq{font-size:clamp(17px,2.2vw,19.5px);font-weight:700;margin:0 0 16px;line-height:1.6}
+.opts{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.opt{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:16px;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--k)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px 'Figtree',sans-serif;background:var(--tint)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okb)}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:var(--nob)}.opt.wrong .l{background:var(--no);color:#fff}
+.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--tint);font-size:15.5px}
+.exp b{display:block;margin-bottom:4px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-weight:700}
+.btn.pri{background:var(--k);color:#fff;border-color:transparent}
+.pos{margin-left:auto;color:var(--soft);font-size:14px}
+.empty{padding:30px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:16px}
+.grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:22px}
+.grid button{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);font:700 12px 'Figtree',sans-serif;padding:0}
+.grid button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.grid button.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.grid button[aria-current=true]{outline:2.5px solid var(--k);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>選擇題</h1>
+<p class="lead">依 CH6–CH9 講義出題，涵蓋每一個觀念與例題。選項每次隨機排列，答完立刻看詳解。答對過的題目會算進總進度。</p>
+<div class="stats" id="stats"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="filters">
+  <div class="row" id="fCh"><span>章節</span></div>
+  <div class="row" id="fMode"><span>範圍</span></div>
+</div>
+<div id="main"></div>
+<div class="grid" id="grid" aria-label="題號"></div>
+</div>
+<script>
+{
+const DATA = /*DATA*/[];
+const $ = id => document.getElementById(id);
+const CH = [['ALL','全部'],['CH6','CH6 薄膜'],['CH7','CH7 電化學'],['CH8','CH8 萃取'],['CH9','CH9 結晶'],['MIX','綜合']];
+const COL = { CH6: '--c6', CH7: '--c7', CH8: '--c8', CH9: '--c9', MIX: '--cx' };
+const MODES = [['all','全部題目'],['todo','還沒答對'],['new','還沒作答'],['wrong','最近答錯']];
+let ok = new Set(), last = {}, ch = 'ALL', mode = 'all', list = [], i = 0, picked = null, order = [];
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+function chips(el, items, cur, set) {
+  el.querySelectorAll('button').forEach(b => b.remove());
+  items.forEach(([v, t]) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = t; b.setAttribute('aria-pressed', v === cur); b.onclick = () => set(v); el.appendChild(b); });
+}
+function filter() {
+  list = DATA.filter(q => (ch === 'ALL' || q.ch === ch) && (mode === 'all' || (mode === 'todo' && !ok.has(q.id)) || (mode === 'new' && !(q.id in last)) || (mode === 'wrong' && last[q.id] === false)));
+  i = 0; show();
+}
+function stats() {
+  const pool = DATA.filter(q => ch === 'ALL' || q.ch === ch);
+  const nOk = pool.filter(q => ok.has(q.id)).length, nAns = pool.filter(q => q.id in last).length, nW = pool.filter(q => last[q.id] === false).length;
+  $('stats').innerHTML = `<span>答對過 <b>${nOk}</b> / ${pool.length}</span><span>已作答 <b>${nAns}</b></span><span>最近答錯 <b>${nW}</b></span>`;
+  $('bar').style.width = (pool.length ? nOk / pool.length * 100 : 0) + '%';
+  $('grid').innerHTML = list.map((q, k) => `<button data-k="${k}" class="${ok.has(q.id) && last[q.id] !== false ? 'ok' : last[q.id] === false ? 'no' : ''}" aria-current="${k === i}" title="${q.id}">${k + 1}</button>`).join('');
+}
+function show() {
+  picked = null;
+  chips($('fCh'), CH, ch, v => { ch = v; filter(); });
+  chips($('fMode'), MODES, mode, v => { mode = v; filter(); });
+  if (!list.length) { $('main').innerHTML = `<div class="empty">${mode === 'all' ? '這個範圍沒有題目。' : '這個範圍的題目都完成了，換個範圍試試。'}</div>`; stats(); return; }
+  if (i >= list.length) i = list.length - 1;
+  const q = list[i]; order = shuffle(q.o.map((t, k) => [t, k]));
+  const st = q.id in last ? (last[q.id] ? '<span class="st ok">上次答對</span>' : '<span class="st no">上次答錯</span>') : '';
+  $('main').innerHTML = `<article class="card" style="--cc:var(${COL[q.ch]})">
+    <div class="meta"><span class="tag">${q.ch === 'MIX' ? '綜合' : q.ch}</span><span>${esc(q.t)}</span><span>${q.id}</span>${st}</div>
+    <p class="qq">${esc(q.q)}</p>
+    <ul class="opts">${order.map(([t], k) => `<li><button class="opt" data-k="${k}"><span class="l">${'ABCD'[k]}</span><span>${esc(t)}</span></button></li>`).join('')}</ul>
+    <div id="exp"></div>
+    <div class="nav"><button class="btn" id="prev">上一題</button><button class="btn pri" id="next">下一題</button><button class="btn" id="rnd">隨機一題</button><span class="pos">${i + 1} / ${list.length}</span></div>
+  </article>`;
+  stats();
+}
+function answer(k) {
+  if (picked !== null) return;
+  const q = list[i]; picked = k; const right = order[k][1] === 0;
+  document.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (order[j][1] === 0) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+  $('exp').innerHTML = `<div class="exp" role="status"><b style="color:var(${right ? '--ok' : '--no'})">${right ? '答對了' : '答錯了，正確答案是 ' + 'ABCD'[order.findIndex(o => o[1] === 0)]}</b>${esc(q.e)}</div>`;
+  last[q.id] = right; if (right) ok.add(q.id);
+  __B.send({ kind: 'mc', id: q.id, ok: right });
+  stats();
+}
+document.addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (o) { answer(+o.dataset.k); return; }
+  if (e.target.closest('#next')) { i = (i + 1) % list.length; show(); scrollTo(0, 0); return; }
+  if (e.target.closest('#prev')) { i = (i - 1 + list.length) % list.length; show(); scrollTo(0, 0); return; }
+  if (e.target.closest('#rnd')) { i = Math.floor(Math.random() * list.length); show(); scrollTo(0, 0); return; }
+  const g = e.target.closest('#grid button'); if (g) { i = +g.dataset.k; show(); scrollTo(0, 0); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  const n = '1234abcd'.indexOf(e.key.toLowerCase()); if (n >= 0 && list.length) { answer(n % 4); return; }
+  if (e.key === 'ArrowRight' || e.key === 'Enter' && picked !== null) { i = (i + 1) % list.length; show(); }
+  if (e.key === 'ArrowLeft') { i = (i - 1 + list.length) % list.length; show(); }
+});
+__B.on.init = m => {
+  ok = new Set(Array.isArray(m.ok) ? m.ok : []); last = m.last && typeof m.last === 'object' ? Object.assign({}, m.last) : {};
+  const cur = list[i] && list[i].id; list = list; filter(); if (cur) { const k = list.findIndex(q => q.id === cur); if (k >= 0) { i = k; show(); } }
+};
+filter();
+}
+</script>
+<script>__B.send({kind:'ready',page:'mc'})</script>
+</body>
+</html>
