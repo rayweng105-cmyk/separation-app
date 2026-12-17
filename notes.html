@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<script>(()=>{const send=m=>{try{parent.postMessage(Object.assign({__sep:1},m),'*')}catch(e){}};
+window.__B={send,on:{}};
+addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(!m||m.__sep!==1)return;
+if(m.kind==='theme'){const r=document.documentElement;m.v?r.setAttribute('data-theme',m.v):r.removeAttribute('data-theme')}
+const f=__B.on[m.kind];if(f)f(m)});})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分離程序互動複習</title>
+<meta name="claude:search" content="分離程序第 6 至 9 章（薄膜分離、電化學分離、萃取、結晶）的互動式段考複習網站。可以拖動滑桿操作膜過濾、逆滲透、電混凝、電透析、電容去離子、三角相圖槓桿法則、成核成長與 Miller 晶面等動畫，並用計算器重算講義例題。附公式總表搜尋與小測驗，像一本會動的化工讀書筆記。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0d1418);--ink:light-dark(#12202b,#e6edf1);--soft:light-dark(#4b5967,#a7b4bf);--line:light-dark(#dde2e5,#26343d);--panel:light-dark(#ffffff,#13212a);--tint:light-dark(#eef2f3,#1a2c37);--sea:#0c4766;--c6:light-dark(#08807b,#3cc7bf);--c7:light-dark(#2d54d8,#89a5ff);--c8:light-dark(#b0650a,#f2a93b);--c9:light-dark(#b8165a,#ff78a8);--ok:light-dark(#1d7a3c,#5fd08a);--bad:light-dark(#b42318,#ff8170)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Figtree','Noto Sans TC',sans-serif;line-height:1.12;margin:0}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.f{background:var(--tint);border-radius:10px;padding:4px 14px;display:block;overflow-x:auto;overflow-y:hidden;color:var(--ink)}.f .katex-display{margin:.45em 0}.katex{font-size:1.12em}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500}
+button[aria-pressed=true]{background:var(--k,var(--ink));color:#fff;border-color:transparent}
+:focus-visible{outline:3px solid var(--k,var(--c7));outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--k,var(--c7));min-height:32px;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,#0e4f71,#0a3049);color:#eef6fa}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05}
+.hero .lead{font-size:17px;color:#bcd6e3;margin-top:14px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:500}
+.chips a i{width:10px;height:10px;border-radius:50%;background:var(--d)}
+.stage{background:#08263a;border-radius:18px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.stage canvas{width:100%;aspect-ratio:16/9;display:block;border-radius:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.stage .seg button{background:rgba(255,255,255,.08);color:#dbeaf2;border-color:rgba(255,255,255,.18)}
+.stage .seg button[aria-pressed=true]{background:#3cc7bf;color:#062a2a}
+.memo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;font-size:14px;color:#bcd6e3}
+.memo b{color:#fff}
+.rej{display:grid;gap:4px}
+.rej div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:8px;align-items:center}
+.rej span{height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.rej span i{display:block;height:100%;background:#ff8fb3;transition:width .5s}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.memo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>分離程序<br>CH6–CH9<br>互動複習</h1>
+<p class="lead">每個機制都做成可以操作的動畫：拉滑桿、切換模式，看分離怎麼發生；講義例題都能改數字重算。右邊先試試四種壓力驅動膜。</p>
+<nav class="chips" aria-label="章節">
+<a href="#ch6" style="--d:#3cc7bf"><i></i>CH6 薄膜分離</a>
+<a href="#ch7" style="--d:#89a5ff"><i></i>CH7 電化學分離</a>
+<a href="#ch8" style="--d:#f2a93b"><i></i>CH8 萃取</a>
+<a href="#ch9" style="--d:#ff78a8"><i></i>CH9 結晶</a>
+<a href="#formulas" style="--d:#fff"><i></i>公式總表</a>
+<a href="#quiz" style="--d:#fff"><i></i>小測驗</a>
+</nav>
+</div>
+<figure class="stage" style="margin:0">
+<div class="seg" role="group" aria-label="膜種類" id="memSeg">
+<button data-m="MF">MF 微過濾</button><button data-m="UF" aria-pressed="true">UF 超過濾</button><button data-m="NF">NF 奈米過濾</button><button data-m="RO">RO 逆滲透</button>
+<button id="memPlay" style="margin-left:auto">暫停</button>
+</div>
+<canvas id="mem" aria-label="膜過濾動畫：左側進料中的細菌、蛋白質、離子與水分子往右流向膜，比孔大的被截留在膜面，其餘穿過到透過側" style="margin-top:12px"></canvas>
+<div class="memo">
+<p id="memInfo"></p>
+<div class="rej" id="memRej" aria-label="各成分截留率"></div>
+</div>
+</figure>
+</div>
+</header>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .scroll{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);max-width:1240px;margin-inline:auto}
+.top a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
+.top a:hover{background:var(--tint)}
+.chap{color:#fff}
+.chap .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.chap .num{font:800 clamp(64px,10vw,120px)/.85 'Figtree',sans-serif;opacity:.9}
+.chap h2{font-size:clamp(32px,4.5vw,48px);font-weight:900}
+.chap .en{font:600 18px 'Figtree',sans-serif;opacity:.8;margin-top:6px}
+.chap ul{margin:16px 0 0;padding-left:1.2em;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px;color:rgba(255,255,255,.92)}
+.s6{--k:var(--c6)}.s7{--k:var(--c7)}.s8{--k:var(--c8)}.s9{--k:var(--c9)}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:24px}
+.lab.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.lab h3{font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--ink)}
+.lab .sub{color:var(--soft);margin-top:6px}
+.viz canvas,.viz svg{width:100%;display:block;border-radius:12px;background:var(--tint)}
+.side{display:flex;flex-direction:column;gap:14px}
+.ctl{display:grid;gap:4px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--soft)}
+.ctl label b{color:var(--ink);font-family:'JetBrains Mono',monospace;font-weight:600}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.read div{background:var(--tint);border-radius:12px;padding:10px 12px}
+.read small{display:block;color:var(--soft);font-size:13px}
+.read strong{font:800 24px/1.2 'Figtree',sans-serif;color:var(--k)}
+.say{border-left:4px solid var(--k);padding:4px 0 4px 12px;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.2vw,24px);display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:22px;font-weight:800}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.form input{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;width:100%}
+.steps{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.steps li{padding-left:4px}
+.steps li::marker{color:var(--k);font-weight:800}
+.hide .steps li{filter:blur(6px);user-select:none}
+.hide .steps li.shown{filter:none;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.exbar{display:flex;flex-wrap:wrap;gap:8px}
+.ans{display:inline-block;background:var(--k);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.facts div{border-top:3px solid var(--k);padding-top:10px}
+.facts h4{margin:0 0 6px;font-size:17px}
+.facts p,.facts li{color:var(--soft);font-size:15px}
+.facts ul{margin:0;padding-left:1.1em}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500}
+.prep td:first-child,.prep td:nth-child(n+3){white-space:nowrap}.mdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.mdg figure{margin:0;background:var(--tint);border-radius:12px;padding:8px}.mdg figcaption{font-weight:700;font-size:15px;padding:2px 4px 4px}.mdg svg{width:100%;display:block}.flow{fill:none;stroke-width:3.5;stroke-dasharray:8 7;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-15}}.vap{animation:vap 1.8s linear infinite}@keyframes vap{from{transform:translateX(0);opacity:0}15%{opacity:1}to{transform:translateX(var(--d,90px));opacity:0}}
+@media(max-width:860px){.lab,.lab.flip{grid-template-columns:minmax(0,1fr)}.chap .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="top" aria-label="章節導覽"><div class="scroll">
+<a href="#ch6">CH6 薄膜</a><a href="#ch7">CH7 電化學</a><a href="#ch8">CH8 萃取</a><a href="#ch9">CH9 結晶</a><a href="#formulas">公式總表</a><a href="#quiz">小測驗</a>
+</div></nav>
+
+<!-- ============ CH6 ============ -->
+<section class="s6" id="ch6">
+<div class="band chap" style="background:#08605c">
+<div class="wrap">
+<div class="num">06</div>
+<div>
+<h2>薄膜分離</h2>
+<p class="en">Membrane Separation</p>
+<ul>
+<li>以成分的<b>滲透性差異</b>分離</li>
+<li>驅動力：壓力（MF/UF/NF/RO）、濃度（透析、滲透蒸發）、溫度（膜蒸餾）、電位（CH7）</li>
+<li>孔徑 MF &gt; UF &gt; NF &gt; RO；操作壓力相反</li>
+<li>必算：比通量溫度校正、滲透壓 $\pi=\frac{n}{V_m}RT$、截留率與回收率、串聯阻力</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="band"><div class="wrap">
+
+<div class="lab flip" style="margin-top:0">
+<div class="side">
+<div><h3>膜的分類與合成膜</h3><p class="sub">薄膜程序：以水中成分的滲透性差異為分離機制，進料（相 1）經過膜成為透過液（相 2）。</p></div>
+<div class="facts" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+<div><h4>依本質</h4><p>生物膜／合成膜；合成膜再分有機（聚合物）、無機（陶瓷、金屬、玻璃、碳、沸石）與混成</p></div>
+<div><h4>依結構</h4><p>等向（對稱）膜／非等向膜：非對稱膜、複合膜</p></div>
+<div><h4>依幾何</h4><p>平板、管狀、中空纖維；常見組件為螺旋捲繞式與中空纖維式</p></div>
+<div><h4>合成聚合物</h4><p>由基本單元組成的高分子量物質：均聚物（單元相同）、共聚物（單元不同）；鏈柔性取決於主鏈性質與側鏈／側基；以平均分子量描述</p></div>
+</div>
+</div>
+<div class="side">
+<h3>六種製膜法</h3>
+<div class="tbl"><table class="prep">
+<tr><th>方法</th><th>做法與材料</th><th>孔徑</th><th>孔隙率</th></tr>
+<tr><td>燒結</td><td>粉末加壓後高溫燒結；聚合物、金屬、陶瓷、石墨、玻璃；化學、熱、機械穩定性極佳</td><td>0.1–10 μm</td><td>10–20%</td></tr>
+<tr><td>拉伸</td><td>擠出膜沿垂直擠出方向拉伸；只能用（半）結晶聚合物</td><td>0.1–3 μm</td><td>≤ 90%</td></tr>
+<tr><td>徑跡蝕刻</td><td>高能粒子輻射後浸酸／鹼蝕刻成均一圓柱孔；常用聚碳酸酯</td><td>0.02–10 μm</td><td>≤ 10%</td></tr>
+<tr><td>模板瀝濾</td><td>把膜中某一成分溶出留下孔；多孔玻璃</td><td>5 nm 至 μm</td><td>視材料</td></tr>
+<tr><td>塗佈</td><td>旋塗、浸塗、界面聚合、原位聚合；選擇性膜材</td><td>50 nm–1 μm</td><td>—</td></tr>
+<tr><td>相轉換</td><td>聚合物由液態受控轉為固態；多孔與緻密膜都能做</td><td>多孔或緻密</td><td>—</td></tr>
+</table></div>
+<p class="sub">相轉換的四種誘導方式：溫度（熱誘導）、非溶劑、蒸發乾燥、非溶劑蒸氣；材料上多孔膜用不織布聚酯，緻密膜用玻璃、Teflon。燒結膜孔隙率 10–20%，有時略高。考點：孔最均一 → 徑跡蝕刻；孔隙率最高 → 拉伸；最耐化學與熱 → 燒結。</p>
+</div>
+</div>
+
+<div class="lab">
+<div class="viz"><canvas id="osm" style="aspect-ratio:16/10" aria-label="滲透與逆滲透動畫：中間為半透膜，左側純水、右側鹽水，水分子依外加壓力與滲透壓的大小改變穿膜方向"></canvas></div>
+<div class="side">
+<div><h3>滲透 vs 逆滲透</h3><p class="sub">外加壓力超過滲透壓，水的流向就反轉。</p></div>
+<div class="ctl"><label for="osC">鹽水濃度 NaCl <b id="osCv"></b></label><input type="range" id="osC" min="0" max="1" step="0.01" value="0.5"></div>
+<div class="ctl"><label for="osP">外加壓力 ΔP <b id="osPv"></b></label><input type="range" id="osP" min="0" max="60" step="0.5" value="10"></div>
+<div class="read"><div><small>滲透壓 π</small><strong id="osPi"></strong></div><div><small>淨驅動力 ΔP − Δπ</small><strong id="osNet"></strong></div></div>
+<p class="say" id="osSay"></p>
+<div class="f">\[\pi=\frac{n}{V_m}RT\qquad N_w=A_w\,(\Delta P-\Delta\pi)\]</div>
+</div>
+</div>
+
+<div class="lab flip">
+<div class="side">
+<div><h3>壓力對通量的影響</h3><p class="sub" id="peSub"></p></div>
+<div class="seg" role="group" aria-label="壓力效應" id="peSeg"><button data-pe="uf" aria-pressed="true">UF 超過濾</button><button data-pe="ro">RO 逆滲透</button></div>
+<div class="ctl"><label for="peC">進料濃度 <b id="peCv"></b></label><input type="range" id="peC" min="0" max="100" step="1" value="35"></div>
+<div class="ctl"><label for="peP">操作壓力 ΔP <b id="pePv"></b></label><input type="range" id="peP" min="0" max="100" step="1" value="55"></div>
+<div class="read" id="peRead"></div>
+<p class="say" id="peSay"></p>
+<div class="f" id="peF"></div>
+</div>
+<div class="viz"><svg id="pe" height="330" aria-label="水通量對操作壓力的曲線：UF 在高壓時趨於平穩，RO 在超過滲透壓後線性上升，截留率隨壓力提高"></svg>
+<p class="sub" style="margin-top:8px">曲線形狀依講義觀念畫出，係數為示意值。</p></div>
+</div>
+
+<div class="lab flip">
+<div class="side">
+<div><h3>透析的三段串聯阻力</h3><p class="sub">液膜 → 薄膜 → 液膜。預設值就是講義例題 6。</p></div>
+<div class="ctl"><label for="dK">分配係數 K′ <b id="dKv"></b></label><input type="range" id="dK" min="0.2" max="3" step="0.1" value="1.5"></div>
+<div class="ctl"><label for="dD">膜內擴散係數 D_AB（×10⁻¹¹ m²/s） <b id="dDv"></b></label><input type="range" id="dD" min="1" max="20" step="0.5" value="7"></div>
+<div class="ctl"><label for="dL">膜厚 L（×10⁻⁵ m） <b id="dLv"></b></label><input type="range" id="dL" min="0.5" max="10" step="0.5" value="3"></div>
+<div class="ctl"><label for="dk2">k_c2（×10⁻⁵ m/s） <b id="dk2v"></b></label><input type="range" id="dk2" min="0.5" max="10" step="0.01" value="2.02"></div>
+<div class="ctl"><label for="dk1">k_c1（×10⁻⁵ m/s，最右 = ∞） <b id="dk1v"></b></label><input type="range" id="dk1" min="0.5" max="21" step="0.5" value="21"></div>
+<div class="read"><div><small>N_A（kg mol/s·m²）</small><strong id="dN"></strong></div><div><small>膜阻占比</small><strong id="dShare"></strong></div></div>
+<div class="f">\[N_A=\dfrac{c_1-c_2}{\dfrac{1}{k_{c1}}+\dfrac{L}{D_{AB}K^{\prime}}+\dfrac{1}{k_{c2}}}\]</div>
+</div>
+<div class="viz"><svg id="dial" height="300" aria-label="透析濃度剖面圖：左液膜、膜、右液膜三段的濃度變化，膜界面因分配係數 K′ 發生跳躍"></svg>
+<div id="dBars" style="display:grid;gap:6px;margin-top:12px"></div></div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h3>例題 2：比通量的溫度校正</h3>
+<p class="sub">水溫高、黏度低，通量會「看起來」變大。比較前先校正到 20 °C。</p>
+<div class="form">
+<label>3 月通量 J（L/m²·h）<input id="sf1" type="number" value="80"></label>
+<label>3 月壓力（bar）<input id="sp1" type="number" value="0.67" step="0.01"></label>
+<label>3 月水溫（°C）<input id="st1" type="number" value="7"></label>
+<label>7 月通量 J<input id="sf2" type="number" value="85"></label>
+<label>7 月壓力（bar）<input id="sp2" type="number" value="0.52" step="0.01"></label>
+<label>7 月水溫（°C）<input id="st2" type="number" value="19"></label>
+</div>
+<ol class="steps" id="sfSteps"></ol>
+<div class="f">\[J_s=J_m\,\frac{\mu_m}{\mu_s}\qquad\text{比通量}=\frac{J}{\Delta P}\]</div>
+</div>
+<div class="card">
+<h3>例題 3–5：滲透壓、截留率、回收率</h3>
+<div class="form">
+<label>NaCl（mol/kg 水）<input id="opc" type="number" value="0.10" step="0.01"></label>
+<label>溫度（°C）<input id="opt" type="number" value="25"></label>
+<label>進流 TDS（mg/L）<input id="rcf" type="number" value="2500"></label>
+<label>產水 TDS（mg/L）<input id="rcp" type="number" value="85"></label>
+<label>產水量（CMD）<input id="rqp" type="number" value="20"></label>
+<label>水回收率（%）<input id="rr" type="number" value="75"></label>
+</div>
+<ol class="steps" id="roSteps"></ol>
+<p class="sub">截留率是「濃度」比，回收率是「水量」比；滲透壓的 n 要算解離後的粒子數（NaCl → 2）。</p>
+</div>
+</div>
+
+<div class="card ex" style="margin-top:24px">
+<h3>例題 1：產水 75,700 m³/d 的 MF/UF 廠要幾架、幾個模組？</h3>
+<div class="form">
+<label>產水量（m³/d）<input id="u_q" type="number" value="75700"></label>
+<label>通量（L/m²·h）<input id="u_j" type="number" value="65"></label>
+<label>過濾週期（min）<input id="u_c" type="number" value="45"></label>
+<label>反洗時間（min）<input id="u_b" type="number" value="2"></label>
+<label>每月清洗（h）<input id="u_cl" type="number" value="4"></label>
+<label>完整性測試（min/d）<input id="u_it" type="number" value="10"></label>
+<label>模組面積（m²）<input id="u_a" type="number" value="50"></label>
+<label>先導模組數<input id="u_pm" type="number" value="3"></label>
+<label>先導反洗水（L）<input id="u_bw" type="number" value="300"></label>
+<label>每架最多模組<input id="u_max" type="number" value="100"></label>
+</div>
+<div class="exbar"><button class="cover">遮住解答，一步步練</button><button class="next" hidden>下一步</button></div>
+<ol class="steps" id="ufSteps"></ol>
+<p class="sub">採 MWH《Water Treatment》常用算法；取整方式若與課堂不同，以課堂為準。</p>
+</div>
+
+<div class="lab">
+<div class="viz"><canvas id="fo" style="aspect-ratio:16/11" aria-label="積垢動畫：上方顆粒隨水流向膜，依機制堵住孔口、沉積在孔壁使孔變窄，或在膜面堆成濾餅；下方曲線為通量隨時間的變化"></canvas></div>
+<div class="side">
+<div><h3>積垢機制與反洗</h3><p class="sub">積垢會讓通量下降。反洗沖得掉的是可逆積垢，沖不掉的是不可逆積垢，只能靠化學清洗。</p></div>
+<div class="seg" role="group" aria-label="積垢機制" id="foSeg"><button data-fo="block" aria-pressed="true">孔洞阻塞</button><button data-fo="narrow">孔洞縮窄</button><button data-fo="cake">濾餅層</button></div>
+<div class="exbar"><button id="foBw">反洗</button><button id="foReset">重置</button><button id="foPlay">暫停</button></div>
+<div class="read"><div><small>目前通量 J/J₀</small><strong id="foJ"></strong></div><div><small>反洗次數</small><strong id="foN"></strong></div></div>
+<p class="say" id="foSay"></p>
+<p class="sub">積垢的分類依據：機制、能否移除（可逆／不可逆）、造成的物質。反洗每 30–90 min 一次、每次 1–5 min，用空氣和／或透過水，反洗壓力要大於操作壓力。</p>
+</div>
+</div>
+
+<div class="lab flip">
+<div class="side">
+<div><h3>滲透蒸發與膜蒸餾</h3><p class="sub">兩者的透過物都以蒸氣離開，但分離原理不同。</p></div>
+<div class="facts" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+<div><h4>滲透蒸發 Pervaporation</h4><p>緻密無孔膜（親水或疏水）：進料側選擇性吸附 → 膜內選擇性擴散 → 透過側脫附成蒸氣。蒸餾靠氣液平衡，PV 靠溶解度與擴散度差異，所以能處理共沸組成（如 20 °C 乙醇–水，用聚丙烯腈膜）。</p></div>
+<div><h4>膜蒸餾 Membrane distillation</h4><p>疏水多孔膜（PVDF、PTFE），溫度驅動：水蒸氣等揮發物穿過膜孔；質量只經孔洞傳遞，熱則同時經膜材與孔洞傳遞。</p></div>
+<div><h4>膜組件</h4><p>螺旋捲繞式（spiral-wound）、中空纖維式（hollow fiber）。</p></div>
+</div>
+</div>
+<div class="viz"><div class="mdg" id="mdg"><figure><figcaption>PV 滲透蒸發</figcaption><svg viewBox="0 0 240 150" role="img" aria-label="滲透蒸發：液體進料中的成分先吸附進緻密膜、在膜內擴散，再於真空側脫附成蒸氣">
+<rect x="6" y="20" width="78" height="112" rx="6" fill="var(--c6)" opacity=".28"/><text x="45" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">液體進料</text>
+<rect x="84" y="20" width="34" height="112" fill="var(--soft)" opacity=".6"/><text x="101" y="146" text-anchor="middle" font-size="12" fill="var(--soft)">緻密膜</text>
+<text x="180" y="72" text-anchor="middle" font-size="14" fill="var(--ink)">蒸氣</text><text x="180" y="92" text-anchor="middle" font-size="13" fill="var(--soft)">（真空側）</text>
+<text x="70" y="16" font-size="12" fill="var(--soft)">吸附 → 擴散 → 脫附</text><circle class="vap" cx="72" cy="48" r="3.2" fill="var(--c7)" style="--d:110px;animation-delay:0.00s"/><circle class="vap" cx="72" cy="84" r="3.2" fill="var(--c7)" style="--d:110px;animation-delay:0.45s"/><circle class="vap" cx="72" cy="116" r="3.2" fill="var(--c7)" style="--d:110px;animation-delay:0.90s"/></svg></figure><figure><figcaption>DCMD 直接接觸式</figcaption><svg viewBox="0 0 240 150" role="img" aria-label="DCMD：熱進料與冷透過液分在疏水膜兩側直接接觸，水蒸氣穿過膜孔">
+<rect x="6" y="20" width="78" height="112" rx="6" fill="var(--c8)" opacity=".3"/><text x="45" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">熱進料</text>
+<rect x="84" y="20" width="10" height="112" fill="var(--soft)" opacity=".55"/><rect x="84" y="26" width="10" height="4" fill="var(--tint)"/><rect x="84" y="38" width="10" height="4" fill="var(--tint)"/><rect x="84" y="50" width="10" height="4" fill="var(--tint)"/><rect x="84" y="62" width="10" height="4" fill="var(--tint)"/><rect x="84" y="74" width="10" height="4" fill="var(--tint)"/><rect x="84" y="86" width="10" height="4" fill="var(--tint)"/><rect x="84" y="98" width="10" height="4" fill="var(--tint)"/><rect x="84" y="110" width="10" height="4" fill="var(--tint)"/><rect x="84" y="122" width="10" height="4" fill="var(--tint)"/>
+<rect x="94" y="20" width="140" height="112" rx="6" fill="var(--c7)" opacity=".28"/><text x="164" y="72" text-anchor="middle" font-size="14" fill="var(--ink)">冷透過液</text><text x="164" y="92" text-anchor="middle" font-size="13" fill="var(--soft)">直接接觸膜面</text><circle class="vap" cx="70" cy="44" r="3.2" fill="var(--c7)" style="--d:60px;animation-delay:0.00s"/><circle class="vap" cx="70" cy="78" r="3.2" fill="var(--c7)" style="--d:60px;animation-delay:0.45s"/><circle class="vap" cx="70" cy="112" r="3.2" fill="var(--c7)" style="--d:60px;animation-delay:0.90s"/></svg></figure><figure><figcaption>VMD 真空式</figcaption><svg viewBox="0 0 240 150" role="img" aria-label="VMD：透過側抽真空，蒸氣被抽到外部冷凝">
+<rect x="6" y="20" width="78" height="112" rx="6" fill="var(--c8)" opacity=".3"/><text x="45" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">熱進料</text>
+<rect x="84" y="20" width="10" height="112" fill="var(--soft)" opacity=".55"/><rect x="84" y="26" width="10" height="4" fill="var(--tint)"/><rect x="84" y="38" width="10" height="4" fill="var(--tint)"/><rect x="84" y="50" width="10" height="4" fill="var(--tint)"/><rect x="84" y="62" width="10" height="4" fill="var(--tint)"/><rect x="84" y="74" width="10" height="4" fill="var(--tint)"/><rect x="84" y="86" width="10" height="4" fill="var(--tint)"/><rect x="84" y="98" width="10" height="4" fill="var(--tint)"/><rect x="84" y="110" width="10" height="4" fill="var(--tint)"/><rect x="84" y="122" width="10" height="4" fill="var(--tint)"/>
+<rect x="94" y="20" width="140" height="112" rx="6" fill="none" stroke="var(--soft)" stroke-dasharray="4 4"/><text x="164" y="72" text-anchor="middle" font-size="14" fill="var(--ink)">抽真空</text><text x="164" y="92" text-anchor="middle" font-size="13" fill="var(--soft)">蒸氣到外部冷凝</text><circle class="vap" cx="70" cy="44" r="3.2" fill="var(--c7)" style="--d:130px;animation-delay:0.00s"/><circle class="vap" cx="70" cy="78" r="3.2" fill="var(--c7)" style="--d:130px;animation-delay:0.45s"/><circle class="vap" cx="70" cy="112" r="3.2" fill="var(--c7)" style="--d:130px;animation-delay:0.90s"/></svg></figure><figure><figcaption>AGMD 空氣間隙式</figcaption><svg viewBox="0 0 240 150" role="img" aria-label="AGMD：膜與冷凝板之間有空氣間隙，蒸氣在冷板上凝結">
+<rect x="6" y="20" width="78" height="112" rx="6" fill="var(--c8)" opacity=".3"/><text x="45" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">熱進料</text>
+<rect x="84" y="20" width="10" height="112" fill="var(--soft)" opacity=".55"/><rect x="84" y="26" width="10" height="4" fill="var(--tint)"/><rect x="84" y="38" width="10" height="4" fill="var(--tint)"/><rect x="84" y="50" width="10" height="4" fill="var(--tint)"/><rect x="84" y="62" width="10" height="4" fill="var(--tint)"/><rect x="84" y="74" width="10" height="4" fill="var(--tint)"/><rect x="84" y="86" width="10" height="4" fill="var(--tint)"/><rect x="84" y="98" width="10" height="4" fill="var(--tint)"/><rect x="84" y="110" width="10" height="4" fill="var(--tint)"/><rect x="84" y="122" width="10" height="4" fill="var(--tint)"/>
+<text x="116" y="70" text-anchor="middle" font-size="13" fill="var(--soft)">空氣</text><text x="116" y="86" text-anchor="middle" font-size="13" fill="var(--soft)">間隙</text><rect x="138" y="20" width="7" height="112" fill="var(--ink)" opacity=".6"/><rect x="145" y="20" width="89" height="112" rx="6" fill="var(--c7)" opacity=".28"/><text x="190" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">冷卻液</text><circle cx="134" cy="60" r="3" fill="var(--c7)"/><circle cx="134" cy="96" r="3.5" fill="var(--c7)"/><circle class="vap" cx="70" cy="44" r="3.2" fill="var(--c7)" style="--d:64px;animation-delay:0.00s"/><circle class="vap" cx="70" cy="78" r="3.2" fill="var(--c7)" style="--d:64px;animation-delay:0.45s"/><circle class="vap" cx="70" cy="112" r="3.2" fill="var(--c7)" style="--d:64px;animation-delay:0.90s"/></svg></figure><figure><figcaption>SGMD 掃掠氣式</figcaption><svg viewBox="0 0 240 150" role="img" aria-label="SGMD：透過側通入掃掠氣，把蒸氣帶到外部冷凝">
+<rect x="6" y="20" width="78" height="112" rx="6" fill="var(--c8)" opacity=".3"/><text x="45" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">熱進料</text>
+<rect x="84" y="20" width="10" height="112" fill="var(--soft)" opacity=".55"/><rect x="84" y="26" width="10" height="4" fill="var(--tint)"/><rect x="84" y="38" width="10" height="4" fill="var(--tint)"/><rect x="84" y="50" width="10" height="4" fill="var(--tint)"/><rect x="84" y="62" width="10" height="4" fill="var(--tint)"/><rect x="84" y="74" width="10" height="4" fill="var(--tint)"/><rect x="84" y="86" width="10" height="4" fill="var(--tint)"/><rect x="84" y="98" width="10" height="4" fill="var(--tint)"/><rect x="84" y="110" width="10" height="4" fill="var(--tint)"/><rect x="84" y="122" width="10" height="4" fill="var(--tint)"/>
+<text x="164" y="72" text-anchor="middle" font-size="14" fill="var(--ink)">掃掠氣</text><text x="164" y="92" text-anchor="middle" font-size="13" fill="var(--soft)">帶走蒸氣去冷凝</text><path d="M110 128 L110 30 M104 40 L110 30 L116 40 M220 128 L220 30 M214 40 L220 30 L226 40" stroke="var(--c6)" stroke-width="2.5" fill="none"/><circle class="vap" cx="70" cy="44" r="3.2" fill="var(--c7)" style="--d:70px;animation-delay:0.00s"/><circle class="vap" cx="70" cy="78" r="3.2" fill="var(--c7)" style="--d:70px;animation-delay:0.45s"/><circle class="vap" cx="70" cy="112" r="3.2" fill="var(--c7)" style="--d:70px;animation-delay:0.90s"/></svg></figure></div></div>
+</div>
+
+<h3 class="addh">講義補充</h3>
+<div class="grid2">
+<div class="card" data-uk="CH6-A1" style="grid-column:1/-1">
+<h3>各膜程序總比較</h3>
+<p class="sub">講義把膜程序依驅動力分四類，這張表把散在各頁的孔徑、壓力、膜材與親疏水整理在一起。</p>
+<div class="tbl"><table>
+<tr><th>程序</th><th>驅動力</th><th>膜</th><th>分離對象</th><th>操作壓力</th><th>材料</th></tr>
+<tr><td>MF</td><td>壓力</td><td>親水多孔</td><td>微米級顆粒、細菌、大型溶解性巨分子</td><td>1–50 psi</td><td>陶瓷、聚合物</td></tr>
+<tr><td>UF</td><td>壓力</td><td>親水多孔</td><td>分子量 500 至 1,000,000 以上</td><td>5–100 psi</td><td>醋酸纖維素、聚醯亞胺、聚碸</td></tr>
+<tr><td>NF</td><td>壓力</td><td>薄膜複合，緻密層略帶電、親水</td><td>介於 UF 與 RO 之間</td><td>70–360 psi</td><td>聚醯胺</td></tr>
+<tr><td>RO</td><td>壓力</td><td>親水；0.1–10 μm 緻密層＋50–125 μm 海綿支撐層</td><td>溶解鹽類與雜質</td><td>150–800 psi</td><td>醋酸纖維素</td></tr>
+<tr><td>透析</td><td>濃度</td><td>緻密親水</td><td>依擴散速率差異（通量低）</td><td>—</td><td>血液透析：0.025 mm 玻璃紙</td></tr>
+<tr><td>滲透蒸發</td><td>濃度</td><td>緻密無孔，親水或疏水</td><td>依溶解度與擴散度，可處理共沸物</td><td>透過側為蒸氣</td><td>例：聚丙烯腈（乙醇–水）</td></tr>
+<tr><td>膜蒸餾</td><td>溫度</td><td>疏水多孔</td><td>揮發物（水蒸氣）穿過膜孔</td><td>—</td><td>PVDF、PTFE</td></tr>
+<tr><td>電透析</td><td>電位</td><td>離子交換膜</td><td>帶電離子（見 CH7）</td><td>低壓</td><td>離子交換樹脂＋PE</td></tr>
+</table></div>
+<p class="say">記法：孔越小，需要的壓力越大；只有膜蒸餾一定要用疏水膜。</p>
+</div>
+<div class="card" data-uk="CH6-A2" style="grid-column:1/-1">
+<h3>UF：濃度極化與凝膠層</h3>
+<div class="ax" id="axUF"></div>
+<p class="sub">講義「Flux Equations for UF」的兩張圖：左邊是濃度邊界層，右邊多了一層凝膠層。</p>
+<ul class="steps">
+<li>水把溶質以 $N_wc$ 帶向膜面，被截留的溶質再以 $-D_{AB}\,dc/dx$ 擴散回主體，膜面濃度 $c_s$ 會高於主體 $c_1$，這就是<b>濃度極化</b>。</li>
+<li>穩態時 $N_wc-D_{AB}\dfrac{dc}{dx}=N_wc_p$，在邊界層 δ 內積分：\[N_w=\frac{D_{AB}}{\delta}\ln\frac{c_s-c_p}{c_1-c_p}=k_c\ln\frac{c_s-c_p}{c_1-c_p}\]</li>
+<li>壓力再加大，$c_s$ 升到溶質的凝膠濃度 $c_g$，膜面形成<b>凝膠層</b>（右圖）。之後 \[N_w\approx k_c\ln\frac{c_g}{c_1}\] 與壓力無關，只能靠提高流速（$k_c$）或降低進料濃度。</li>
+<li>講義「Effect of Pressure in UF」的曲線：虛線是理想的 $N_w=A_w(\Delta P-\Delta\pi)$；蛋白質濃度 0.5%、4%、6% 時，進料越濃，通量越早持平、平台越低。</li>
+</ul>
+<p class="sub">積分式是教科書（Geankoplis）的標準形式，講義只畫了示意圖。</p>
+</div>
+<div class="card" data-uk="CH6-A3">
+<h3>RO：擴散型模型與完全混合模型</h3>
+<p class="sub">講義只列了「溶劑擴散」「溶質擴散」「溶液平衡」「溶質平衡」四個標題，這裡補上對應的式子。</p>
+<div class="f">\[N_w=\frac{P_w}{L_m}(\Delta P-\Delta\pi)=A_w(\Delta P-\Delta\pi)\]\[N_s=\frac{D_sK_s}{L_m}(c_1-c_2)=A_s(c_1-c_2)\]</div>
+<div class="f">\[c_2=\frac{N_s}{N_w}\,c_{w2}\]\[R=\frac{c_1-c_2}{c_1}=\frac{B(\Delta P-\Delta\pi)}{1+B(\Delta P-\Delta\pi)},\quad B=\frac{A_w}{A_s\,c_{w2}}\]</div>
+<ul class="steps">
+<li>加壓：水通量 $N_w$ 變大，鹽通量 $N_s$ 幾乎不變，所以產水變淡、截留率 R 變高。</li>
+<li>固定壓力下提高進料濃度：$\Delta\pi$ 變大、$c_1$ 變大，產水濃度跟著變高。</li>
+<li>完全混合模型：切割率 $\theta=q_2/q_f$；溶液平衡 $q_f=q_1+q_2$，所以 $q_1=(1-\theta)q_f$；溶質平衡 $q_fc_f=q_1c_1+q_2c_2$，所以 \[c_1=\frac{c_f-\theta c_2}{1-\theta}\]</li>
+<li>完全混合時膜面處處都是出口濃縮液濃度 $c_1$（比 $c_f$ 高），所以算出的產水濃度是保守（偏高）的估計。</li>
+</ul>
+</div>
+</div>
+
+<div class="facts">
+<div><h4>結構參數與鑑定</h4><ul><li>孔徑、孔徑分布、表層厚度</li><li>SEM：看多孔結構，解析極限 5–10 nm，可拍表層、截面、底層</li><li>AFM：看表面孔的位置與大小、粗糙度</li><li>XPS：量電子結合能 → 表面元素組成、化學態與官能基、驗證改質塗層、分析積垢物</li></ul></div>
+<div><h4>透過參數</h4><ul><li>通量 $J=-A\,\dfrac{dX}{dx}$：單位面積、單位時間的通過量</li><li>截留率 $R=\dfrac{C_f-C_p}{C_f}$；分離因子 $\alpha_{A/B}=\dfrac{y_A/y_B}{x_A/x_B}$</li><li>MWCO：用來描述膜、取代孔徑；為截留 &gt; 90% 巨分子的最低分子量，比它大的多被截留、比它小的較易通過</li></ul></div>
+<div><h4>MF/UF 操作</h4><ul><li>MF：分離微米級顆粒（細菌等微生物、大型溶解性巨分子）</li><li>死端 MF：顆粒隨時間堆成濾餅，澄清的透過液被壓過膜；$N_w=\dfrac{\Delta P}{\mu\,(R_m+R_c)}$</li><li>UF：溶劑與小分子溶質透過成為透過液；大分子留在濃縮液中回收</li><li>通量同時受壓力與水溫（黏度）影響，運轉中監測通量判斷積垢</li><li>完整性監測：出水水質、空氣壓力測試、聲波檢測</li><li>整合系統：氧化＋MF/UF 除 Fe、Mn；石灰軟化＋MF/UF 除硬度；混凝＋MF/UF 處理高濁度與 NOM；PAC＋MF/UF 除合成有機物</li></ul></div>
+<div><h4>NF 與 RO 膜</h4><ul><li>NF：薄膜複合膜，緻密選擇層略帶電（聚醯胺），親水；機制為 Donnan 排斥、溶解–擴散、毛細流</li><li>RO：親水；50–125 μm 微孔海綿支撐層＋0.1–10 μm 緻密無孔層（醋酸纖維素）</li><li>滲透：水由稀溶液流向濃溶液，驅動力是溶劑化學勢差；滲透壓正比於溶質濃度與溫度</li></ul></div>
+<div><h4>RO 傳輸模型</h4><ul><li>擴散型：緻密膜，截留約 10 Å 以下溶質，溶質與溶劑都以 Fick 擴散通過</li><li>篩分型：鬆散微孔膜，截留 10 Å 以上顆粒，溶劑黏性流、小溶質隨之對流</li><li>溶解–擴散：假設膜內壓力均勻、化學勢梯度只以濃度梯度表示；適用 RO、滲透蒸發、氣體滲透的緻密膜</li><li>$N_s=A_s\,(c_1-c_2)$，$A_s=\dfrac{D_sK_s}{L_m}$；完全混合 $c_1=\dfrac{c_f-\theta c_2}{1-\theta}$</li></ul></div>
+<div><h4>透析</h4><ul><li>半透膜依溶質擴散速率差異分離；濃度梯度驅動、通量低、緻密親水膜</li><li>血液透析：血液與透析液分在膜兩側，0.025 mm 玻璃紙，移除尿素、尿酸、肌酸酐、磷酸鹽與過量氯離子</li><li>分配係數 $K'=\dfrac{c_{1iS}}{c_{1i}}=\dfrac{c_{2iS}}{c_{2i}}$</li></ul></div>
+</div></div>
+</section>
+
+<!-- ============ CH7 ============ -->
+<section class="s7" id="ch7">
+<div class="band chap" style="background:#1f3fa8">
+<div class="wrap">
+<div class="num">07</div>
+<div>
+<h2>電化學分離</h2>
+<p class="en">Electrochemical Separation</p>
+<ul>
+<li>轉換程序（改變相態）、分離程序（濃縮）、整合程序</li>
+<li>電極靠電子導電、電解質靠離子導電；隔膜擋混合不擋離子</li>
+<li>電混凝 → 電浮除 → 電透析家族 → 電容去離子</li>
+<li>必算：$m=\frac{ItM}{zF}$、$EC=\frac{UIt}{V}$、$CCC\propto\frac{1}{z^6}$</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="band"><div class="wrap">
+
+<div class="lab">
+<div class="viz"><canvas id="ec" style="aspect-ratio:16/10" aria-label="電混凝與電浮除動畫：左側鋁陽極溶出鋁離子形成氫氧化物膠羽，捕捉褐色膠體後沉降；右側陰極產生氫氣泡上升"></canvas></div>
+<div class="side">
+<div><h3>電混凝＋電浮除</h3><p class="sub">鋁陽極溶出 Al³⁺ → 羥基錯合物 → 膠體失穩 → 聚集沉降；陰極的 H₂ 氣泡把輕的膠羽帶上水面。</p></div>
+<div class="exbar"><button id="ecOn" aria-pressed="true">通電中</button><button id="ecReset">重置</button><button id="ecPlay">暫停</button></div>
+<div class="ctl"><label for="ecI">電流 I <b id="ecIv"></b></label><input type="range" id="ecI" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="read"><div><small>經過時間</small><strong id="ecT"></strong></div><div><small>Al 溶出量</small><strong id="ecM"></strong></div><div><small>H₂（STP）</small><strong id="ecH"></strong></div><div><small>剩餘濁度</small><strong id="ecTu"></strong></div></div>
+<div class="f">\[m=\frac{I\,t\,M}{z\,F}\qquad M_{\mathrm{Al}}=26.98,\ z=3\]</div>
+<p class="sub">動畫時間已加速 60 倍：畫面 1 秒 = 1 分鐘。</p>
+</div>
+</div>
+
+<div class="lab flip">
+<div class="side">
+<div><h3>DLVO：能障決定凝不凝</h3><p class="sub">加電解質壓縮電雙層，排斥能隨 κ 變大而衰減更快；反離子價數 z 越高越有效。</p></div>
+<div class="ctl"><label for="dvC">電解質濃度 <b id="dvCv"></b></label><input type="range" id="dvC" min="-1" max="2.6" step="0.05" value="0"></div>
+<div class="seg" role="group" aria-label="反離子價數"><button data-z="1" aria-pressed="true">z = 1</button><button data-z="2">z = 2</button><button data-z="3">z = 3</button></div>
+<div class="ctl"><label for="dvP">表面電位（相對） <b id="dvPv"></b></label><input type="range" id="dvP" min="0.3" max="1.2" step="0.05" value="1"></div>
+<div class="read"><div><small>能障</small><strong id="dvB"></strong></div><div><small>二次極小</small><strong id="dvS"></strong></div></div>
+<p class="say" id="dvSay"></p>
+<div class="f">\[G=G_A+G_{el}=-\frac{A_H R}{12h}+2\pi\varepsilon_r\varepsilon_0 R\,\varphi_\delta^{2}\,e^{-\kappa h}\]</div>
+</div>
+<div class="viz"><svg id="dlvo" height="320" aria-label="DLVO 交互作用能對粒子距離的曲線：凡得瓦吸引、靜電排斥與總能量"></svg>
+<p class="sub" style="margin-top:8px">示意用的約化單位（kT）；趨勢正確，數值不代表特定系統。</p>
+<div id="shBars" style="display:grid;gap:6px;margin-top:10px"></div></div>
+</div>
+
+<div class="lab">
+<div class="viz"><svg id="ang" height="300" aria-label="接觸角示意：固體表面上的液滴，接觸角越大越疏水"></svg></div>
+<div class="side">
+<div><h3>浮除理論：接觸角</h3><p class="sub">顆粒越疏水（θ 大），氣泡越黏得住，越容易浮除。</p></div>
+<div class="ctl"><label for="anT">接觸角 θ_c <b id="anTv"></b></label><input type="range" id="anT" min="5" max="175" step="1" value="60"></div>
+<div id="anBars" style="display:grid;gap:8px"></div>
+<p class="say" id="anSay"></p>
+<div class="f">\[\gamma_{sg}=\gamma_{sl}+\gamma_{lg}\cos\theta_c\qquad W_{\text{氣泡}}=\gamma_{lg}\,(1-\cos\theta_c)\]</div>
+</div>
+</div>
+
+<div class="lab flip">
+<div class="side">
+<div><h3>電透析：離子交換膜讓離子選邊站</h3><p class="sub">CEM 只讓陽離子過、AEM 只讓陰離子過，於是淡化室與濃縮室交替出現。</p></div>
+<div class="exbar"><button id="edOn" aria-pressed="true">電場開啟</button><button id="edRev">反轉極性（EDR）</button><button id="edReset">重置</button><button id="edPlay">暫停</button></div>
+<div id="edBars" style="display:grid;gap:6px"></div>
+<div class="f">\[j_{lim}=\frac{F\,D_i\,C_i^{\,b}}{(\bar t_i-t_i)\,\delta}\]</div>
+<p class="sub">EDR 定期反轉極性去除結垢；BPMED 用雙極膜解離水產酸鹼；EDI 在膜間填樹脂做超純水；RMED 以氧化還原對取代水電解。</p>
+</div>
+<div class="viz"><canvas id="ed" style="aspect-ratio:16/10" aria-label="電透析動畫：陽極與陰極之間交替排列陽離子交換膜與陰離子交換膜，紅色陽離子往陰極、藍色陰離子往陽極移動"></canvas></div>
+</div>
+
+<div class="lab">
+<div class="viz"><svg id="lim" height="280" aria-label="稀釋室中靠近陽離子交換膜的濃度剖面：主體濃度固定，邊界層內濃度線性下降到膜面濃度，紅點為往膜移動的陽離子"></svg>
+<svg id="iv" height="210" style="margin-top:10px" aria-label="電透析電流對電壓曲線：歐姆區、極限電流平台、超極限區"></svg></div>
+<div class="side">
+<div><h3>極限電流：膜面濃度降到 0 的那一刻</h3><p class="sub">離子在膜內遷移得比在溶液中快（$\bar t_i>t_i$），膜前的擴散邊界層會被「抽乾」。電流越大，膜面濃度越低；降到 0 時的電流就是極限電流。</p></div>
+<div class="ctl"><label for="liI">電流密度 i / i_lim <b id="liIv"></b></label><input type="range" id="liI" min="0" max="1.3" step="0.01" value="0.6"></div>
+<div class="ctl"><label for="liC">主體濃度 C_b（mM） <b id="liCv"></b></label><input type="range" id="liC" min="5" max="100" step="1" value="30"></div>
+<div class="read"><div><small>膜面濃度 C_m</small><strong id="liCm"></strong></div><div><small>i_lim（相對 30 mM）</small><strong id="liL"></strong></div></div>
+<p class="say" id="liSay"></p>
+<div class="f">\[i_{lim}=\frac{F\,D_i\,C_i^{\,b}}{(\bar t_i-t_i)\,\delta}\qquad C_m=C_b\left(1-\frac{i}{i_{lim}}\right)\]</div>
+<div class="exbar"><button id="liPlay">暫停</button></div>
+<p class="sub">主體濃度越高，極限電流越大；邊界層 δ 越薄（流速越快），極限電流也越大。</p>
+</div>
+</div>
+
+<div class="lab">
+<div class="viz"><canvas id="cdi" style="aspect-ratio:16/11" aria-label="電容去離子動畫：上下兩片多孔碳電極，充電時陽離子進入負極、陰離子進入正極，下方曲線顯示通道鹽量"></canvas></div>
+<div class="side">
+<div><h3>電容去離子：CDI vs MCDI</h3><p class="sub">充電時離子被吸進電雙層。CDI 的電極裡原本就有離子，同號離子會被「擠出來」，浪費電荷；MCDI 加了離子交換膜擋住它們。</p></div>
+<div class="seg" role="group" aria-label="模式"><button data-cd="cdi" aria-pressed="true">CDI</button><button data-cd="mcdi">MCDI</button></div>
+<div class="exbar"><button id="cdCharge" aria-pressed="true">充電中</button><button id="cdReset">重置</button><button id="cdPlay">暫停</button></div>
+<div class="read"><div><small>通道鹽量</small><strong id="cdSalt"></strong></div><div><small>電荷效率 Λ</small><strong id="cdLam"></strong></div></div>
+<div class="f">\[C=\frac{q}{U}\qquad W_{max}=\frac{1}{2}\,C\,U^2\]</div>
+<p class="sub">講義圖：CDI 的 Λ 約 40%，MCDI &gt; 90%。FCDI 改用流動碳漿電極可連續操作；電池去離子（NiHCF）靠離子嵌入。</p>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h3>練習：法拉第定律（自出數字）</h3>
+<div class="form">
+<label>電流 I（A）<input id="faI" type="number" value="1" step="0.1"></label>
+<label>時間（h）<input id="faT" type="number" value="1" step="0.1"></label>
+<label>電壓 U（V）<input id="faU" type="number" value="10"></label>
+<label>水量（L）<input id="faV" type="number" value="10"></label>
+<label>陽極金屬<select id="faM" style="min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 8px"><option value="al">Al（z = 3）</option><option value="fe">Fe（z = 2）</option></select></label>
+</div>
+<ol class="steps" id="faSteps"></ol>
+</div>
+<div class="card">
+<h3>電浮除：電極反應與參數</h3>
+<div class="f">\[\text{陽極：}\;2\mathrm{H_2O}-4e^-\rightarrow\mathrm{O_2}+4\mathrm{H^+}\quad(\mathrm{pH}\le7)\]</div>
+<div class="f">\[4\mathrm{OH^-}-4e^-\rightarrow\mathrm{O_2}+2\mathrm{H_2O}\quad(\mathrm{pH}\gt7)\]</div>
+<div class="f">\[\text{陰極：}\;2\mathrm{H^+}+2e^-\rightarrow\mathrm{H_2}\quad(\mathrm{pH}\lt7)\]</div>
+<div class="f">\[2\mathrm{H_2O}+2e^-\rightarrow\mathrm{H_2}+2\mathrm{OH^-}\quad(\mathrm{pH}\ge7)\]</div>
+<div class="f">\[\alpha=\frac{C_0-C_t}{C_0}\times100\%\qquad\beta=\frac{k\,j}{\rho_g\,u_{H_2}}\qquad V_{H_2}=k\,I\,t\]</div>
+<p class="sub">α 浮除效率、β 流體飽和度、V 產生的氣體體積。</p>
+</div>
+</div>
+
+<h3 class="addh">講義補充</h3>
+<div class="grid2">
+<div class="card" data-uk="CH7-A1">
+<h3>電極反應總整理</h3>
+<p class="sub">電混凝用可溶陽極，電浮除用不溶電極；兩者的陰極都產生 H₂。</p>
+<div class="f">\[\text{電混凝：}\ \mathrm{M}+x\mathrm{H_2O}\rightarrow\mathrm{M^{z+}}+x\mathrm{H_2O}+z\,e^-\]\[\mathrm{M^{z+}}+x\mathrm{H_2O}+y\mathrm{A^-}\rightarrow\mathrm{MA}_y^{\,z-y}\cdot x\mathrm{H_2O}+(z-y)e^-\]</div>
+<div class="tbl"><table>
+<tr><th>電極</th><th>反應（電浮除）</th><th>$E^0$</th><th>條件</th></tr>
+<tr><td>陽極</td><td>$2\mathrm{H_2O}-4e^-\rightarrow\mathrm{O_2}+4\mathrm{H^+}$</td><td>−1.23 V</td><td>pH ≤ 7</td></tr>
+<tr><td>陽極</td><td>$4\mathrm{OH^-}-4e^-\rightarrow\mathrm{O_2}+2\mathrm{H_2O}$</td><td>−0.40 V</td><td>pH &gt; 7</td></tr>
+<tr><td>陰極</td><td>$2\mathrm{H^+}+2e^-\rightarrow\mathrm{H_2}$</td><td>0.00 V</td><td>pH &lt; 7</td></tr>
+<tr><td>陰極</td><td>$2\mathrm{H_2O}+2e^-\rightarrow\mathrm{H_2}+2\mathrm{OH^-}$</td><td>−0.83 V</td><td>pH ≥ 7</td></tr>
+</table></div>
+<p class="say">每轉移 4 mol 電子：陽極 1 mol O₂、陰極 2 mol H₂，所以 H₂ 體積約是 O₂ 的 2 倍。陽極附近變酸、陰極附近變鹼。</p>
+</div>
+<div class="card" data-uk="CH7-A2">
+<h3>DLVO 曲線與臨界粒徑怎麼讀</h3>
+<ul class="steps">
+<li>凡得瓦吸引（相同顆粒）：$G_A=-\dfrac{A_HR_{12}}{12h}$，近距離很強；靜電排斥：$G_{el}=2\pi\varepsilon_r\varepsilon_0R_{12}\varphi_\delta^2e^{-\kappa h}$，隨距離指數衰減。</li>
+<li>總能量曲線由近到遠：<b>一次極小</b>（顆粒直接接觸，不可逆凝聚）→ <b>能障</b> → <b>二次極小</b>（約 10³ nm，鬆散、可逆）。</li>
+<li>加電解質 → κ 變大、雙電層變薄 → 能障降低，越容易凝聚。</li>
+<li>氣泡與顆粒（講義「Critical particle size」）：左圖是不同半徑 R₁ &lt; R₂ &lt; R₃ 的交互能曲線，半徑越大，排斥能障越高；右圖是顆粒繞過氣泡的軌跡，細小顆粒會順著流線繞過氣泡，不一定碰得到。</li>
+</ul>
+<p class="sub">所以浮除有一個適合的粒徑範圍：太小不易碰撞，太大則附著力撐不住重力與慣性。考題問「能不能浮起」時，以講義的臨界粒徑敘述為準。</p>
+</div>
+<div class="card" data-uk="CH7-A3" style="grid-column:1/-1">
+<h3>電透析槽與極限電流三區</h3>
+<div class="ax" id="axIV"></div>
+<ul class="steps">
+<li>ED 槽中 AM、CM 交替排列：Na⁺ 往陰極穿過 CM，SO₄²⁻ 往陽極穿過 AM，於是淡化室（dilute）和濃縮室（concentrate）交替出現。</li>
+<li>BPMED：進料 Na₂SO₄，雙極膜把水拆成 H⁺ 和 OH⁻，H⁺ 和 SO₄²⁻ 組成 H₂SO₄，OH⁻ 和 Na⁺ 組成 NaOH，現場產酸產鹼。</li>
+<li>I–V 曲線第 I 區：歐姆區，電流隨電壓線性上升。</li>
+<li>第 II 區：極限電流平台，膜面離子濃度趨近 0，加電壓電流幾乎不增加。\[j_{lim}=\frac{F\,D_i\,C_i^{\,b}}{(\bar t_i-t_i)\,\delta}\]</li>
+<li>第 III 區：過極限電流（over-limiting），水解離與電對流讓電流再上升，但耗能高、pH 會變。操作要低於 $j_{lim}$。</li>
+</ul>
+</div>
+<div class="card" data-uk="CH7-A4">
+<h3>電容、電雙層與儲能材料</h3>
+<div class="f">\[C=\frac{q}{\Delta\phi}=\frac{q}{U_V}\qquad W_{max}=\frac{C\,U_V^2}{2}\]\[C_{\text{並聯}}=C_1+C_2\qquad\frac{1}{C_{\text{串聯}}}=\frac{1}{C_1}+\frac{1}{C_2}\]</div>
+<ul class="steps">
+<li>並聯時電壓相同、電荷相加；串聯時電荷相同、電壓相加。CDI 的兩個電極就是兩個電容串聯。</li>
+<li>電雙層（HGCS 理論）：電極表面 → Stern 層（電位降 $\Delta\phi_{St}$）→ 擴散層（$\Delta\phi_d$），離子濃度往溶液主體逐漸回到 $\phi_\infty$。</li>
+<li>儲能材料三型（講義 Gogotsi 圖）：A 型電容式（EDLC，CV 呈矩形、放電電壓直線下降；擬電容為表面氧化還原）；B 型擬電容（嵌入，CV 有寬峰）；C 型法拉第式（電池，CV 有尖峰、放電有電壓平台）。</li>
+<li>對應水處理：CDI 屬 A 型；電池去離子（NiHCF 嵌入）屬 B、C 型。</li>
+<li>CDI vs MCDI 導電度圖：充電 1.2 V 時出水導電度下降（離子被吸附），放電 0 V 時離子釋出、導電度尖峰；MCDI 的下降和尖峰都比 CDI 明顯。</li>
+</ul>
+</div>
+</div>
+
+<div class="facts">
+<div><h4>電化學槽與三類程序</h4><ul><li>兩電極浸在電解質中；電極是導體、載子為電子，電解質的載子是離子</li><li>隔膜防止電解液混合，但不妨礙離子移動</li><li>轉換程序：改變污染物的相態或物化性質；分離程序：濃縮污染物、不明顯改變其相態；整合程序：一個反應器結合兩者</li></ul></div>
+<div><h4>電混凝的原理</h4><ul><li>混凝：分散系統失去聚集穩定性而相分離；電混凝以直流電達成</li><li>步驟：陽極金屬溶解 → 形成羥基錯合物 → 顆粒失穩 → 聚集沉降</li><li>陽極溶解：$\mathrm{M}\rightarrow\mathrm{M}^{z+}+z\,e^-$；$\mathrm{M}^{z+}$ 與水、陰離子 $\mathrm{A^-}$ 形成羥基錯合物</li></ul></div>
+<div><h4>DLVO 與膠體狀態</h4><ul><li>交互能 = 凡得瓦吸引（相同顆粒）＋靜電排斥</li><li>能障小、二次極小淺 → 吸引主導，快速且不可逆凝聚</li><li>能障高、二次極小淺 → 越不過能障，不凝聚</li><li>二次極小深 → 顆粒固定在約 $10^3$ nm 距離，整體仍保持分散</li><li>降低穩定性：升溫或攪拌提高動能；加電解質降低能障</li></ul></div>
+<div><h4>Schulze–Hardy 規則</h4><ul><li>描述快速凝聚：反離子才有凝聚作用，價數越高越強，$CCC\propto 1/z^6$</li><li>CCC：引發快速凝聚所需的最低反離子濃度</li><li>同價數時，離子半徑越大，凝聚效果越好</li></ul></div>
+<div><h4>電混凝優缺點</h4><ul><li>優：藥劑少、設備與操作簡單、對多種污染物有效、膠羽形成快、污泥比傳統混凝少</li><li>缺：耗電、耗電極、電極鈍化或結垢、效能受水質影響大、可能殘留金屬、仍需處理污泥</li></ul></div>
+<div><h4>操作因子</h4><ul><li>電混凝－陽極材料：金屬常摻雜其他元素以改善機械性質</li><li>電混凝－溫度：鋁陽極在 2–60 °C 活性溶解</li><li>電混凝－電流密度：常用 1–50 mA/cm²</li><li>電混凝－pH：控制金屬溶解並影響保護性氧化層，強烈影響處理效率</li><li>電浮除－電流密度越高，產生的氣泡越小</li><li>電浮除－高過電位的陽極（OER）與陰極（HER）產生的氣泡較少</li><li>電浮除－液體組成：顆粒濃度越高，與氣泡碰撞越多，附著與浮除越好</li></ul></div>
+<div><h4>浮除理論：表面張力</h4><ul><li>$\gamma_{sg}$：固–氣界面張力；$\gamma_{lg}$：液–氣界面張力；$\gamma_{sl}$：固–液界面張力</li><li>Young 方程式：$\gamma_{sg}=\gamma_{sl}+\gamma_{lg}\cos\theta_c$</li><li>附著功：液滴在固體上 $\gamma_{lg}(1+\cos\theta_c)$；氣泡在固體上 $\gamma_{lg}(1-\cos\theta_c)$</li><li>$\theta_c=0^\circ$ 完全潤濕、不能浮；$90^\circ$ 時 $W=\gamma_{lg}$；$180^\circ$ 完全不潤濕、$W=2\gamma_{lg}$</li></ul></div>
+<div><h4>電浮除</h4><ul><li>浮除：分散顆粒附著在氣泡上，上浮到表面移除</li><li>過程：不溶性電極電解水產生氣泡 → 污染物附著上浮 → 表面形成浮渣層 → 以刮除器移除</li><li>浮除與顆粒被水潤濕與否有關；顆粒必須夠大才會撞上氣泡（臨界粒徑）</li><li>優：免外加氣體、氣泡極細、適合輕細顆粒、可與電混凝結合、減少藥劑</li><li>缺：耗電、電極劣化與結垢、氣泡受操作條件影響、pH 改變、需移除浮渣、H₂ 安全疑慮</li></ul></div>
+<div><h4>電透析 ED</h4><ul><li>以離子交換膜傳輸離子的電化學分離；涉及水電解、離子遷移、IEM 選擇性</li><li>IEM 由離子交換樹脂與熱塑性聚合物（如 PE）製成；固定電荷與反離子決定選擇性與導電度；分單極（CEM、AEM）與雙極（BPM）</li><li>操作因子：電流密度越高分離效率越高、電解質組成與濃度、流量</li><li>優：高回收率、低操作壓力、膜壽命長；缺：濃度極化與膜鈍化、無法去除不帶電分子、需預先去除懸浮固體與硬度</li></ul></div>
+<div><h4>ED 的變形</h4><ul><li>EDR：定期反轉電極極性，去除結垢與積垢</li><li>BPMED：雙極膜把水解離成 H⁺ 與 OH⁻，現場產酸與鹼</li><li>EDI：IEM 結合離子交換樹脂，提高離子移動度、增加導電路徑；膜與樹脂交替排列可製超純水</li><li>RMED：結合氧化還原對（如 $\mathrm{Fe(CN)_6^{4-}/Fe(CN)_6^{3-}}$），陽極室氧化、陰極室還原</li></ul></div>
+<div><h4>從儲能到水處理</h4><ul><li>電容器、超級電容 → 電容去離子 CDI</li><li>鋰離子電池 → 電池去離子</li><li>液流電池 → 氧化還原介導電透析 RMED</li></ul></div>
+<div><h4>電容去離子 CDI</h4><ul><li>多孔碳電極以電雙層電吸附離子；HGCS 理論連結儲存電荷與跨 EDL 電位差</li><li>電極要求：高比表面積、高電子導電度、化學與電化學穩定、與集電器接觸阻抗低；活性碳、奈米碳管</li><li>優：不需高壓、電極可再生、可回收能量、模組化、可選擇性除離子</li><li>缺：高鹽度效率低、吸附容量有限、同號離子排斥、電極積垢、法拉第副反應、需定期再生</li></ul></div>
+<div><h4>MCDI、FCDI 與電池去離子</h4><ul><li>MCDI：加 IEM 阻擋同號離子排出，去除效率與電荷效率較佳（Λ 約 40% → &gt; 90%）</li><li>CDI Ragone 圖：橫軸吸附容量 SAC（mg/g），縱軸平均去除速率 MDR（mg/g/min）</li><li>FCDI：流動電極（多孔碳＋電解液），EDL 儲存＋離子遷移；陽極室酸化、陰極室鹼化</li><li>電池去離子：NiHCF 等電池電極以離子嵌入儲存</li><li>應用：苦鹹水淡化、廢水回收、資源回收</li></ul></div>
+</div>
+
+</div></div>
+</section>
+
+<!-- ============ CH8 ============ -->
+<section class="s8" id="ch8">
+<div class="band chap" style="background:#8a4c05">
+<div class="wrap">
+<div class="num">08</div>
+<div>
+<h2>萃取</h2>
+<p class="en">Extraction</p>
+<ul>
+<li>液液萃取：A 溶質、B 載體、C 溶劑；萃取相 V、萃餘相 L</li>
+<li>浸出：A 溶質、B 不溶固體、C 溶劑；溢流 V、底流 L</li>
+<li>選萃取：相對揮發度 &lt; 1.3、不揮發成分、熱敏感、稀薄</li>
+<li>必算：分配比 D、槓桿法則、活性係數求 K、單段浸出</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="band"><div class="wrap">
+
+<div class="lab">
+<div class="viz"><svg id="tern" height="380" aria-label="三角相圖：頂點 A 醋酸、左下 B 水、右下 C 異丙醚，畫出雙節點曲線、連結線與 L、V、M 三點"></svg>
+<svg id="saw" height="150" style="margin-top:10px" aria-label="槓桿示意：支點在 M，兩端分別是萃餘相 L 與萃取相 V 的質量"></svg></div>
+<div class="side">
+<div><h3>槓桿法則（例題 2）</h3><p class="sub">M 一定落在 L–V 的連結線上；離 M 越近的那一相，質量越大。拖動 x_AM 看槓桿怎麼分配。</p></div>
+<div class="ctl"><label for="tA">混合物 x_AM <b id="tAv"></b></label><input type="range" id="tA" min="0.045" max="0.115" step="0.001" value="0.10"></div>
+<div class="ctl"><label for="tM">總質量 M（kg） <b id="tMv"></b></label><input type="range" id="tM" min="20" max="300" step="1" value="100"></div>
+<div class="read"><div><small>萃餘相 L</small><strong id="tL"></strong></div><div><small>萃取相 V</small><strong id="tV"></strong></div></div>
+<div class="f" id="tEq"></div>
+<p class="sub">連結線端點：V（y_A 0.04、y_B 0.02、y_C 0.94）、L（x_A 0.12、x_B 0.86、x_C 0.02）。雙節點曲線形狀為示意。</p>
+</div>
+</div>
+
+<div class="lab flip">
+<div class="side">
+<div><h3>苯甲酸的分配比 D（例題 1）</h3><p class="sub">K_D 只看同一種分子；D 是兩相「所有型態」的總濃度比，所以會隨 pH 和濃度改變。</p></div>
+<div class="ctl"><label for="bK">log K_D <b id="bKv"></b></label><input type="range" id="bK" min="0" max="2.5" step="0.05" value="1.2"></div>
+<div class="ctl"><label for="bA">pK_a <b id="bAv"></b></label><input type="range" id="bA" min="2" max="7" step="0.05" value="4.2"></div>
+<div class="ctl"><label for="b2">log K₂（二聚） <b id="b2v"></b></label><input type="range" id="b2" min="0" max="3" step="0.05" value="2"></div>
+<div class="ctl"><label for="bC">[HBz]_aq（mM） <b id="bCv"></b></label><input type="range" id="bC" min="0.1" max="20" step="0.1" value="5"></div>
+<div class="f">\[D=\frac{K_D\,\left(1+2K_2K_D[\mathrm{HBz}]_{aq}\right)}{1+K_a/[\mathrm{H^+}]}\]</div>
+<ol class="steps">
+<li>定義（一個二聚體含 2 個 HBz）：$D=\dfrac{[\mathrm{HBz}]_{org}+2[\mathrm{H_2Bz_2}]_{org}}{[\mathrm{HBz}]_{aq}+[\mathrm{Bz^-}]_{aq}}$</li>
+<li>代入 $K_D=\dfrac{[\mathrm{HBz}]_{org}}{[\mathrm{HBz}]_{aq}}$、$K_2=\dfrac{[\mathrm{H_2Bz_2}]}{[\mathrm{HBz}]^2_{org}}$、$K_a=\dfrac{[\mathrm{H^+}][\mathrm{Bz^-}]}{[\mathrm{HBz}]_{aq}}$</li>
+<li>分子 $=K_D[\mathrm{HBz}]_{aq}+2K_2\left(K_D[\mathrm{HBz}]_{aq}\right)^2$；分母 $=[\mathrm{HBz}]_{aq}\left(1+\dfrac{K_a}{[\mathrm{H^+}]}\right)$，約去 $[\mathrm{HBz}]_{aq}$ 即得</li>
+</ol>
+</div>
+<div class="viz"><svg id="dph" height="340" aria-label="log D 對 pH 的曲線，pH 高於 pKa 後 D 快速下降"></svg>
+<p class="sub" style="margin-top:8px">參數為示意值，用來看趨勢：pH 低 → 分子態多 → D 大；濃度高 → 二聚多 → D 大。</p></div>
+</div>
+
+<div class="lab flip">
+<div class="side">
+<div><h3>單段平衡級與程序開發</h3><p class="sub">萃取和浸出都當作平衡級處理：兩股物流進來、充分接觸達平衡，再分成兩股離開。</p></div>
+<div class="facts" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+<div><h4>液液萃取的質量平衡</h4>
+<div class="f">\[L_0+V_2=L_1+V_1=M\]</div>
+<div class="f">\[L_0x_{A0}+V_2y_{A2}=L_1x_{A1}+V_1y_{A1}=Mx_{AM}\]</div>
+<div class="f">\[L_0x_{C0}+V_2y_{C2}=L_1x_{C1}+V_1y_{C1}=Mx_{CM}\]</div></div>
+<div><h4>浸出的質量平衡</h4>
+<div class="f">\[B=N_0L_0=N_1L_1=N_MM\]</div>
+<div class="f">\[L_0y_{A0}+V_2x_{A2}=L_1y_{A1}+V_1x_{A1}=Mx_{AM}\]</div>
+<p>N = kg 不溶固體／kg 溶液；平衡時溢流與底流的溶液組成相同。</p></div>
+<div><h4>開發步驟</h4><ol class="steps"><li>選溶劑（浸出：選浸出劑）</li><li>取得物性與相平衡（浸出：溶解度與溶解平衡）</li><li>質量平衡</li><li>求所需平衡級數</li><li>接觸器（浸出設備）初步設計</li></ol></div>
+</div>
+</div>
+<div class="viz"><div class="mdg" style="grid-template-columns:minmax(0,1fr)"><figure><figcaption>液液萃取：單一平衡級</figcaption><svg viewBox="0 0 360 190" role="img" aria-label="單段萃取：進料 L0 與溶劑 V2 進入平衡級，混合後分層，萃取相 V1 與萃餘相 L1 離開">
+<rect x="130" y="40" width="100" height="110" rx="10" fill="var(--k)" opacity=".14" stroke="var(--k)" stroke-width="2"/>
+<line x1="134" y1="95" x2="226" y2="95" stroke="var(--k)" stroke-dasharray="4 4"/>
+<text x="180" y="70" text-anchor="middle" font-size="13" fill="var(--ink)">萃取相 V₁</text><text x="180" y="125" text-anchor="middle" font-size="13" fill="var(--ink)">萃餘相 L₁</text>
+<path class="flow" d="M10 62 H130" stroke="var(--c8)"/><path class="flow" d="M10 128 H130" stroke="var(--c7)"/>
+<path class="flow" d="M230 62 H350" stroke="var(--c7)"/><path class="flow" d="M230 128 H350" stroke="var(--c8)"/>
+<text x="12" y="52" font-size="13" fill="var(--ink)">L₀ 進料（A＋B）</text><text x="12" y="150" font-size="13" fill="var(--ink)">V₂ 溶劑 C</text>
+<text x="348" y="52" text-anchor="end" font-size="13" fill="var(--ink)">V₁ 萃取相</text><text x="348" y="150" text-anchor="end" font-size="13" fill="var(--ink)">L₁ 萃餘相</text>
+</svg></figure><figure><figcaption>固液浸出：單一平衡級</figcaption><svg viewBox="0 0 360 190" role="img" aria-label="單段浸出：含溶質的固體 L0 與溶劑 V2 進入平衡級，澄清溢流 V1 與含固體的底流 L1 離開">
+<rect x="130" y="40" width="100" height="110" rx="10" fill="var(--k)" opacity=".14" stroke="var(--k)" stroke-width="2"/>
+<line x1="134" y1="95" x2="226" y2="95" stroke="var(--k)" stroke-dasharray="4 4"/>
+<text x="180" y="70" text-anchor="middle" font-size="13" fill="var(--ink)">溢流 V₁</text><text x="180" y="125" text-anchor="middle" font-size="13" fill="var(--ink)">底流 L₁＋B</text>
+<path class="flow" d="M10 62 H130" stroke="var(--c8)"/><path class="flow" d="M10 128 H130" stroke="var(--c7)"/>
+<path class="flow" d="M230 62 H350" stroke="var(--c7)"/><path class="flow" d="M230 128 H350" stroke="var(--c8)"/>
+<text x="12" y="52" font-size="13" fill="var(--ink)">L₀ 固體＋溶質</text><text x="12" y="150" font-size="13" fill="var(--ink)">V₂ 溶劑</text>
+<text x="348" y="52" text-anchor="end" font-size="13" fill="var(--ink)">V₁ 溢流（澄清液）</text><text x="348" y="150" text-anchor="end" font-size="13" fill="var(--ink)">L₁ 底流泥漿</text>
+</svg></figure></div>
+<p class="sub" style="margin-top:8px">流動虛線代表物流方向；萃取時 L、V 是兩個液相，浸出時 L 是含固體的底流、V 是澄清溢流。</p></div>
+</div>
+
+<div class="grid2">
+<div class="card ex">
+<h3>例題 4：用己烷浸出大豆油</h3>
+<div class="form">
+<label>大豆（kg）<input id="lF" type="number" value="100"></label>
+<label>含油（wt%）<input id="lO" type="number" value="20"></label>
+<label>新鮮己烷（kg）<input id="lS" type="number" value="100"></label>
+<label>N（kg 固體/kg 溶液）<input id="lN" type="number" value="1.5" step="0.1"></label>
+</div>
+<div id="lBars" style="display:grid;gap:8px"></div>
+<div class="exbar"><button class="cover">遮住解答，一步步練</button><button class="next" hidden>下一步</button></div>
+<ol class="steps" id="lSteps"></ol>
+</div>
+<div class="card">
+<h3>浸出速率</h3>
+<svg id="lrate" height="230" aria-label="批次浸出溶液濃度隨時間上升趨近飽和濃度的曲線" style="width:100%;display:block;border-radius:12px;background:var(--tint)"></svg>
+<div class="ctl"><label for="lk">k_L A / V（1/min） <b id="lkv"></b></label><input type="range" id="lk" min="0.02" max="0.5" step="0.01" value="0.12"></div>
+<div class="exbar"><button id="lrPlay">暫停</button></div>
+<div class="f">\[V\,\frac{dc_A}{dt}=k_L A\,(c_{AS}-c_A)\]</div>
+<div class="f">\[\ln\frac{c_{AS}-c_A}{c_{AS}-c_{A0}}=-\frac{k_L A}{V}\,t\]</div>
+</div>
+<div class="card ex">
+<h3>例題 3：丙酮從水轉移到苯</h3>
+<div class="form">
+<label>丙酮–水 A/RT<input id="acW" type="number" value="2.27" step="0.01"></label>
+<label>丙酮–苯 A/RT<input id="acB" type="number" value="0.47" step="0.01"></label>
+</div>
+<div class="exbar"><button class="cover">遮住解答，一步步練</button><button class="next" hidden>下一步</button></div>
+<ol class="steps" id="acSteps"></ol>
+<div class="f">\[\gamma_i x_i=\gamma_i^{*}x_i^{*}\qquad K_i=\frac{\gamma_i^{\infty}}{\gamma_i^{*\infty}}\qquad A_{ij}=RT\ln\gamma_{ij}^{\infty}\]</div>
+</div>
+<div class="card">
+<h3>浸出劑速查</h3>
+<div class="tbl"><table>
+<tr><th>浸出劑</th><th>典型目標</th></tr>
+<tr><td>酸</td><td>最常用；Cu、Zn、Ni、Co、Mn、廢鋰電池、污泥或灰中的重金屬、稀土、碳酸鹽礦</td></tr>
+<tr><td>鹼</td><td>高 pH 下易溶的兩性金屬或氧化物：鋁、強鹼下的矽與矽酸鹽、V、W、Mo、部分 As 與 Cr</td></tr>
+<tr><td>氨</td><td>與金屬形成穩定可溶錯合物：Cu、Ni、Co、Zn、Ag</td></tr>
+<tr><td>氰化物</td><td>形成極穩定錯合物，主要用於貴金屬：Au、Ag</td></tr>
+<tr><td>氯化物</td><td>形成金屬氯錯合物：Cu、Pd、Zn、Au、Ag、鉑族、稀土，以及飛灰、電子廢棄物、工業殘渣中的金屬</td></tr>
+<tr><td>有機溶劑</td><td>溶解有機物而非無機金屬：油、脂肪、植物萃取物、咖啡因、有機污染物、部分金屬–有機錯合物</td></tr>
+</table></div>
+<p class="sub">好的浸出劑：速率快、選擇性佳、易用、經濟、可再生。</p>
+</div>
+</div>
+
+<h3 class="addh">講義補充</h3>
+<div class="grid2">
+<div class="card" data-uk="CH8-A1">
+<h3>平衡圖怎麼讀</h3>
+<ul class="steps">
+<li>平衡反應 $\mathrm{A(aq)}\rightleftharpoons\mathrm{A(org)}$，分配比 $D=\dfrac{[\mathrm A]_{org}}{[\mathrm A]_{aq}}$（分液漏斗上層有機相、下層水相）。</li>
+<li>三角座標：三個頂點是純 A、B、C，任一點的三個質量分率相加為 1；雙節點曲線下方是兩相區。</li>
+<li>直角座標：橫軸 $x_A$（萃餘相）、縱軸 $y_A$（萃取相），平衡曲線表示溶質在兩液相間怎麼分配。</li>
+<li>單段萃取作圖：L₀（A＋B）和 V₂（純 C）連線，依 $x_{CM}=\dfrac{L_0x_{C0}+V_2y_{C2}}{M}$ 找出 M；過 M 的連結線兩端就是 L₁ 和 V₁，再用槓桿法則 $\dfrac{L}{V}=\dfrac{\overline{VM}}{\overline{LM}}$ 求量。</li>
+<li>單段浸出作圖（N 對 $y_A$、$x_A$）：上方曲線是底流（N vs $y_A$），溢流不含固體在 N = 0；$N_M=\dfrac{B}{L_0+V_2}$。因為平衡時兩相溶液組成相同，連結線是垂直線。</li>
+</ul>
+</div>
+<div class="card" data-uk="CH8-A2">
+<h3>苯甲酸平衡式（例題 1 的式子）</h3>
+<p class="sub">講義的反應圖：有機相（苯）中 HBz 會二聚，水相中 HBz 會解離。</p>
+<div class="f">\[\text{有機相：}\ 2\,\mathrm{HBz}\rightleftharpoons\mathrm{H_2Bz_2}\qquad\text{兩相間：}\ \mathrm{HBz_{aq}}\rightleftharpoons\mathrm{HBz_{org}}\qquad\text{水相：}\ \mathrm{HBz}\rightleftharpoons\mathrm{H^+}+\mathrm{Bz^-}\]</div>
+<ul class="steps">
+<li>$K_D$ 只描述同一種分子（HBz）在兩相的比；D 則是溶質「所有型態」的總濃度比。</li>
+<li>水相 pH 高 → Bz⁻ 多 → 分母變大 → D 變小；有機相濃度高 → 二聚體多 → D 變大。上方的滑桿可以直接試。</li>
+</ul>
+</div>
+</div>
+
+<div class="facts">
+<div><h4>什麼是萃取</h4><ul><li>用液體溶劑從液體或固體中移除某一成分；可在低溫進行，溫和、適合不穩定分子</li><li>液液萃取：用不互溶、對目標物親和力高的溶劑，從多成分溶液回收物質</li><li>固體萃取（浸出）：從不溶固體的混合物中溶出可溶物</li></ul></div>
+<div><h4>液液萃取的原理</h4><ul><li>視為平衡級程序；兩種化學性質不同的液體，依溶質在兩相的溶解度差異分離</li><li>平衡關係：平衡反應、分配比 D、平衡圖</li><li>三角座標表示三成分系統；直角座標畫出溶質在兩液相間的分布：雙節點曲線、連結線、槓桿法則</li><li>平衡時，成分在兩相的活性相同</li></ul></div>
+<div><h4>何時選液液萃取</h4><ul><li>相對揮發度低（&lt; 1.3），蒸餾困難</li><li>要移除不揮發成分</li><li>汽化熱高</li><li>熱敏感成分</li><li>濃度稀薄</li></ul></div>
+<div><h4>液液萃取的工業應用</h4><ul><li>芳香烴回收、咖啡去咖啡因、均相觸媒回收</li><li>盤尼西林製造、鈾與鈽回收、潤滑油萃取</li><li>廢水除酚、從水流中萃取酸</li></ul></div>
+<div><h4>浸出的原理</h4><ul><li>溶劑滲入固體，溶出溶質；溶質經固體孔隙內的溶液擴散出來</li><li>由目標物溶入溶劑（浸出劑）所驅動</li><li>三成分：溶質、被浸出的固體、溶劑；兩相：底流（泥漿）、溢流（液體）</li></ul></div>
+<div><h4>浸出的工業應用</h4><ul><li>礦石金屬回收、工業廢棄物有價金屬回收</li><li>焚化灰與飛灰處理、土壤與底泥整治</li><li>食品與天然物萃取、製藥與生化程序</li><li>環境資源回收、後續分離前的前處理</li></ul></div>
+</div>
+
+</div></div>
+</section>
+
+<!-- ============ CH9 ============ -->
+<section class="s9" id="ch9">
+<div class="band chap" style="background:#8f0f45">
+<div class="wrap">
+<div class="num">09</div>
+<div>
+<h2>結晶</h2>
+<p class="en">Crystallization</p>
+<ul>
+<li>固液分離；母液飽和即達平衡，溶解度受溫度、壓力影響</li>
+<li>驅動力是過飽和：先成核，再成長</li>
+<li>粒徑分布看 MSMPR；結構看晶胞、七大晶系、Miller 指數</li>
+<li>必算：含水合物的產率、CV、MSMPR、Miller 指數</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="band"><div class="wrap">
+
+<div class="lab">
+<div class="viz"><canvas id="nuc" style="aspect-ratio:16/10" aria-label="成核與晶體成長動畫：過飽和溶液中出現晶核並長大，小於臨界尺寸的晶核會再溶解；開啟攪拌時碰撞產生新晶核"></canvas></div>
+<div class="side">
+<div><h3>成核與成長</h3><p class="sub">過飽和度 S 越高，成核越快、臨界晶核越小。S 接近 1 時，小晶體溶解、大晶體繼續長大。</p></div>
+<div class="ctl"><label for="nS">過飽和度 S = c/c* <b id="nSv"></b></label><input type="range" id="nS" min="0.9" max="2" step="0.01" value="1.35"></div>
+<div class="exbar"><button id="nStir" aria-pressed="false">攪拌（接觸成核）</button><button id="nReset">重置</button><button id="nPlay">暫停</button></div>
+<div class="read"><div><small>晶體數</small><strong id="nCnt"></strong></div><div><small>臨界尺寸 r*</small><strong id="nRc"></strong></div></div>
+<div id="nHist" style="display:flex;align-items:flex-end;gap:4px;height:70px" aria-label="晶體粒徑分布直方圖"></div>
+<p class="sub">均相成核：過飽和溶液中自發形成；接觸成核：攪拌槳擾動或晶體互撞，撞下的碎片成為新晶核。</p>
+</div>
+</div>
+
+<div class="lab flip">
+<div class="side">
+<div><h3>MSMPR 粒徑分布</h3><p class="sub">穩態、完全混合、不分級、濃度均勻、進料無晶體。族群平衡積分後，ln n 對 L 是直線。</p></div>
+<div class="ctl"><label for="mG">成長速率 G（μm/min） <b id="mGv"></b></label><input type="range" id="mG" min="0.5" max="5" step="0.1" value="2"></div>
+<div class="ctl"><label for="mT">滯留時間 τ（min） <b id="mTv"></b></label><input type="range" id="mT" min="10" max="120" step="1" value="45"></div>
+<div class="read"><div><small>斜率 −1/(Gτ)</small><strong id="mSl"></strong></div><div><small>主要粒徑 L_D = 3Gτ</small><strong id="mLd"></strong></div></div>
+<div class="f">\[-\frac{\Delta n\,\Delta L}{n\,\Delta L}=\frac{Q\,\Delta t}{V}\;\Longrightarrow\; n=n^0\exp\!\left(-\frac{L}{G\tau}\right)\]</div>
+<div class="f">\[CV=\frac{100\,\left(PD_{16\%}-PD_{84\%}\right)}{2\,PD_{50\%}}\]</div>
+</div>
+<div class="viz"><svg id="msmpr" height="320" aria-label="MSMPR 族群密度 n 與質量分布對粒徑 L 的曲線，質量分布在 3Gτ 有峰值"></svg></div>
+</div>
+
+<div class="lab">
+<div class="viz"><canvas id="mil" style="aspect-ratio:1/1;max-height:420px;margin-inline:auto;cursor:grab" aria-label="旋轉的立方晶胞，塗色平面為輸入 Miller 指數對應的晶面"></canvas></div>
+<div class="side">
+<div><h3>Miller 指數（例題 2）</h3><p class="sub">截距 → 倒數 → 化成最小整數；平行某軸則該指數為 0。可拖曳旋轉立方體。</p></div>
+<div class="form" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<label>h<input id="mh" type="number" min="0" max="6" value="1"></label>
+<label>k<input id="mk" type="number" min="0" max="6" value="1"></label>
+<label>l<input id="ml" type="number" min="0" max="6" value="1"></label>
+</div>
+<div class="exbar" id="milPre"><button data-hkl="1,0,0">(100)</button><button data-hkl="1,1,0">(110)</button><button data-hkl="1,1,1">(111)</button><button data-hkl="4,2,1">(421)</button><button id="milPlay">暫停</button></div>
+<div class="seg" role="group" aria-label="晶格" id="latSeg"><button data-lat="sc" aria-pressed="true">簡單立方</button><button data-lat="bcc">體心 BCC</button><button data-lat="fcc">面心 FCC</button></div>
+<p class="say" id="milSay"></p>
+<div class="f">\[h:k:l=\frac{a}{x}:\frac{b}{y}:\frac{c}{z}=\frac{1}{n_x}:\frac{1}{n_y}:\frac{1}{n_z}\]</div>
+<div class="tbl"><table>
+<tr><th>晶系</th><th>邊長</th><th>夾角</th></tr>
+<tr><td>立方</td><td>a = b = c</td><td>全 90°</td></tr>
+<tr><td>正方</td><td>a = b ≠ c</td><td>全 90°</td></tr>
+<tr><td>斜方</td><td>a ≠ b ≠ c</td><td>全 90°</td></tr>
+<tr><td>六方</td><td>a = b ≠ c</td><td>γ = 120°</td></tr>
+<tr><td>三方</td><td>a = b = c</td><td>全等 ≠ 90°</td></tr>
+<tr><td>單斜</td><td>a ≠ b ≠ c</td><td>β ≠ 90°</td></tr>
+<tr><td>三斜</td><td>a ≠ b ≠ c</td><td>全不等</td></tr>
+</table></div>
+<p class="sub">晶胞可以在角以外再含構成單元：BCC 是 8 個角＋1 個體心，FCC 是 8 個角＋6 個面心。按上方按鈕在立方體上看。</p>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card ex">
+<h3>例題 1：Na₂CO₃·10H₂O 結晶產率</h3>
+<div class="form">
+<label>溶液（kg）<input id="cF" type="number" value="10000"></label>
+<label>Na₂CO₃（wt%）<input id="cW" type="number" value="30"></label>
+<label>溶解度（kg/100 kg 水）<input id="cS" type="number" value="21.5" step="0.1"></label>
+<label>蒸發水（% 溶液）<input id="cE" type="range" min="0" max="10" step="0.5" value="0" style="min-height:44px"></label>
+</div>
+<div id="cBars" style="display:grid;gap:8px"></div>
+<div class="exbar"><button class="cover">遮住解答，一步步練</button><button class="next" hidden>下一步</button></div>
+<ol class="steps" id="cSteps"></ol>
+<p class="sub">陷阱：晶體帶走結晶水，晶體中 Na₂CO₃ 只占 $\frac{106.0}{286.2}$。蒸發 3% 是講義的第二小題。</p>
+</div>
+<div class="card">
+<h3>成長速率：兩步串聯</h3>
+<div class="f">\[\text{質傳：}\ \frac{N_A}{A_i}=k_y\,(y_A-y_A^{\prime})\]</div>
+<div class="f">\[\text{表面反應：}\ \frac{N_A}{A_i}=k_s\,(y_A^{\prime}-y_{Ae})\]</div>
+<div class="f">\[\text{合併：}\ \frac{1}{K}=\frac{1}{k_y}+\frac{1}{k_s}\]</div>
+<div class="facts" style="margin-top:4px;grid-template-columns:minmax(0,1fr)">
+<div><h4>ΔL law</h4><p>同材料、幾何相似的晶體在同一溶液中成長速率相同，與大小無關：$\dfrac{\Delta L}{\Delta t}=G$。</p></div>
+<div><h4>溶解度與晶體大小</h4><p>小晶體單位質量表面能較高 → 溶解度較高 → 小的溶解、大的長大（延伸：Gibbs–Thomson）。</p></div>
+<div><h4>質量平衡與產率</h4><p>總量 $F=C+S+W$；溶質 $F\,w_F=C\,\dfrac{M_{\text{無水}}}{M_{\text{水合}}}+S\,\dfrac{s}{100+s}$。</p></div>
+</div>
+</div>
+</div>
+
+<h3 class="addh">講義補充</h3>
+<div class="grid2">
+<div class="card" data-uk="CH9-A1" style="grid-column:1/-1">
+<h3>粒徑分布圖與族群密度</h3>
+<div class="ax" id="axPSD"></div>
+<ul class="steps">
+<li>乾燥晶體過篩，畫「累積篩上百分比」對「粒徑 PD」：粒徑越小，累積百分比越大（曲線往右下）。</li>
+<li>從圖上讀 PD₁₆%、PD₅₀%、PD₈₄%，代入 \[CV=100\,\frac{PD_{16\%}-PD_{84\%}}{2\,PD_{50\%}}\] CV 越小，粒徑越均一。</li>
+<li>練習（數值為示意）：PD₁₆ = 0.62 mm、PD₅₀ = 0.40 mm、PD₈₄ = 0.28 mm → CV = 100 × 0.34 ÷ 0.80 = 42.5%。</li>
+<li>族群密度 $n=\dfrac{dN}{dL}$：在「累積晶體數 N 對粒徑 L」的曲線上，某點切線的斜率就是 n。</li>
+<li>MSMPR 族群平衡 $-\dfrac{\Delta n\,\Delta L}{n\,\Delta L}=\dfrac{Q\,\Delta t}{V}$，取極限得 $\dfrac{dn}{dL}=-\dfrac{n}{G\tau}$，所以 $n=n^0e^{-L/G\tau}$。</li>
+</ul>
+</div>
+<div class="card" data-uk="CH9-A2" style="grid-column:1/-1">
+<h3>堆積單元與晶體對稱性</h3>
+<div class="ax" id="axPack"></div>
+<ul class="steps">
+<li>晶體的構成單元必須以明確的對稱性排列，才能無縫填滿空間。</li>
+<li>講義的二維例子：C2（長方形）、C4（正方形）、C6（六角形）可以緊密排滿平面；C5（五角形）、C7（七角形）一定會留下空隙。</li>
+<li>所以晶格只允許 1、2、3、4、6 次旋轉對稱，沒有 5 次和 7 次；這也是晶體只分成七大晶系的原因。</li>
+<li>Miller 指數例題的三個面：只截 a 軸 → (100)；截 a、b 兩軸 → (110)；三軸各截 1 → (111)。上方立方體可以切換來看。</li>
+</ul>
+</div>
+</div>
+
+<div class="facts">
+<div><h4>結晶與溶解度</h4><ul><li>結晶是固液分離程序；晶體是由原子、離子或分子構成的固體</li><li>母液達到飽和即平衡；溶解度受溫度與壓力影響</li></ul></div>
+<div><h4>重要觀念</h4><ul><li>質量平衡：母液平衡、溶質平衡</li><li>產率：由溶液析出的晶體質量；由初始溶質濃度、最終溫度與該溫度下的溶解度算出</li><li>晶體成長速率可能很慢</li></ul></div>
+<div><h4>結晶過程</h4><ul><li>驅動力是過飽和：先成核，再成長</li><li>溶解度與晶體大小：小晶體單位質量表面能較高 → 小的溶解、大的長大</li><li>均相成核：小團簇不穩定易再溶解，過飽和度夠高才變成穩定晶核</li><li>接觸成核：接觸物干擾晶面、晶體互撞撞下細小生長物</li></ul></div>
+<div><h4>成長與粒徑</h4><ul><li>成長速率由質傳控制或表面反應控制</li><li>ΔL law：同材料、幾何相似的晶體在同一溶液中以相同速率成長，以長度增量 ΔL 量測；各晶面總傳送係數相同</li><li>MSMPR 是最重要的結晶器型式；乾燥晶體過篩得粒徑分布，以 CV 表示分散程度</li><li>族群密度 $n=\dfrac{dN}{dL}$</li></ul></div>
+<div><h4>晶體結構</h4><ul><li>構成單元的排列有明確的對稱性；二維晶格可用不同對稱的堆積單元排出</li><li>晶胞：晶格中重複排列的最小單位，以邊長 a、b、c 與夾角 α、β、γ 描述</li><li>七大晶系依晶胞邊長與夾角分類：立方、正方、斜方、六方、三方（菱面）、單斜、三斜</li><li>Miller 指數以晶面與晶軸截距的倒數描述晶面</li></ul></div>
+</div>
+
+</div></div>
+</section>
+
+<!-- ============ Formulas ============ -->
+<style>
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;margin-top:20px}
+.fs section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fs h3{font-size:20px;color:var(--k);margin-bottom:8px}
+.fr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.fr:last-child{border-bottom:0}
+.fr>div{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.fr span{color:var(--soft);font-size:15px}
+#fq{min-height:48px;width:min(100%,420px);border-radius:12px;border:1.5px solid var(--line);background:var(--panel);padding:0 14px}
+</style>
+<section class="band" id="formulas" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<h2 style="font-size:clamp(30px,4vw,44px);font-weight:900">公式總表</h2>
+<p class="sub" style="color:var(--soft);margin:8px 0 14px">輸入關鍵字篩選，例如「通量」「法拉第」「Miller」。</p>
+<input id="fq" type="search" placeholder="搜尋公式或意義" aria-label="搜尋公式">
+<div class="fs" id="fsList"></div>
+</div>
+</section>
+
+<!-- ============ Quiz ============ -->
+<style>
+#quiz{background:#0a3049;color:#eef6fa}
+.qz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:20px}
+.q{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.q p{font-weight:500}
+.q small{color:#9fc2d4}
+.q button{background:rgba(255,255,255,.08);color:#eef6fa;border-color:rgba(255,255,255,.2);text-align:left;padding:8px 14px;line-height:1.4}
+.q button.ok{background:#1f8a4c;border-color:#1f8a4c}
+.q button.no{background:#b3392f;border-color:#b3392f}
+.q .why{color:#cfe3ec;font-size:15px}
+.score{font:800 clamp(30px,4vw,44px) 'Figtree',sans-serif}
+</style>
+<section class="band" id="quiz">
+<div class="wrap">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
+<div><h2 style="font-size:clamp(30px,4vw,44px);font-weight:900">小測驗</h2><p style="color:#9fc2d4;margin-top:6px">點選答案立即看解析。</p></div>
+<div style="display:flex;align-items:center;gap:14px"><span class="score" id="qScore">0 / 0</span><button id="qReset" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)">重新作答</button></div>
+</div>
+<div class="qz" id="qz"></div>
+</div>
+</section>
+
+<footer class="band" style="color:var(--soft);font-size:14px">
+<div class="wrap">內容整理自 ENNV30054 分離程序講義 CH6–CH9；講義留白的公式依教科書標準形式補上，若與課堂版本不同以課堂為準。</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const fx = (x, d = 2) => Number.isFinite(x) ? x.toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d}) : '—';
+const SUP = {'-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'};
+const sci = (x, d = 2) => { if (!Number.isFinite(x) || x === 0) return '—'; const e = Math.floor(Math.log10(Math.abs(x))); const m = x / 10 ** e; return `${m.toFixed(d)}×10${String(e).split('').map(c => SUP[c]).join('')}`; };
+const num = id => parseFloat($('#' + id).value);
+const TX = String.raw;
+const tf = (x, d = 2) => fx(x, d).replace(/,/g, '{,}');
+const tsci = (x, d = 2) => { if (!Number.isFinite(x) || x === 0) return '—'; const e = Math.floor(Math.log10(Math.abs(x))); return (x / 10 ** e).toFixed(d) + '\\times10^{' + e + '}'; };
+const KOPT = {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '$', right: '$', display: false}], throwOnError: false, strict: 'ignore'};
+const typeset = el => { try { if (window.renderMathInElement) renderMathInElement(el, KOPT); } catch (e) { console.error(e); } };
+typeset(document.body);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+/* ---------- colours, canvas, animation loop ---------- */
+const C = {};
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.append(probe);
+function fillC() { for (const n of ['ink', 'soft', 'line', 'panel', 'tint', 'bg', 'c6', 'c7', 'c8', 'c9', 'ok', 'bad']) { probe.style.color = `var(--${n})`; C[n] = getComputedStyle(probe).color; } }
+fillC();
+const rgba = (c, a) => { const m = (c || '').match(/[\d.]+/g) || [0, 0, 0]; return `rgba(${m[0]},${m[1]},${m[2]},${a})`; };
+const anims = [], redraws = [];
+function onTheme() { fillC(); anims.forEach(a => a.dirty = true); redraws.forEach(f => f()); }
+const themeObs = new MutationObserver(onTheme); themeObs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', onTheme);
+
+function cv(el) {
+  const o = {el, ctx: el.getContext('2d'), w: 0, h: 0};
+  const fit = () => { const r = el.getBoundingClientRect(), d = devicePixelRatio || 1; if (!r.width) return; o.w = r.width; o.h = r.height; el.width = Math.round(r.width * d); el.height = Math.round(r.height * d); o.ctx.setTransform(d, 0, 0, d, 0, 0); if (o.onfit) o.onfit(); if (o.a) o.a.dirty = true; };
+  const cvObs = new ResizeObserver(fit); cvObs.observe(el); fit();
+  return o;
+}
+const visObs = new IntersectionObserver(es => es.forEach(e => { const a = anims.find(a => a.el === e.target); if (a) { a.vis = e.isIntersecting; a.dirty = true; } }), {rootMargin: '120px'});
+function anim(o, step, btn) {
+  const a = {el: o.el, step, vis: false, on: !RM, dirty: true}; o.a = a; anims.push(a); visObs.observe(o.el);
+  const sync = () => { if (btn) { btn.textContent = a.on ? '暫停' : '播放'; } };
+  if (btn) btn.addEventListener('click', () => { a.on = !a.on; sync(); });
+  sync(); return a;
+}
+let last = performance.now();
+function loop(t) {
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  for (const a of anims) {
+    if (!a.vis) continue;
+    if (a.on) { try { a.step(dt); } catch (e) { console.error(e); a.on = false; } }
+    else if (a.dirty) { a.dirty = false; try { a.step(0); } catch (e) { console.error(e); } }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+const warm = (a, sec) => { if (RM) return; for (let i = 0; i < sec * 20; i++) a.step(0.05); };
+
+function svgChart(el, draw) {
+  const f = () => { const w = el.clientWidth || 600, h = +el.getAttribute('height'); el.setAttribute('viewBox', `0 0 ${w} ${h}`); el.innerHTML = draw(w, h); };
+  const svgObs = new ResizeObserver(f); svgObs.observe(el); redraws.push(f); return f;
+}
+function bind(ids, f) { ids.forEach(id => $('#' + id).addEventListener('input', f)); f(); }
+function seg(sel, attr, f) { $$(sel + ' button[data-' + attr + ']').forEach(b => b.addEventListener('click', () => { $$(sel + ' button[data-' + attr + ']').forEach(x => x.setAttribute('aria-pressed', x === b)); f(b.dataset[attr]); })); }
+function toggle(btn, onTxt, offTxt, f) { btn.addEventListener('click', () => { const v = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', v); btn.textContent = v ? onTxt : offTxt; f(v); }); }
+const bars = rows => rows.map(r => `<div style="display:grid;grid-template-columns:minmax(6em,auto) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px"><span style="color:var(--soft)">${r[0]}</span><span style="height:12px;border-radius:6px;background:var(--tint);overflow:hidden;display:flex">${(Array.isArray(r[1]) ? r[1] : [[r[1], r[3] || 'var(--k)']]).map(s => `<i style="width:${clamp(s[0], 0, 100)}%;background:${s[1]};transition:width .4s"></i>`).join('')}</span><b style="font-family:'JetBrains Mono',monospace;font-size:13px">${r[2]}</b></div>`).join('');
+
+/* step lists with "cover" practice mode */
+function setSteps(ol, arr) { const card = ol.closest('.ex'); const n = card ? +(card.dataset.n || 0) : 0; ol.innerHTML = arr.map((s, i) => `<li class="${i < n ? 'shown' : ''}">${s}</li>`).join(''); typeset(ol); }
+$$('.ex').forEach(card => {
+  const cover = card.querySelector('.cover'), next = card.querySelector('.next');
+  if (!cover) return;
+  cover.addEventListener('click', () => { const on = !card.classList.contains('hide'); card.classList.toggle('hide', on); card.dataset.n = 0; card.querySelectorAll('.steps li').forEach(li => li.classList.remove('shown')); next.hidden = !on; cover.textContent = on ? '顯示全部解答' : '遮住解答，一步步練'; });
+  next.addEventListener('click', () => { const lis = card.querySelectorAll('.steps li'); const n = Math.min(lis.length, +(card.dataset.n || 0) + 1); card.dataset.n = n; lis.forEach((li, i) => li.classList.toggle('shown', i < n)); });
+});
+
+/* ================= CH6 hero: membrane sieving ================= */
+{
+  const o = cv($('#mem'));
+  const SP = [{n: '細菌', r: 8, col: '#ff8fb3'}, {n: '蛋白質', r: 5.5, col: '#f6b04a'}, {n: '二價離子', r: 4, col: '#b4c1ff'}, {n: '一價離子', r: 3, col: '#7fe0d6'}, {n: '水', r: 2, col: '#5aa9e6'}];
+  const CNT = [5, 8, 10, 14, 46];
+  const PR = {
+    MF: {p: [0, 1, 1, 1, 1], pore: 9, dp: '1–50 psi', w: 2, info: '<b>MF 微過濾</b>：截留微米級顆粒與細菌；親水多孔膜（陶瓷、聚合物），死端操作會在膜面形成濾餅。'},
+    UF: {p: [0, 0, 1, 1, 1], pore: 6, dp: '5–100 psi', w: 3, info: '<b>UF 超過濾</b>：截留分子量 500 至 10⁶ 以上的大分子；醋酸纖維素、聚碸等；高壓時受濃度極化與凝膠層限制。'},
+    NF: {p: [0, 0, .08, .55, 1], pore: 3.5, dp: '70–360 psi', w: 5, info: '<b>NF 奈米過濾</b>：介於 UF 與 RO 之間；略帶電的聚醯胺複合膜，靠 Donnan 排斥、溶解–擴散與毛細流，二價離子截留高。'},
+    RO: {p: [0, 0, 0, .02, 1], pore: 0, dp: '150–800 psi', w: 8, info: '<b>RO 逆滲透</b>：外加壓力大於滲透壓，幾乎只讓水通過；緻密層 0.1–10 μm 加多孔支撐層，溶解–擴散機制。'}
+  };
+  let mode = 'UF', P = [];
+  const TH = 16, mx = () => o.w * 0.58;
+  const make = (s, init) => ({s, x: init ? rnd(0, mx() - 24) : rnd(-40, -6), y: rnd(12, o.h - 12), vy: 0, st: 0, t: 0});
+  const reset = () => { P = []; CNT.forEach((n, s) => { for (let i = 0; i < n; i++) P.push(make(s, true)); }); };
+  reset(); o.onfit = () => { if (!P.length || P[0].y > o.h) reset(); };
+  const info = () => {
+    const pr = PR[mode];
+    $('#memInfo').innerHTML = `${pr.info}<br>操作壓差 <b>${pr.dp}</b>`;
+    $('#memRej').innerHTML = '<b style="font-size:13px">各成分截留率 R</b>' + SP.map((s, i) => `<div><small>${s.n}</small><span><i style="width:${(1 - pr.p[i]) * 100}%"></i></span><small>${Math.round((1 - pr.p[i]) * 100)}%</small></div>`).join('');
+  };
+  info();
+  const a = anim(o, dt => {
+    const {ctx, w, h} = o, m = mx(), pr = PR[mode];
+    for (const q of P) {
+      const sp = SP[q.s], v = 70 * (1.25 - sp.r / 10);
+      q.vy += rnd(-1, 1) * 260 * dt; q.vy *= 0.92; q.y += q.vy * dt;
+      if (q.y < sp.r + 2) { q.y = sp.r + 2; q.vy = Math.abs(q.vy); } if (q.y > h - sp.r - 2) { q.y = h - sp.r - 2; q.vy = -Math.abs(q.vy); }
+      if (q.st === 0) { q.x += v * dt; if (q.x + sp.r >= m) { if (Math.random() < pr.p[q.s]) q.st = 1; else { q.st = 2; q.t = rnd(1.5, 4.5); q.x = m - sp.r - rnd(0, q.s === 0 ? 26 : 14); } } }
+      else if (q.st === 1) { q.x += (q.x < m + TH ? 0.45 : 1) * v * dt; if (q.x > w + 12) Object.assign(q, make(q.s)); }
+      else if (q.st === 2) { q.t -= dt; q.x += rnd(-1, 1) * 8 * dt; if (q.t < 0) { q.st = 3; q.t = rnd(0.6, 1.2); } }
+      else { q.x -= v * 0.7 * dt; q.t -= dt; if (q.t < 0) q.st = 0; }
+    }
+    ctx.fillStyle = '#0a2c43'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0c3651'; ctx.fillRect(m + TH, 0, w - m - TH, h);
+    ctx.fillStyle = '#9cc3d6'; ctx.fillRect(m, 0, TH, h);
+    if (pr.pore > 0) { ctx.fillStyle = '#0c3651'; for (let y = 6; y < h; y += 15) ctx.fillRect(m, y, TH, pr.pore); }
+    else { ctx.fillStyle = '#e8f4f9'; ctx.fillRect(m, 0, 4, h); }
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = pr.w; ctx.lineCap = 'round';
+    for (let i = 1; i <= 3; i++) { const y = h * i / 4, x = 14; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 26, y); ctx.lineTo(x + 18, y - 6); ctx.moveTo(x + 26, y); ctx.lineTo(x + 18, y + 6); ctx.stroke(); }
+    for (const q of P) { const sp = SP[q.s]; ctx.beginPath(); ctx.arc(q.x, q.y, sp.r, 0, 7); ctx.fillStyle = sp.col; ctx.fill(); if (q.s < 2) { ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1; ctx.stroke(); } }
+    ctx.font = '600 13px "Noto Sans TC",sans-serif'; ctx.fillStyle = '#d7e9f2';
+    ctx.fillText('進料側（加壓 ΔP）', 48, 20); ctx.fillText('透過側', m + TH + 10, 20);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#0a2c43'; ctx.fillRect(m - 22, 30, TH + 44, 20); ctx.fillStyle = '#d7e9f2'; ctx.fillText(pr.pore > 0 ? '多孔膜' : '緻密膜', m + TH / 2, 45); ctx.textAlign = 'left';
+    let lx = 48; const ly = h - 10; ctx.font = '13px "Noto Sans TC",sans-serif';
+    for (const sp of SP) { if (lx > m - 60) break; ctx.beginPath(); ctx.arc(lx, ly - 4, Math.min(sp.r, 5), 0, 7); ctx.fillStyle = sp.col; ctx.fill(); ctx.fillStyle = '#d7e9f2'; ctx.fillText(sp.n, lx + 8, ly); lx += ctx.measureText(sp.n).width + 24; }
+  }, $('#memPlay'));
+  seg('#memSeg', 'm', v => { mode = v; P.forEach(q => { if (q.st !== 1) q.st = 0; }); info(); a.dirty = true; });
+}
+
+/* ================= CH6 osmosis ================= */
+{
+  const o = cv($('#osm'));
+  let hd = 0, X = [], S = [], acc = 0;
+  const geo = () => ({x0: 16, x1: o.w - 16, top: 34, bot: o.h - 16, mid: o.w / 2});
+  const mkS = () => { const g = geo(); return {x: rnd(g.mid + 10, g.x1 - 10), y: rnd(g.top + 60, g.bot - 8), vx: rnd(-20, 20), vy: rnd(-20, 20), c: Math.random() < .5}; };
+  for (let i = 0; i < 26; i++) S.push(mkS());
+  o.onfit = () => { S = S.map(mkS); };
+  const vals = () => { const c = num('osC'), P = num('osP'), pi = 2 * c * 0.08314 * 298.15; return {c, P, pi, net: P - pi}; };
+  const upd = () => {
+    const {c, P, pi, net} = vals();
+    $('#osCv').textContent = fx(c, 2) + ' mol/L'; $('#osPv').textContent = fx(P, 1) + ' bar';
+    $('#osPi').textContent = fx(pi, 1) + ' bar'; $('#osNet').textContent = (net > 0 ? '+' : '') + fx(net, 1) + ' bar';
+    $('#osSay').innerHTML = Math.abs(net) < 0.6 ? '接近平衡：$\\Delta P\\approx\\pi$，水的淨通量 $N_w\\approx0$。' : net < 0 ? '滲透：$\\Delta P<\\pi$，水自純水側流向鹽水側（稀 → 濃）。' : '逆滲透：$\\Delta P>\\pi$，水被壓回純水側，鹽被膜截留。'; typeset($('#osSay'));
+    a.dirty = true;
+  };
+  const a = anim(o, dt => {
+    const {ctx, w, h} = o, g = geo(), {P, net} = vals();
+    hd += (clamp(-net * 1.4, -70, 70) - hd) * dt * 0.9;
+    acc += Math.min(Math.abs(net), 40) * 0.5 * dt;
+    while (acc > 1) { acc--; const dir = net < 0 ? 1 : -1; X.push({x: g.mid - dir * 34, y: rnd(g.top + 80, g.bot - 10), dir}); }
+    X = X.filter(p => (p.x += p.dir * 55 * dt, Math.abs(p.x - g.mid) < 36));
+    const base = (g.top + g.bot) / 2 - 10, yL = base + hd / 2, yR = base - hd / 2;
+    for (const s of S) { s.x += s.vx * dt; s.y += s.vy * dt; s.vx += rnd(-1, 1) * 60 * dt; s.vy += rnd(-1, 1) * 60 * dt; if (s.x < g.mid + 6 || s.x > g.x1 - 6) s.vx *= -1; if (s.y < yR + 6 || s.y > g.bot - 6) s.vy *= -1; s.x = clamp(s.x, g.mid + 6, g.x1 - 6); s.y = clamp(s.y, yR + 6, g.bot - 6); }
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = rgba(C.c7, .16); ctx.fillRect(g.x0, yL, g.mid - g.x0, g.bot - yL);
+    ctx.fillStyle = rgba(C.c6, .22); ctx.fillRect(g.mid, yR, g.x1 - g.mid, g.bot - yR);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.strokeRect(g.x0, g.top, g.x1 - g.x0, g.bot - g.top);
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = C.c6; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(g.mid, g.top); ctx.lineTo(g.mid, g.bot); ctx.stroke(); ctx.setLineDash([]);
+    for (const s of S) { ctx.beginPath(); ctx.arc(s.x, s.y, 3.2, 0, 7); ctx.fillStyle = s.c ? C.c9 : C.c8; ctx.fill(); }
+    for (const p of X) { ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, 7); ctx.fillStyle = C.c7; ctx.fill(); }
+    if (P > 0) { const pw = 10 + P / 60 * 12; ctx.fillStyle = C.soft; ctx.fillRect(g.mid + 4, yR - pw, g.x1 - g.mid - 8, pw); ctx.fillRect((g.mid + g.x1) / 2 - 4, g.top - 20, 8, yR - pw - g.top + 20); }
+    ctx.font = '600 14px "Noto Sans TC",sans-serif'; ctx.fillStyle = C.ink;
+    ctx.fillText('純水', g.x0 + 10, g.top - 10); ctx.fillText('鹽水', g.x1 - 40, g.top - 10); ctx.fillText('半透膜', g.mid - 22, g.bot + 14 > h ? g.bot - 4 : g.bot + 14);
+    if (Math.abs(net) > 0.6) { const dir = net < 0 ? 1 : -1, len = 20 + Math.min(Math.abs(net), 40) * 1.6, y = g.top + 52, x = g.mid; ctx.strokeStyle = C.c7; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - dir * len / 2, y); ctx.lineTo(x + dir * len / 2, y); ctx.lineTo(x + dir * (len / 2 - 10), y - 8); ctx.moveTo(x + dir * len / 2, y); ctx.lineTo(x + dir * (len / 2 - 10), y + 8); ctx.stroke(); ctx.fillStyle = C.c7; ctx.fillText('水', x - 7, y - 14); }
+  });
+  bind(['osC', 'osP'], upd);
+}
+
+/* ================= CH6 dialysis profile ================= */
+{
+  const el = $('#dial');
+  let r = {};
+  const calc = () => {
+    const K = num('dK'), D = num('dD') * 1e-11, L = num('dL') * 1e-5, k2 = num('dk2') * 1e-5, k1v = num('dk1'), k1 = k1v >= 21 ? Infinity : k1v * 1e-5;
+    const c1 = 3e-2, c2 = 0.5e-2, r1 = 1 / k1, rm = L / (D * K), r2 = 1 / k2, R = r1 + rm + r2, N = (c1 - c2) / R;
+    r = {K, c1, c2, r1, rm, r2, R, N, c1i: c1 - N * r1, c2i: c2 + N * r2}; r.c1s = K * r.c1i; r.c2s = K * r.c2i;
+    $('#dKv').textContent = fx(K, 1); $('#dDv').textContent = fx(num('dD'), 1); $('#dLv').textContent = fx(num('dL'), 1); $('#dk2v').textContent = fx(num('dk2'), 2); $('#dk1v').textContent = k1v >= 21 ? '∞' : fx(k1v, 1);
+    $('#dN').textContent = sci(N); $('#dShare').textContent = Math.round(rm / R * 100) + '%';
+    $('#dBars').innerHTML = bars([['液膜 1/k_c1', r1 / R * 100, Math.round(r1 / R * 100) + '%', 'var(--c7)'], ['薄膜 L/(DK′)', rm / R * 100, Math.round(rm / R * 100) + '%'], ['液膜 1/k_c2', r2 / R * 100, Math.round(r2 / R * 100) + '%', 'var(--c8)']]);
+    draw();
+  };
+  const draw = svgChart(el, (w, h) => {
+    if (!r.N) return '';
+    const l = 58, rt = 14, t = 18, b = 44, W = w - l - rt, H = h - t - b, ymax = Math.max(r.c1, r.c1s) * 1.18;
+    const X = f => l + f * W, Y = c => t + H - c / ymax * H;
+    const xa = X(.16), xb = X(.3), xc = X(.7), xd = X(.84);
+    const p = `M${X(0)},${Y(r.c1)} L${xa},${Y(r.c1)} Q${xb - 8},${Y(r.c1)} ${xb},${Y(r.c1i)} L${xb},${Y(r.c1s)} L${xc},${Y(r.c2s)} L${xc},${Y(r.c2i)} Q${xc + 8},${Y(r.c2)} ${xd},${Y(r.c2)} L${X(1)},${Y(r.c2)}`;
+    const lab = (x, c, s, dy = -8, anc = 'middle') => `<circle cx="${x}" cy="${Y(c)}" r="4" fill="var(--k)"/><text x="${x}" y="${Y(c) + dy}" text-anchor="${anc}" font-size="13" fill="var(--ink)">${s} ${fx(c * 100, 2)}</text>`;
+    let g = `<rect x="${xb}" y="${t}" width="${xc - xb}" height="${H}" fill="var(--k)" opacity=".12"/>`;
+    for (let i = 0; i <= 4; i++) { const c = ymax * i / 4; g += `<line x1="${l}" x2="${w - rt}" y1="${Y(c)}" y2="${Y(c)}" stroke="var(--line)"/><text x="${l - 6}" y="${Y(c) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${fx(c * 100, 1)}</text>`; }
+    g += `<path d="${p}" fill="none" stroke="var(--k)" stroke-width="3"/>`;
+    g += lab(X(.06), r.c1, 'c₁') + lab(xb - 4, r.c1i, 'c₁ᵢ', 18, 'end') + lab(xb + 4, r.c1s, 'c₁ᵢˢ', -8, 'start') + lab(xc - 4, r.c2s, 'c₂ᵢˢ', -10, 'end') + lab(xc + 4, r.c2i, 'c₂ᵢ', -8, 'start') + lab(X(.94), r.c2, 'c₂', -8);
+    g += ['液膜 1', '薄膜', '液膜 2'].map((s, i) => `<text x="${[X(.15), X(.5), X(.85)][i]}" y="${h - 22}" text-anchor="middle" font-size="13" fill="var(--soft)">${s}</text>`).join('');
+    g += `<text x="${l}" y="${h - 4}" font-size="13" fill="var(--soft)">濃度單位 ×10⁻² kg mol/m³</text>`;
+    return g;
+  });
+  bind(['dK', 'dD', 'dL', 'dk2', 'dk1'], calc);
+}
+
+/* ================= CH6 calculators ================= */
+const MU = [1.792, 1.731, 1.674, 1.620, 1.569, 1.519, 1.473, 1.428, 1.386, 1.346, 1.307, 1.271, 1.235, 1.202, 1.169, 1.139, 1.109, 1.081, 1.053, 1.027, 1.002, .978, .955, .933, .911, .890, .871, .851, .833, .815, .798, .781, .765, .749, .734, .719, .705, .692, .678, .666, .653];
+const mu = T => { const t = clamp(T, 0, 40), i = Math.min(39, Math.floor(t)); return MU[i] + (MU[i + 1] - MU[i]) * (t - i); };
+bind(['sf1', 'sp1', 'st1', 'sf2', 'sp2', 'st2'], () => {
+  const J1 = num('sf1'), P1 = num('sp1'), T1 = num('st1'), J2 = num('sf2'), P2 = num('sp2'), T2 = num('st2');
+  const s1 = J1 / P1, s2 = J2 / P2, c1 = s1 * mu(T1) / mu(20), c2 = s2 * mu(T2) / mu(20), ch = (c2 - c1) / c1 * 100, raw = (s2 - s1) / s1 * 100;
+  setSteps($('#sfSteps'), [
+    TX`未校正比通量：$\dfrac{${tf(J1, 0)}}{${tf(P1)}}=\mathbf{${tf(s1, 1)}}$，$\dfrac{${tf(J2, 0)}}{${tf(P2)}}=\mathbf{${tf(s2, 1)}}$ L/m²·h·bar（看起來 ${raw >= 0 ? '+' : ''}${fx(raw, 0)}%）`,
+    TX`黏度：$\mu_{${fx(T1, 0)}^{\circ}\mathrm{C}}=${tf(mu(T1), 3)}$、$\mu_{${fx(T2, 0)}^{\circ}\mathrm{C}}=${tf(mu(T2), 3)}$、$\mu_{20^{\circ}\mathrm{C}}=1.002$ mPa·s`,
+    TX`校正：$${tf(s1, 1)}\times\dfrac{${tf(mu(T1), 3)}}{1.002}=\mathbf{${tf(c1, 1)}}$；$${tf(s2, 1)}\times\dfrac{${tf(mu(T2), 3)}}{1.002}=\mathbf{${tf(c2, 1)}}$`,
+    TX`變化 $=\dfrac{${tf(c2, 1)}-${tf(c1, 1)}}{${tf(c1, 1)}}\times100\%$`,
+    `<span class="ans">變化 ${ch >= 0 ? '+' : ''}${fx(ch, 1)}%：${ch < -0.5 ? '比通量下降，膜有輕微積垢' : ch > 0.5 ? '比通量上升' : '幾乎沒有改變'}</span>`]);
+});
+bind(['opc', 'opt', 'rcf', 'rcp', 'rqp', 'rr'], () => {
+  const c = num('opc'), T = num('opt') + 273.15, Vm = 1 / 997, n = 2 * c * 1e-3, pi = n * 8314.3 * T / Vm;
+  const cf = num('rcf'), cp = num('rcp'), R = (cf - cp) / cf * 100, qp = num('rqp'), rr = num('rr') / 100, qf = qp / rr;
+  setSteps($('#roSteps'), [
+    TX`$V_m=\dfrac{1.000\ \mathrm{kg}}{997\ \mathrm{kg/m^3}}=1.003\times10^{-3}\ \mathrm{m^3}$；$n=2\times${tf(c)}=${tf(2 * c)}$ g mol（NaCl 解離成 2 個粒子）`,
+    TX`$\pi=\dfrac{nRT}{V_m}=\dfrac{(${tsci(n)})(8314)(${tf(T, 2)})}{1.003\times10^{-3}}$`,
+    TX`<span class="ans">$\pi\approx${tsci(pi)}$ Pa（${fx(pi / 1e5)} bar）</span>`,
+    TX`$R=\dfrac{C_f-C_p}{C_f}=\dfrac{${tf(cf, 0)}-${tf(cp, 0)}}{${tf(cf, 0)}}=\mathbf{${tf(R, 1)}\%}$；通過率 $=1-R=\mathbf{${tf(100 - R, 1)}\%}$`,
+    TX`$Q_f=\dfrac{Q_p}{r}=\dfrac{${tf(qp, 1)}}{${tf(rr)}}=\mathbf{${tf(qf, 1)}}$ CMD；濃縮液 $Q_f-Q_p=\mathbf{${tf(qf - qp, 1)}}$ CMD`]);
+});
+bind(['u_q', 'u_j', 'u_c', 'u_b', 'u_cl', 'u_it', 'u_a', 'u_pm', 'u_bw', 'u_max'], () => {
+  const q = num('u_q'), J = num('u_j'), cyc = num('u_c'), bw = num('u_b'), cl = num('u_cl') * 60 / 30, it = num('u_it'), A = num('u_a'), pm = num('u_pm'), bv = num('u_bw'), mx = num('u_max');
+  const n = (1440 - cl - it) / (cyc + bw), bt = n * bw, on = 1440 - cl - it - bt, f = on / 1440;
+  const V = J * pm * A * cyc / 60, r = (V - bv) / V, qf = q / r, area = qf / (J / 1000 * 24 * f), mods = Math.ceil(area / A), racks = Math.ceil(mods / mx), per = Math.ceil(mods / racks);
+  setSteps($('#ufSteps'), [
+    TX`(a) 清洗 $\dfrac{${tf(num('u_cl'), 0)}\times60}{30}=${tf(cl, 1)}$ min/d；測試 ${fx(it, 0)} min/d；反洗次數 $\dfrac{1440-${tf(cl, 0)}-${tf(it, 0)}}{${tf(cyc, 0)}+${tf(bw, 0)}}=${tf(n, 1)}$ 次 → ${fx(bt, 1)} min/d`,
+    TX`線上生產係數 $=\dfrac{1440-${tf(cl, 0)}-${tf(it, 0)}-${tf(bt, 1)}}{1440}=\mathbf{${tf(f, 3)}}$`,
+    TX`(b) 每循環過濾 $${tf(J, 0)}\times${tf(pm * A, 0)}\times\dfrac{${tf(cyc, 0)}}{60}=${tf(V, 1)}$ L；回收率 $r=\dfrac{${tf(V, 1)}-${tf(bv, 0)}}{${tf(V, 1)}}=\mathbf{${tf(r * 100, 1)}\%}$`,
+    TX`(c) $Q_{feed}=\dfrac{Q}{r}=\dfrac{${tf(q, 0)}}{${tf(r, 3)}}=\mathbf{${tf(qf, 0)}}$ m³/d`,
+    TX`(d) $A=\dfrac{Q_{feed}}{J\times24\times f}=\dfrac{${tf(qf, 0)}}{${tf(J / 1000, 3)}\times24\times${tf(f, 3)}}=\mathbf{${tf(area, 0)}}$ m²`,
+    TX`(e) 模組 $\dfrac{${tf(area, 0)}}{${tf(A, 0)}}\rightarrow${tf(mods, 0)}$ 個；架數 $\dfrac{${tf(mods, 0)}}{${tf(mx, 0)}}\rightarrow\mathbf{${tf(racks, 0)}}$ 架`,
+    `<span class="ans">(f) 每架 ${fx(per, 0)} 個模組（共 ${fx(per * racks, 0)} 個）</span>`]);
+});
+
+/* ================= CH6 pressure effect ================= */
+{
+  let mode = 'uf';
+  const M = {
+    uf: {sub: 'UF：低壓時通量隨壓力線性上升；壓力再高，濃度極化形成凝膠層，通量趨於平穩，再加壓也沒用。進料越濃，平台越低。', c: v => 0.5 + v / 100 * 19.5, p: v => v, cu: 'g/L', pmax: 100,
+      f: TX`\[N_w=A_w(\Delta P-\Delta\pi)\qquad\text{高壓時}\;N_w\to k_c\ln\frac{c_g}{c_1}\]`},
+    ro: {sub: 'RO：壓力必須先超過滲透壓才有產水，之後水通量隨 ΔP − Δπ 線性上升；溶質通量不隨壓力變，所以截留率跟著提高。操作壓力 150–800 psi。', c: v => 1 + v / 100 * 39, p: v => v * 10, cu: 'g/L TDS', pmax: 1000,
+      f: TX`\[N_w=A_w(\Delta P-\Delta\pi)\qquad R=\frac{B(\Delta P-\Delta\pi)}{1+B(\Delta P-\Delta\pi)}\]`}
+  };
+  const uf = (P, c) => { const lim = 40 * Math.log(30 / c); return lim * Math.tanh(P / lim); };
+  const draw = svgChart($('#pe'), (w, h) => {
+    const m = M[mode], c = m.c(num('peC')), P = m.p(num('peP'));
+    const l = 48, rt = mode === 'ro' ? 48 : 16, t = 16, b = 42, W = w - l - rt, H = h - t - b;
+    const X = p => l + p / m.pmax * W;
+    let g = '';
+    if (mode === 'uf') {
+      const ymax = 160, Y = v => t + H - clamp(v, 0, ymax) / ymax * H, lim = 40 * Math.log(30 / c), N = uf(P, c);
+      for (let v = 0; v <= ymax; v += 40) g += `<line x1="${l}" x2="${w - rt}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${v}</text>`;
+      for (let p = 0; p <= 100; p += 25) g += `<text x="${X(p)}" y="${h - 24}" text-anchor="middle" font-size="13" fill="var(--soft)">${p}</text>`;
+      g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(100)}" stroke="var(--soft)" stroke-dasharray="5 4"/><text x="${X(78)}" y="${Y(78) - 8}" font-size="13" fill="var(--soft)">純水</text>`;
+      [1, 10].forEach(cc => { let d = ''; for (let i = 0; i <= 100; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(uf(i, cc)).toFixed(1); g += `<path d="${d}" fill="none" stroke="var(--k)" stroke-width="1.5" opacity=".35"/>`; });
+      let d = ''; for (let i = 0; i <= 100; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(uf(i, c)).toFixed(1);
+      g += `<line x1="${l}" x2="${w - rt}" y1="${Y(lim)}" y2="${Y(lim)}" stroke="var(--c8)" stroke-dasharray="4 4"/><text x="${w - rt - 4}" y="${Y(lim) - 6}" text-anchor="end" font-size="13" fill="var(--c8)">凝膠層平台 k_c ln(c_g/c₁)</text>`;
+      g += `<path d="${d}" fill="none" stroke="var(--k)" stroke-width="3.5"/><circle cx="${X(P)}" cy="${Y(N)}" r="6" fill="var(--k)" stroke="var(--panel)" stroke-width="2"/>`;
+      g += `<text x="${l}" y="${h - 6}" font-size="13" fill="var(--soft)">ΔP（psi）　縱軸 N_w（示意）；淡線為 1 與 10 g/L</text>`;
+      const zone = P < 0.5 * lim ? '壓力控制區：通量約正比於 ΔP' : P > 1.5 * lim ? '質傳控制區：凝膠層限制，加壓幾乎無效' : '過渡區：開始出現濃度極化';
+      $('#peRead').innerHTML = `<div><small>水通量 N_w</small><strong>${fx(N, 0)}</strong></div><div><small>平台上限</small><strong>${fx(lim, 0)}</strong></div>`;
+      $('#peSay').textContent = zone;
+    } else {
+      const pi = 11.2 * c, B = 0.08, Aw = 0.05, ymax = 50, Y = v => t + H - clamp(v, 0, ymax) / ymax * H, YR = r => t + H - r * H;
+      const N = Math.max(0, Aw * (P - pi)), dP = Math.max(0, P - pi), R = B * dP / (1 + B * dP), cp = c * 1000 * (1 - R);
+      g += `<rect x="${X(150)}" y="${t}" width="${X(800) - X(150)}" height="${H}" fill="var(--k)" opacity=".07"/><text x="${X(475)}" y="${t + 16}" text-anchor="middle" font-size="13" fill="var(--soft)">常用操作範圍 150–800 psi</text>`;
+      for (let v = 0; v <= ymax; v += 10) g += `<line x1="${l}" x2="${w - rt}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${v}</text>`;
+      for (let r = 0; r <= 1; r += .25) g += `<text x="${w - rt + 6}" y="${YR(r) + 4}" font-size="13" fill="var(--c6)">${r * 100}%</text>`;
+      for (let p = 0; p <= 1000; p += 250) g += `<text x="${X(p)}" y="${h - 24}" text-anchor="middle" font-size="13" fill="var(--soft)">${p}</text>`;
+      let dn = '', dr = ''; for (let i = 0; i <= 200; i++) { const p = i * 5, dd = Math.max(0, p - pi); dn += (i ? 'L' : 'M') + X(p).toFixed(1) + ',' + Y(Aw * dd).toFixed(1); dr += (i ? 'L' : 'M') + X(p).toFixed(1) + ',' + YR(B * dd / (1 + B * dd)).toFixed(1); }
+      g += `<line x1="${X(pi)}" x2="${X(pi)}" y1="${t}" y2="${t + H}" stroke="var(--c8)" stroke-dasharray="4 4"/><text x="${X(pi) + 6}" y="${t + H - 8}" font-size="13" fill="var(--c8)">π = ${fx(pi, 0)} psi</text>`;
+      g += `<path d="${dr}" fill="none" stroke="var(--c6)" stroke-width="2" stroke-dasharray="6 4"/><path d="${dn}" fill="none" stroke="var(--k)" stroke-width="3.5"/><circle cx="${X(P)}" cy="${Y(N)}" r="6" fill="var(--k)" stroke="var(--panel)" stroke-width="2"/>`;
+      g += `<text x="${l}" y="${h - 6}" font-size="13" fill="var(--soft)">ΔP（psi）　實線 N_w（L/m²·h，示意）、虛線截留率 R</text>`;
+      $('#peRead').innerHTML = `<div><small>滲透壓 π</small><strong>${fx(pi, 0)} psi</strong></div><div><small>水通量 N_w</small><strong>${fx(N, 1)}</strong></div><div><small>截留率 R</small><strong>${fx(R * 100, 1)}%</strong></div><div><small>產水濃度</small><strong>${fx(cp, 0)} mg/L</strong></div>`;
+      $('#peSay').textContent = P <= pi ? 'ΔP 還沒超過滲透壓：沒有產水（反而會發生滲透）。' : '加壓 → 水通量上升、截留率上升；進料濃度變高 → π 變大、同壓力下產水濃度變高。';
+    }
+    return g;
+  });
+  const upd = () => { const m = M[mode]; $('#peSub').textContent = m.sub; $('#peCv').textContent = fx(m.c(num('peC')), 1) + ' ' + m.cu; $('#pePv').textContent = fx(m.p(num('peP')), 0) + ' psi'; const f = $('#peF'); f.textContent = m.f; typeset(f); draw(); };
+  seg('#peSeg', 'pe', v => { mode = v; upd(); });
+  bind(['peC', 'peP'], upd);
+}
+
+/* ================= CH6 fouling & backwash ================= */
+{
+  const o = cv($('#fo'));
+  let mode = 'block', P = [], pores = [], cake = [], hist = [], acc = 0, ht = 0, bw = 0, nbw = 0, stuck = [];
+  const SAY = {block: '孔洞阻塞：顆粒大小和孔相近，直接塞住孔口；反洗能沖開大部分。', narrow: '孔洞縮窄：比孔小的顆粒進入孔內、沉積在孔壁，孔越來越窄；多屬不可逆，反洗效果有限。', cake: '濾餅層：比孔大的顆粒在膜面越堆越厚，濾餅阻力 R_c 上升；反洗最容易移除。'};
+  const geo = () => ({my: o.h * 0.36, mh: o.h * 0.13, cy0: o.h * 0.6, cy1: o.h - 14});
+  const reset = () => { P = []; stuck = []; hist = []; nbw = 0; const n = 9; pores = Array.from({length: n}, (_, i) => ({x: o.w * (i + 0.5) / n, w0: 11, w: 11, blk: false, dep: []})); cake = new Array(Math.ceil(o.w / 6) + 1).fill(0); };
+  reset(); o.onfit = reset;
+  const flux = () => { if (mode === 'block') return pores.filter(p => !p.blk).length / pores.length; if (mode === 'narrow') return pores.reduce((s, p) => s + (p.w / p.w0) ** 2, 0) / pores.length; const avg = cake.reduce((s, v) => s + v, 0) / cake.length; return 1 / (1 + avg / 12); };
+  const a = anim(o, dt => {
+    const {ctx, w, h} = o, g = geo();
+    if (dt) {
+      if (bw > 0) bw -= dt;
+      else { acc += (mode === 'block' ? 2 : 7) * dt; while (acc > 1) { acc--; P.push({x: rnd(8, w - 8), y: -6, r: mode === 'block' ? 5.5 : mode === 'narrow' ? 2.2 : 6.5, dn: false}); } }
+      for (const q of P) {
+        if (bw > 0) { q.y -= 160 * dt; continue; }
+        if (q.dn) { q.y += 40 * dt; continue; }
+        q.y += 75 * dt;
+        const open = pores.filter(p => !p.blk); const tgt = open.length ? open.reduce((m, p) => Math.abs(p.x - q.x) < Math.abs(m.x - q.x) ? p : m) : null;
+        if (tgt && q.y > g.my - 70 && mode !== 'cake') q.x += (tgt.x - q.x) * 2.2 * dt;
+        if (mode === 'cake') { const i = Math.round(q.x / 6); if (q.y >= g.my - cake[i] - q.r) { for (let k = -1; k <= 1; k++) if (cake[i + k] !== undefined) cake[i + k] = Math.min(g.my - 6, cake[i + k] + (k ? 2.5 : 5)); q.gone = true; } }
+        else if (q.y >= g.my - q.r) {
+          const p = pores.find(p => Math.abs(p.x - q.x) < p.w / 2 + 1);
+          if (mode === 'block') { if (p && !p.blk) { p.blk = true; stuck.push({x: p.x, y: g.my - q.r + 2, r: q.r, pore: p}); } else stuck.push({x: q.x, y: g.my - q.r, r: q.r}); q.gone = true; }
+          else if (p && p.w > 2.5) { q.dn = true; q.x = p.x; q.p = p; q.stop = g.my + rnd(4, g.mh - 4); }
+          else { q.gone = true; }
+        }
+        if (q.dn && q.y > q.stop) { q.p.w = Math.max(1.5, q.p.w - 0.45); q.p.dep.push(q.y); q.gone = true; }
+      }
+      P = P.filter(q => !q.gone && q.y > -20); if (stuck.length > 220) stuck = stuck.filter((s2, i) => s2.pore || i > stuck.length - 160);
+      ht += dt; if (ht > .1) { ht = 0; hist.push(flux()); if (hist.length > 260) hist.shift(); }
+    }
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = rgba(C.c7, .1); ctx.fillRect(0, 0, w, g.my);
+    ctx.fillStyle = rgba(C.soft, .55); ctx.fillRect(0, g.my, w, g.mh);
+    for (const p of pores) { ctx.fillStyle = rgba(C.c7, .25); ctx.clearRect(p.x - p.w0 / 2, g.my, p.w0, g.mh); ctx.fillStyle = rgba(C.soft, .55); ctx.fillRect(p.x - p.w0 / 2, g.my, (p.w0 - p.w) / 2, g.mh); ctx.fillRect(p.x + p.w / 2, g.my, (p.w0 - p.w) / 2, g.mh); ctx.fillStyle = rgba(C.c7, .18); ctx.fillRect(p.x - p.w / 2, g.my, p.w, g.mh); for (const y of p.dep.slice(-8)) { ctx.beginPath(); ctx.arc(p.x + (Math.random() < .5 ? -1 : 1) * p.w / 2, y, 2, 0, 7); ctx.fillStyle = C.c8; ctx.fill(); } }
+    if (mode === 'cake') { ctx.beginPath(); ctx.moveTo(0, g.my); cake.forEach((v, i) => ctx.lineTo(i * 6, g.my - v)); ctx.lineTo(w, g.my); ctx.closePath(); ctx.fillStyle = rgba(C.c8, .35); ctx.fill(); }
+    for (const s of stuck) { if (mode === 'cake') continue; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fillStyle = C.c8; ctx.fill(); }
+    for (const q of P) { ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 7); ctx.fillStyle = C.c8; ctx.fill(); }
+    if (bw > 0) { ctx.strokeStyle = C.c7; ctx.lineWidth = 3; for (let x = 30; x < w; x += 60) { const y = g.my + g.mh - ((1 - bw) * 60) % 60; ctx.beginPath(); ctx.moveTo(x, y + 20); ctx.lineTo(x, y - 10); ctx.lineTo(x - 6, y - 2); ctx.moveTo(x, y - 10); ctx.lineTo(x + 6, y - 2); ctx.stroke(); } }
+    ctx.font = '600 13px "Noto Sans TC",sans-serif'; ctx.fillStyle = C.ink; ctx.fillText(bw > 0 ? '反洗中：透過水反向沖洗' : '進料 → 膜', 10, 18); ctx.fillText('膜', 10, g.my + g.mh / 2 + 5);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(8, g.cy0, w - 16, g.cy1 - g.cy0);
+    ctx.beginPath(); hist.forEach((v, i) => { const x = 8 + i / 259 * (w - 16), y = g.cy1 - v * (g.cy1 - g.cy0) * 0.92; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.strokeStyle = C.c6; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = C.soft; ctx.font = '13px "Noto Sans TC",sans-serif'; ctx.textAlign = 'right'; ctx.fillText('通量 J/J₀ 隨時間', w - 16, g.cy1 - 8); ctx.textAlign = 'left';
+    $('#foJ').textContent = Math.round(flux() * 100) + '%'; $('#foN').textContent = nbw;
+  }, $('#foPlay'));
+  const say = () => { $('#foSay').textContent = SAY[mode]; };
+  seg('#foSeg', 'fo', v => { mode = v; reset(); say(); a.dirty = true; });
+  $('#foReset').addEventListener('click', () => { reset(); a.dirty = true; });
+  $('#foBw').addEventListener('click', () => {
+    nbw++; bw = 1;
+    if (mode === 'cake') { cake = cake.map(v => v * 0.08); stuck = []; }
+    else if (mode === 'block') { for (const p of pores) if (p.blk && Math.random() < 0.75) p.blk = false; stuck = stuck.filter(s => s.pore ? s.pore.blk : Math.random() < 0.2); }
+    else for (const p of pores) { p.w = Math.min(p.w0, p.w + (p.w0 - p.w) * 0.2); p.dep = p.dep.slice(0, Math.floor(p.dep.length * 0.8)); }
+    a.dirty = true;
+  });
+  say(); warm(a, 4);
+}
+
+/* ================= CH7 electrocoagulation ================= */
+{
+  const o = cv($('#ec'));
+  let on = true, q = 0, Al = [], F = [], Q = [], B = [], sludge = 0, froth = 0, n0 = 70;
+  const box = () => ({x0: 14, x1: o.w - 14, top: 30, bot: o.h - 12, ax: 30, cx: o.w - 40});
+  const reset = () => { const g = box(); q = 0; Al = []; F = []; B = []; sludge = 0; froth = 0; Q = Array.from({length: n0}, () => ({x: rnd(g.ax + 30, g.cx - 20), y: rnd(g.top + 20, g.bot - 20)})); a && (a.dirty = true); };
+  let a = null; reset();
+  const upd = () => { $('#ecIv').textContent = fx(num('ecI'), 1) + ' A'; };
+  const read = () => {
+    $('#ecT').textContent = fx(tsim / 60, 1) + ' min';
+    $('#ecM').textContent = fx(q * 26.98 / (3 * 96485), 3) + ' g'; $('#ecH').textContent = fx(q / (2 * 96485) * 22.414, 2) + ' L'; $('#ecTu').textContent = Math.round(Q.length / n0 * 100) + '%';
+  };
+  let tsim = 0, sAl = 0, sB = 0, rt = 0;
+  a = anim(o, dt => {
+    const {ctx, w, h} = o, g = box(), I = num('ecI');
+    if (on && dt) { tsim += dt * 60; q += I * dt * 60; sAl += I * 12 * dt; sB += I * 16 * dt; }
+    while (sAl > 1) { sAl--; Al.push({x: g.ax + 12, y: rnd(g.top + 10, g.bot - 10), age: 0}); }
+    while (sB > 1) { sB--; B.push({x: g.cx - rnd(3, 10), y: rnd(g.top + 30, g.bot - 6), r: rnd(1.5, 3.2)}); }
+    for (const p of Al) { p.x += rnd(30, 110) * dt; p.y += rnd(-40, 40) * dt; p.age += dt; }
+    Al = Al.filter(p => { if (p.age > (p.lim || (p.lim = rnd(1, 3)))) { F.push({x: p.x, y: p.y, r: 2.6, up: false}); return false; } return true; });
+    for (const f of F) {
+      f.x += rnd(-40, 40) * dt; f.y += (f.up ? -45 : 5 + f.r * 1.4) * dt; f.x = clamp(f.x, g.ax + 14, g.cx - 6);
+      for (let i = Q.length - 1; i >= 0; i--) { const c = Q[i]; if ((c.x - f.x) ** 2 + (c.y - f.y) ** 2 < (f.r + 4) ** 2) { Q.splice(i, 1); f.r = Math.min(14, Math.sqrt(f.r * f.r + 5)); } }
+    }
+    for (const b of B) { b.y -= 70 * dt; b.x += rnd(-10, 10) * dt - 18 * dt; for (const f of F) if (!f.up && f.r < 6 && (b.x - f.x) ** 2 + (b.y - f.y) ** 2 < (f.r + b.r + 2) ** 2) f.up = true; }
+    B = B.filter(b => b.y > g.top + 6);
+    F = F.filter(f => { if (f.y > g.bot - 4 - sludge) { sludge = Math.min(40, sludge + f.r * 0.03); return false; } if (f.y < g.top + 6 + froth) { froth = Math.min(16, froth + f.r * 0.02); return false; } return true; });
+    for (const c of Q) { c.x += rnd(-1, 1) * 20 * dt; c.y += rnd(-1, 1) * 20 * dt; c.x = clamp(c.x, g.ax + 16, g.cx - 8); c.y = clamp(c.y, g.top + froth + 8, g.bot - sludge - 6); }
+    ctx.clearRect(0, 0, w, h);
+    const turb = Q.length / n0;
+    ctx.fillStyle = `rgba(150,110,60,${0.08 + 0.22 * turb})`; ctx.fillRect(g.x0, g.top, g.x1 - g.x0, g.bot - g.top);
+    ctx.fillStyle = rgba(C.soft, .55); ctx.fillRect(g.x0, g.bot - sludge, g.x1 - g.x0, sludge);
+    ctx.fillStyle = 'rgba(240,240,235,.75)'; ctx.fillRect(g.x0, g.top, g.x1 - g.x0, froth);
+    ctx.fillStyle = '#9aa3ab'; ctx.fillRect(g.ax, g.top - 18, 12, g.bot - g.top + 6);
+    ctx.fillStyle = '#5c6670'; ctx.fillRect(g.cx, g.top - 18, 12, g.bot - g.top + 6);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.strokeRect(g.x0, g.top, g.x1 - g.x0, g.bot - g.top);
+    for (const c of Q) { ctx.beginPath(); ctx.arc(c.x, c.y, 2.6, 0, 7); ctx.fillStyle = '#8a5a2b'; ctx.fill(); }
+    for (const p of Al) { ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 7); ctx.fillStyle = C.c7; ctx.fill(); }
+    for (const f of F) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fillStyle = 'rgba(235,238,240,.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(120,90,50,.7)'; ctx.lineWidth = 1; ctx.stroke(); }
+    for (const b of B) { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.strokeStyle = C.c7; ctx.lineWidth = 1.2; ctx.stroke(); }
+    ctx.font = '600 13px "Noto Sans TC",sans-serif'; ctx.fillStyle = C.ink;
+    ctx.fillText('陽極 Al（+）', g.ax, 18); ctx.textAlign = 'right'; ctx.fillText('陰極（−）產 H₂', g.cx + 12, 18); ctx.textAlign = 'left';
+    if (sludge > 8) { ctx.fillStyle = C.ink; ctx.fillText('污泥', g.x0 + 60, g.bot - 4); }
+    if (froth > 6) { ctx.fillStyle = '#333'; ctx.fillText('浮渣', g.x0 + 60, g.top + froth - 2); }
+    rt += dt; if (rt > .2 || !dt) { rt = 0; read(); }
+  }, $('#ecPlay'));
+  toggle($('#ecOn'), '通電中', '已斷電', v => { on = v; });
+  $('#ecReset').addEventListener('click', () => { tsim = 0; reset(); read(); });
+  bind(['ecI'], upd);
+  warm(a, 5);
+}
+
+/* ================= CH7 DLVO + Schulze-Hardy ================= */
+{
+  let z = 1;
+  const draw = svgChart($('#dlvo'), (w, h) => {
+    const c = 10 ** num('dvC'), psi = num('dvP'), kap = 0.104 * z * Math.sqrt(c), A = 60 * psi * psi, H = 15;
+    const G = x => A * Math.exp(-kap * x) - H / x, Ge = x => A * Math.exp(-kap * x), Ga = x => -H / x;
+    const l = 46, rt = 12, t = 14, b = 40, W = w - l - rt, Hh = h - t - b, x0 = 0.3, x1 = 20, y0 = -25, y1 = 65;
+    const X = x => l + (x - x0) / (x1 - x0) * W, Y = y => t + Hh - (clamp(y, y0, y1) - y0) / (y1 - y0) * Hh;
+    const path = f => { let d = ''; for (let i = 0; i <= 160; i++) { const x = x0 + (x1 - x0) * i / 160; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(f(x)).toFixed(1); } return d; };
+    let bx = x0, bv = -1e9; for (let i = 0; i <= 400; i++) { const x = x0 + (x1 - x0) * i / 400, v = G(x); if (v > bv) { bv = v; bx = x; } }
+    let sv = 0, sx = 0; for (let i = 0; i <= 400; i++) { const x = bx + (x1 - bx) * i / 400, v = G(x); if (v < sv) { sv = v; sx = x; } }
+    const bar = Math.max(0, bv);
+    $('#dvCv').textContent = (c < 10 ? fx(c, 2) : fx(c, 0)) + ' mM'; $('#dvPv').textContent = fx(psi, 2);
+    $('#dvB').textContent = fx(bar, 1) + ' kT'; $('#dvS').textContent = sv < -0.05 ? fx(sv, 1) + ' kT' : '無';
+    $('#dvSay').textContent = (bar > 15 ? '能障高：顆粒越不過能障，膠體穩定、不凝聚。' : bar < 3 ? '能障幾乎消失：吸引主導，快速且不可逆凝聚。' : '能障中等：凝聚變慢。') + (sv < -2 ? ' 二次極小夠深：顆粒停在較遠處形成鬆散聚集，仍可再分散。' : '');
+    let g = '';
+    for (let y = -20; y <= 60; y += 20) g += `<line x1="${l}" x2="${w - rt}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${l - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${y}</text>`;
+    for (let x = 5; x <= 20; x += 5) g += `<text x="${X(x)}" y="${h - 22}" text-anchor="middle" font-size="13" fill="var(--soft)">${x}</text>`;
+    g += `<line x1="${l}" x2="${w - rt}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)"/>`;
+    g += `<path d="${path(Ge)}" fill="none" stroke="var(--c8)" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(Ga)}" fill="none" stroke="var(--c6)" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(G)}" fill="none" stroke="var(--k)" stroke-width="3.5"/>`;
+    g += `<text x="${X(12)}" y="${Y(Ge(12)) - 8}" font-size="13" fill="var(--c8)">靜電排斥 G_el</text><text x="${X(9)}" y="${Y(Ga(9)) + 18}" font-size="13" fill="var(--c6)">凡得瓦吸引 G_A</text>`;
+    if (bar > 0.5) g += `<circle cx="${X(bx)}" cy="${Y(bv)}" r="5" fill="var(--k)"/><text x="${X(bx) + 8}" y="${Y(bv) - 8}" font-size="13" font-weight="700" fill="var(--k)">能障 ${fx(bar, 1)} kT</text>`;
+    if (sv < -0.3) g += `<circle cx="${X(sx)}" cy="${Y(sv)}" r="4" fill="var(--k)"/><text x="${X(sx)}" y="${Y(sv) + 18}" text-anchor="middle" font-size="13" fill="var(--k)">二次極小</text>`;
+    g += `<text x="${l}" y="${h - 4}" font-size="13" fill="var(--soft)">粒子間距 h（nm）　縱軸 G（kT）</text>`;
+    return g;
+  });
+  bind(['dvC', 'dvP'], draw);
+  seg('#ch7 .seg[aria-label="反離子價數"]', 'z', v => { z = +v; draw(); });
+  $('#shBars').innerHTML = '<b style="font-size:14px">Schulze–Hardy：引發快速凝聚所需反離子濃度（CCC ∝ 1/z⁶）</b>' + bars([['Na⁺（z = 1）', 100, '1'], ['Ca²⁺（z = 2）', 100 / 64, '1/64'], ['Al³⁺（z = 3）', 100 / 729, '1/729']]);
+}
+
+/* ================= CH7 contact angle ================= */
+{
+  const draw = svgChart($('#ang'), (w, h) => {
+    const th = num('anT') * Math.PI / 180, y0 = h * 0.7, a = Math.min(w * 0.2, 120), cx = w / 2, R = a / Math.sin(th);
+    const big = th > Math.PI / 2 ? 1 : 0, P = [cx + a, y0], L = 70;
+    const tx = P[0] - Math.cos(th) * L, ty = P[1] - Math.sin(th) * L;
+    const s = [P[0] - 34, P[1]], e = [P[0] - Math.cos(th) * 34, P[1] - Math.sin(th) * 34];
+    const cy = y0 + R * Math.cos(th), topY = Math.min(y0, cy - R);
+    return `<rect x="0" y="${y0}" width="${w}" height="${h - y0}" fill="var(--soft)" opacity=".35"/>
+<path d="M${cx - a},${y0} A${R},${R} 0 ${big} 1 ${cx + a},${y0} Z" fill="var(--c7)" opacity=".28" stroke="var(--c7)" stroke-width="2.5"/>
+<line x1="${P[0]}" y1="${P[1]}" x2="${tx}" y2="${ty}" stroke="var(--k)" stroke-width="2.5"/>
+<path d="M${s[0]},${s[1]} A34,34 0 0 1 ${e[0]},${e[1]}" fill="none" stroke="var(--k)" stroke-width="2"/>
+<text x="${P[0] + 12}" y="${P[1] - 14}" font-size="15" font-weight="700" fill="var(--k)">θ = ${num('anT')}°</text>
+<text x="${cx}" y="${(y0 + Math.max(topY, 10)) / 2 + 6}" text-anchor="middle" font-size="14" fill="var(--ink)">液體</text>
+<text x="20" y="${y0 + 26}" font-size="14" fill="var(--ink)">固體（顆粒表面）</text><text x="20" y="28" font-size="14" fill="var(--soft)">氣相</text>`;
+  });
+  bind(['anT'], () => {
+    const t = num('anT'), c = Math.cos(t * Math.PI / 180);
+    $('#anTv').textContent = t + '°';
+    $('#anBars').innerHTML = bars([['氣泡附著功 γ(1−cosθ)', (1 - c) / 2 * 100, fx(1 - c, 2) + 'γ'], ['液體附著功 γ(1+cosθ)', (1 + c) / 2 * 100, fx(1 + c, 2) + 'γ', 'var(--c6)']]);
+    $('#anSay').innerHTML = t < 30 ? '親水：液體幾乎鋪滿表面，氣泡黏不住，難浮除（$\\theta_c=0^\\circ$ 時 $W=0$）。' : t < 90 ? '部分潤濕：氣泡能附著但不牢。' : t < 150 ? '疏水：氣泡附著牢，容易浮除（$\\theta_c=90^\\circ$ 時 $W=\\gamma_{lg}$）。' : '近乎完全不潤濕：$W\\to2\\gamma_{lg}$，最容易浮除。'; typeset($('#anSay'));
+    draw();
+  });
+}
+
+/* ================= CH7 electrodialysis ================= */
+{
+  const o = cv($('#ed'));
+  const TYPES = ['C', 'A', 'C', 'A', 'C'];
+  let on = true, rev = false, I = [], rt = 0;
+  const geo = () => { const x0 = 34, x1 = o.w - 34, edges = []; for (let i = 0; i <= 6; i++) edges.push(x0 + (x1 - x0) * i / 6); return {x0, x1, top: 30, bot: o.h - 14, edges}; };
+  const comp = x => { const e = geo().edges; for (let i = 0; i < 6; i++) if (x < e[i + 1]) return i; return 5; };
+  const reset = () => { const g = geo(); I = []; for (let c = 0; c < 6; c++) for (let k = 0; k < 24; k++) I.push({x: rnd(g.edges[c] + 6, g.edges[c + 1] - 6), y: rnd(g.top + 6, g.bot - 6), p: k % 2 ? 1 : -1}); };
+  reset(); o.onfit = reset;
+  const a = anim(o, dt => {
+    const {ctx, w, h} = o, g = geo(), dir = rev ? -1 : 1;
+    for (const q of I) {
+      const nx = q.x + (on ? q.p * dir * 6 : 0) * dt + rnd(-1, 1) * 300 * dt;
+      q.y = clamp(q.y + rnd(-1, 1) * 300 * dt, g.top + 5, g.bot - 5);
+      let ok = nx > g.x0 + 5 && nx < g.x1 - 5;
+      for (let m = 1; m <= 5 && ok; m++) { const e = g.edges[m]; if ((q.x - e) * (nx - e) <= 0) ok = (TYPES[m - 1] === 'C') === (q.p > 0); }
+      if (ok) q.x = nx;
+    }
+    ctx.clearRect(0, 0, w, h);
+    const cnt = [0, 0, 0, 0, 0, 0]; I.forEach(q => cnt[comp(q.x)]++);
+    for (let c = 0; c < 6; c++) { ctx.fillStyle = rgba(C.c7, clamp(cnt[c] / 90, 0.03, 0.4)); ctx.fillRect(g.edges[c], g.top, g.edges[c + 1] - g.edges[c], g.bot - g.top); }
+    for (let m = 1; m <= 5; m++) { ctx.fillStyle = TYPES[m - 1] === 'C' ? C.c9 : C.c7; ctx.fillRect(g.edges[m] - 2.5, g.top, 5, g.bot - g.top); ctx.font = '600 13px "Noto Sans TC",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(TYPES[m - 1] === 'C' ? 'CEM' : 'AEM', g.edges[m], 18); }
+    ctx.fillStyle = '#8b949c'; ctx.fillRect(g.x0 - 10, g.top, 8, g.bot - g.top); ctx.fillRect(g.x1 + 2, g.top, 8, g.bot - g.top);
+    ctx.fillStyle = C.ink; ctx.fillText(dir > 0 ? '+' : '−', g.x0 - 6, g.bot + 12 > h ? g.top - 6 : g.top - 6); ctx.fillText(dir > 0 ? '−' : '+', g.x1 + 6, g.top - 6);
+    for (const q of I) { ctx.beginPath(); ctx.arc(q.x, q.y, 3.4, 0, 7); ctx.fillStyle = q.p > 0 ? C.c9 : C.c7; ctx.fill(); }
+    ctx.textAlign = 'left';
+    rt += dt; if (rt > .3 || !dt) { rt = 0; const kind = c => ((c % 2 === 1) !== rev) ? '濃縮' : '淡化'; $('#edBars').innerHTML = '<b style="font-size:14px">各隔室離子數（左 → 右）</b>' + bars([1, 2, 3, 4].map(c => [`隔室 ${c}　${on ? kind(c) : ''}`, cnt[c] / 80 * 100, String(cnt[c]), (on && kind(c) === '濃縮') ? 'var(--c9)' : 'var(--k)'])); }
+  }, $('#edPlay'));
+  toggle($('#edOn'), '電場開啟', '電場關閉', v => { on = v; });
+  $('#edRev').addEventListener('click', () => { rev = !rev; $('#edRev').setAttribute('aria-pressed', rev); a.dirty = true; });
+  $('#edReset').addEventListener('click', () => { reset(); a.dirty = true; });
+  warm(a, 3);
+}
+
+/* ================= CH7 limiting current ================= */
+{
+  let D = Array.from({length: 44}, () => ({x: Math.random(), y: Math.random()}));
+  const XB = 0.55, XM = 0.86;
+  const conc = (x, cm) => x < XB ? 1 : x < XM ? 1 - (1 - cm) * (x - XB) / (XM - XB) : 0;
+  const drawP = svgChart($('#lim'), (w, h) => {
+    const i = num('liI'), c = num('liC'), cm = Math.max(0, 1 - i), l = 16, rt = 12, t = 28, b = 30, W = w - l - rt, H = h - t - b;
+    const X = f => l + f * W, Y = v => t + H - v * H * 0.85;
+    let g = `<rect x="${X(XB)}" y="${t}" width="${X(XM) - X(XB)}" height="${H}" fill="var(--k)" opacity=".08"/><rect x="${X(XM)}" y="${t}" width="${X(1) - X(XM)}" height="${H}" fill="var(--c9)" opacity=".3"/>`;
+    g += `<text x="${X(XB / 2)}" y="${t - 10}" text-anchor="middle" font-size="13" fill="var(--soft)">主體溶液（淡化室）</text><text x="${X((XB + XM) / 2)}" y="${t - 10}" text-anchor="middle" font-size="13" fill="var(--soft)">邊界層 δ</text><text x="${X((XM + 1) / 2)}" y="${t - 10}" text-anchor="middle" font-size="13" fill="var(--c9)">CEM</text>`;
+    for (const p of D) { if (p.x >= XM) continue; g += `<circle cx="${X(p.x).toFixed(1)}" cy="${(t + 8 + p.y * (H - 16)).toFixed(1)}" r="3.4" fill="var(--c9)" opacity=".75"/>`; }
+    g += `<path d="M${X(0)},${Y(1)} L${X(XB)},${Y(1)} L${X(XM)},${Y(cm)}" fill="none" stroke="var(--k)" stroke-width="3.5"/>`;
+    g += `<text x="${X(0.02)}" y="${Y(1) - 8}" font-size="13" fill="var(--ink)">C_b = ${fx(c, 0)} mM</text><text x="${X(XM) - 6}" y="${Y(cm) - 8}" text-anchor="end" font-size="13" font-weight="700" fill="var(--k)">C_m = ${fx(c * cm, 1)}</text>`;
+    if (i >= 1) g += `<text x="${X(XM) - 6}" y="${t + H - 8}" text-anchor="end" font-size="13" font-weight="700" fill="var(--bad)">水解離 H⁺／OH⁻</text>`;
+    g += `<text x="${l}" y="${h - 8}" font-size="13" fill="var(--soft)">離子往右進入膜；粗線為濃度剖面</text>`;
+    return g;
+  });
+  const drawIV = svgChart($('#iv'), (w, h) => {
+    const i = num('liI'), l = 40, rt = 12, t = 14, b = 30, W = w - l - rt, H = h - t - b, Vm = 3.2;
+    const I = V => V < 1 ? V : V < 2 ? 1 + 0.04 * (V - 1) : 1.04 + 0.35 * (V - 2);
+    const Vof = i => i <= 1 ? i : i <= 1.04 ? 1 + (i - 1) / 0.04 : 2 + (i - 1.04) / 0.35;
+    const X = V => l + V / Vm * W, Y = v => t + H - v / 1.5 * H;
+    let d = ''; for (let k = 0; k <= 160; k++) { const V = Vm * k / 160; d += (k ? 'L' : 'M') + X(V).toFixed(1) + ',' + Y(I(V)).toFixed(1); }
+    const V = Vof(i);
+    let g = `<line x1="${l}" x2="${w - rt}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--soft)" stroke-dasharray="4 4"/><text x="${l + 4}" y="${Y(1) - 6}" font-size="13" fill="var(--soft)">i_lim</text>`;
+    g += `<line x1="${l}" x2="${l}" y1="${t}" y2="${t + H}" stroke="var(--soft)"/><line x1="${l}" x2="${w - rt}" y1="${t + H}" y2="${t + H}" stroke="var(--soft)"/>`;
+    g += `<path d="${d}" fill="none" stroke="var(--k)" stroke-width="3"/><circle cx="${X(Math.min(V, Vm))}" cy="${Y(Math.min(i, 1.5))}" r="6" fill="var(--k)" stroke="var(--panel)" stroke-width="2"/>`;
+    g += ['Ⅰ 歐姆區', 'Ⅱ 平台', 'Ⅲ 超極限'].map((s, k) => `<text x="${X([0.45, 1.5, 2.6][k])}" y="${Y([0.2, 1.18, 1.38][k])}" text-anchor="middle" font-size="13" fill="var(--ink)">${s}</text>`).join('');
+    g += `<text x="${l}" y="${h - 6}" font-size="13" fill="var(--soft)">電壓 →　縱軸電流密度 i/i_lim</text>`;
+    return g;
+  });
+  const upd = () => {
+    const i = num('liI'), c = num('liC');
+    $('#liIv').textContent = fx(i, 2); $('#liCv').textContent = fx(c, 0);
+    $('#liCm').textContent = fx(c * Math.max(0, 1 - i), 1) + ' mM'; $('#liL').textContent = '× ' + fx(c / 30, 2);
+    $('#liSay').textContent = i < 0.8 ? '低於極限電流：膜面仍有離子，操作正常，電流越大分離越快。' : i < 1 ? '接近極限電流：濃度極化嚴重，膜面濃度快速下降、電阻上升。' : '達到或超過極限電流：膜面離子耗盡，開始水解離造成 pH 改變，電流效率下降。';
+    drawIV(); a.dirty = true;
+  };
+  const o = {el: $('#lim')};
+  const a = anim(o, dt => {
+    if (dt) { const i = num('liI'), cm = Math.max(0, 1 - i), v = 0.04 + 0.22 * Math.min(i, 1.3);
+      for (const p of D) { const cl = conc(p.x, cm); p.x += (p.x < XB ? v : v / Math.max(cl, 0.12)) * dt; p.y = clamp(p.y + rnd(-1, 1) * 0.5 * dt, 0, 1); if (p.x >= XM) { p.x = -Math.random() * 0.05; p.y = Math.random(); } } }
+    drawP();
+  }, $('#liPlay'));
+  bind(['liI', 'liC'], upd);
+}
+
+/* ================= CH7 CDI ================= */
+{
+  const o = cv($('#cdi'));
+  let mode = 'cdi', charge = true, I = [], hist = [], ent = 0, exp = 0, ht = 0, N0 = 0;
+  const geo = () => { const ch = o.h * 0.68, E = ch * 0.26; return {x0: 14, x1: o.w - 14, t0: 10, t1: 10 + E, b0: ch - E, b1: ch, cy: ch + 14, ch1: o.h - 22}; };
+  const reset = () => { const g = geo(); I = []; hist = []; ent = 0; exp = 0;
+    for (let k = 0; k < 64; k++) I.push({x: rnd(g.x0 + 4, g.x1 - 4), y: rnd(g.t1 + 6, g.b0 - 6), p: k % 2 ? 1 : -1, z: 'ch'});
+    for (const z of ['top', 'bot']) for (let k = 0; k < 16; k++) I.push({x: rnd(g.x0 + 4, g.x1 - 4), y: z === 'top' ? rnd(g.t0 + 4, g.t1 - 6) : rnd(g.b0 + 6, g.b1 - 4), p: k % 2 ? 1 : -1, z});
+    N0 = 64; };
+  reset(); o.onfit = reset;
+  const a = anim(o, dt => {
+    const {ctx, w, h} = o, g = geo(), mem = mode === 'mcdi';
+    const inTop = p => I.filter(q => q.z === 'top' && q.p === p).length, inBot = p => I.filter(q => q.z === 'bot' && q.p === p).length;
+    for (const q of I) {
+      q.x = clamp(q.x + rnd(-1, 1) * 40 * dt, g.x0 + 3, g.x1 - 3);
+      let vy = rnd(-1, 1) * 45;
+      if (q.z === 'ch') {
+        if (charge) vy += q.p > 0 ? 38 : -38;
+        q.y += vy * dt;
+        if (q.y < g.t1) { if (charge ? q.p < 0 : inTop(q.p) < 8) { q.z = 'top'; if (charge) ent++; } else q.y = g.t1 + 1; }
+        if (q.y > g.b0) { if (charge ? q.p > 0 : inBot(q.p) < 8) { q.z = 'bot'; if (charge) ent++; } else q.y = g.b0 - 1; }
+      } else {
+        const co = charge && ((q.z === 'top' && q.p > 0) || (q.z === 'bot' && q.p < 0));
+        const out = !charge && (q.z === 'top' ? inTop(q.p) > 8 : inBot(q.p) > 8);
+        if (co || out) vy += q.z === 'top' ? 30 : -30; else if (charge) vy += q.z === 'top' ? -25 : 25;
+        q.y += vy * dt;
+        if (q.z === 'top') { if (q.y < g.t0 + 3) q.y = g.t0 + 3; if (q.y > g.t1) { if ((co && !mem) || out) { q.z = 'ch'; if (co) exp++; } else q.y = g.t1 - 1; } }
+        else { if (q.y > g.b1 - 3) q.y = g.b1 - 3; if (q.y < g.b0) { if ((co && !mem) || out) { q.z = 'ch'; if (co) exp++; } else q.y = g.b0 + 1; } }
+      }
+    }
+    const salt = I.filter(q => q.z === 'ch').length;
+    ht += dt; if (ht > .25) { ht = 0; hist.push(salt / N0); if (hist.length > 160) hist.shift(); }
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = rgba(C.soft, .35); ctx.fillRect(g.x0, g.t0, g.x1 - g.x0, g.t1 - g.t0); ctx.fillRect(g.x0, g.b0, g.x1 - g.x0, g.b1 - g.b0);
+    ctx.fillStyle = rgba(C.c7, .1); ctx.fillRect(g.x0, g.t1, g.x1 - g.x0, g.b0 - g.t1);
+    if (mem) { ctx.fillStyle = C.c7; ctx.fillRect(g.x0, g.t1 - 2, g.x1 - g.x0, 4); ctx.fillStyle = C.c9; ctx.fillRect(g.x0, g.b0 - 2, g.x1 - g.x0, 4); }
+    for (const q of I) { ctx.beginPath(); ctx.arc(q.x, q.y, 3.2, 0, 7); ctx.fillStyle = q.p > 0 ? C.c9 : C.c7; ctx.fill(); }
+    ctx.font = '600 13px "Noto Sans TC",sans-serif'; ctx.fillStyle = C.ink;
+    ctx.fillText(`多孔碳電極 ${charge ? '（+）' : '（0 V）'}${mem ? '＋AEM' : ''}`, g.x0 + 6, g.t0 + 15);
+    ctx.fillText(`多孔碳電極 ${charge ? '（−）' : '（0 V）'}${mem ? '＋CEM' : ''}`, g.x0 + 6, g.b1 - 6);
+    ctx.fillText('通道', g.x1 - 40, (g.t1 + g.b0) / 2 + 4);
+    const cx0 = g.x0 + 4, cx1 = g.x1 - 4, cyT = g.cy, cyB = g.ch1;
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(cx0, cyT, cx1 - cx0, cyB - cyT);
+    ctx.beginPath(); hist.forEach((v, i) => { const x = cx0 + i / 159 * (cx1 - cx0), y = cyB - v * (cyB - cyT) * 0.95; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.strokeStyle = C.c7; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = C.soft; ctx.font = '13px "Noto Sans TC",sans-serif'; ctx.fillText('通道鹽量隨時間', cx0 + 6, cyT + 15);
+    $('#cdSalt').textContent = Math.round(salt / N0 * 100) + '%';
+    $('#cdLam').textContent = ent + exp > 4 ? Math.round(clamp((ent - exp) / (ent + exp), 0, 1) * 100) + '%' : '—';
+  }, $('#cdPlay'));
+  seg('#ch7 .seg[aria-label="模式"]', 'cd', v => { mode = v; reset(); a.dirty = true; });
+  toggle($('#cdCharge'), '充電中', '放電（0 V）', v => { charge = v; });
+  $('#cdReset').addEventListener('click', () => { reset(); a.dirty = true; });
+  warm(a, 4);
+}
+
+/* ================= CH7 Faraday practice ================= */
+bind(['faI', 'faT', 'faU', 'faV', 'faM'], () => {
+  const I = num('faI'), t = num('faT') * 3600, U = num('faU'), V = num('faV') / 1000, al = $('#faM').value === 'al', M = al ? 26.98 : 55.85, z = al ? 3 : 2;
+  const m = I * t * M / (z * 96485), E = U * I * t / 3.6e6, nH = I * t / (2 * 96485);
+  setSteps($('#faSteps'), [
+    TX`$m=\dfrac{ItM}{zF}=\dfrac{${tf(I, 1)}\times${tf(t, 0)}\times${M}}{${z}\times96485}=\mathbf{${tf(m, 3)}}$ g ${al ? 'Al' : 'Fe'}`,
+    TX`$UIt=${tf(U, 0)}\times${tf(I, 1)}\times${tf(t / 3600, 1)}\ \mathrm{h}=${tf(E * 1000, 1)}\ \mathrm{Wh}$；$EC=\dfrac{UIt}{V}=\dfrac{${tf(E, 4)}\ \mathrm{kWh}}{${tf(V, 3)}\ \mathrm{m^3}}=\mathbf{${tf(E / V, 2)}}$ kWh/m³`,
+    TX`H₂：$n=\dfrac{It}{2F}=\dfrac{${tf(I * t, 0)}}{2\times96485}=${tf(nH, 4)}$ mol → $\mathbf{${tf(nH * 22.414, 2)}}$ L（STP）`,
+    al ? TX`Al³⁺ 價數高，同電量溶出質量較少，但凝聚力強（$CCC\propto 1/z^6$）` : 'Fe 價數 2，同電量溶出質量較多']);
+});
+
+/* ================= CH8 ternary + lever ================= */
+{
+  const BIN = [[0, .015], [.12, .02], [.25, .06], [.33, .15], [.36, .3], [.32, .5], [.2, .7], [.1, .83], [.04, .94], [0, .985]];
+  const Lp = [.12, .02], Vp = [.04, .94];
+  let t = 0, Mm = 100;
+  const calc = () => { const xa = num('tA'); Mm = num('tM'); t = (Lp[0] - xa) / (Lp[0] - Vp[0]); const L = Mm * (1 - t), V = Mm * t;
+    $('#tAv').textContent = fx(xa, 3); $('#tMv').textContent = fx(Mm, 0); $('#tL').textContent = fx(L, 1) + ' kg'; $('#tV').textContent = fx(V, 1) + ' kg';
+    $('#tEq').innerHTML = TX`\[\frac{L}{V}=\frac{x_{AM}-y_A}{x_A-x_{AM}}=\frac{${tf(xa, 3)}-0.04}{0.12-${tf(xa, 3)}}=${tf(L / V, 2)}\]`; typeset($('#tEq')); d1(); d2(); };
+  const d1 = svgChart($('#tern'), (w, h) => {
+    const S = Math.min(w - 60, (h - 60) * 2 / Math.sqrt(3)), cx = w / 2, by = h - 34, Bx = cx - S / 2;
+    const P = (xa, xc) => [Bx + (xc + xa / 2) * S, by - xa * S * Math.sqrt(3) / 2];
+    const pts = BIN.map(p => P(p[0], p[1]));
+    const curve = 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' L');
+    let g = `<path d="M${P(0, 0)} L${P(0, 1)} L${P(1, 0)} Z" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    for (let i = 1; i < 5; i++) { const f = i / 5; g += `<line x1="${P(f, 0)[0]}" y1="${P(f, 0)[1]}" x2="${P(f, 1 - f)[0]}" y2="${P(f, 1 - f)[1]}" stroke="var(--line)"/>`; }
+    g += `<path d="${curve} Z" fill="var(--k)" opacity=".12"/><path d="${curve}" fill="none" stroke="var(--k)" stroke-width="2.5"/>`;
+    [[[.25, .06], [.2, .7]], [[.33, .15], [.32, .5]]].forEach(([a, b]) => { g += `<line x1="${P(...a)[0]}" y1="${P(...a)[1]}" x2="${P(...b)[0]}" y2="${P(...b)[1]}" stroke="var(--soft)" stroke-dasharray="5 4"/>`; });
+    const L = P(...Lp), V = P(...Vp), M = [L[0] + (V[0] - L[0]) * t, L[1] + (V[1] - L[1]) * t];
+    g += `<line x1="${L[0]}" y1="${L[1]}" x2="${V[0]}" y2="${V[1]}" stroke="var(--ink)" stroke-width="2.5"/>`;
+    g += `<circle cx="${L[0]}" cy="${L[1]}" r="6" fill="var(--c6)"/><text x="${L[0] - 8}" y="${L[1] - 10}" text-anchor="end" font-size="14" font-weight="700" fill="var(--c6)">L</text>`;
+    g += `<circle cx="${V[0]}" cy="${V[1]}" r="6" fill="var(--c7)"/><text x="${V[0] + 4}" y="${V[1] - 12}" font-size="14" font-weight="700" fill="var(--c7)">V</text>`;
+    g += `<circle cx="${M[0]}" cy="${M[1]}" r="7" fill="var(--k)" stroke="var(--panel)" stroke-width="2"/><text x="${M[0]}" y="${M[1] - 14}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--k)">M</text>`;
+    g += `<text x="${P(1, 0)[0]}" y="${P(1, 0)[1] - 10}" text-anchor="middle" font-size="14" fill="var(--ink)">A 醋酸</text><text x="${P(0, 0)[0]}" y="${by + 22}" text-anchor="middle" font-size="14" fill="var(--ink)">B 水</text><text x="${P(0, 1)[0]}" y="${by + 22}" text-anchor="middle" font-size="14" fill="var(--ink)">C 異丙醚</text>`;
+    g += `<text x="${P(.28, .35)[0]}" y="${P(.28, .35)[1] + 30}" text-anchor="middle" font-size="13" fill="var(--k)">兩相區</text>`;
+    return g;
+  });
+  const d2 = svgChart($('#saw'), (w, h) => {
+    const Lb = w - 120, x0 = 60, px = x0 + t * Lb, y = 64, L = Mm * (1 - t), V = Mm * t, sL = 14 + Math.sqrt(L) * 3.2, sV = 14 + Math.sqrt(V) * 3.2;
+    return `<line x1="${x0}" y1="${y}" x2="${x0 + Lb}" y2="${y}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<path d="M${px - 14},${y + 30} L${px + 14},${y + 30} L${px},${y + 3} Z" fill="var(--k)"/>
+<rect x="${x0 - sL / 2}" y="${y - 3 - sL}" width="${sL}" height="${sL}" rx="4" fill="var(--c6)"/><text x="${x0}" y="${y + 24}" text-anchor="middle" font-size="13" fill="var(--ink)">L ${fx(L, 1)} kg</text>
+<rect x="${x0 + Lb - sV / 2}" y="${y - 3 - sV}" width="${sV}" height="${sV}" rx="4" fill="var(--c7)"/><text x="${x0 + Lb}" y="${y + 24}" text-anchor="middle" font-size="13" fill="var(--ink)">V ${fx(V, 1)} kg</text>
+<text x="${(x0 + px) / 2}" y="${y + 50}" text-anchor="middle" font-size="13" fill="var(--soft)">LM</text><text x="${(px + x0 + Lb) / 2}" y="${y + 50}" text-anchor="middle" font-size="13" fill="var(--soft)">VM</text>
+<text x="${w / 2}" y="${h - 8}" text-anchor="middle" font-size="13" fill="var(--k)">支點 M：L × LM = V × VM</text>`;
+  });
+  bind(['tA', 'tM'], calc);
+}
+
+/* ================= CH8 D vs pH ================= */
+{
+  const draw = svgChart($('#dph'), (w, h) => {
+    const KD = 10 ** num('bK'), pKa = num('bA'), K2 = 10 ** num('b2'), Cq = num('bC') / 1000;
+    $('#bKv').textContent = fx(num('bK'), 2); $('#bAv').textContent = fx(pKa, 2); $('#b2v').textContent = fx(num('b2'), 2); $('#bCv').textContent = fx(num('bC'), 1);
+    const f = pH => Math.log10(KD * (1 + 2 * K2 * KD * Cq) / (1 + 10 ** (-pKa) / 10 ** (-pH)));
+    const lo = Math.floor(f(10)) - 0.5, hi = Math.ceil(f(0)) + 0.5;
+    const l = 46, rt = 14, t = 14, b = 40, W = w - l - rt, H = h - t - b, X = p => l + p / 10 * W, Y = v => t + H - (v - lo) / (hi - lo) * H;
+    let d = ''; for (let i = 0; i <= 200; i++) { const p = i / 20; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ',' + Y(f(p)).toFixed(1); }
+    let g = '';
+    for (let v = Math.ceil(lo); v <= hi; v++) g += `<line x1="${l}" x2="${w - rt}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${v}</text>`;
+    for (let p = 0; p <= 10; p += 2) g += `<text x="${X(p)}" y="${h - 22}" text-anchor="middle" font-size="13" fill="var(--soft)">${p}</text>`;
+    g += `<line x1="${X(pKa)}" x2="${X(pKa)}" y1="${t}" y2="${t + H}" stroke="var(--soft)" stroke-dasharray="5 4"/><text x="${X(pKa) + 6}" y="${t + 14}" font-size="13" fill="var(--soft)">pK_a</text>`;
+    const yk = Y(Math.log10(KD)); if (yk > t && yk < t + H) g += `<line x1="${l}" x2="${w - rt}" y1="${yk}" y2="${yk}" stroke="var(--c6)" stroke-dasharray="3 4"/><text x="${w - rt - 4}" y="${yk - 6}" text-anchor="end" font-size="13" fill="var(--c6)">log K_D</text>`;
+    g += `<path d="${d}" fill="none" stroke="var(--k)" stroke-width="3.5"/><text x="${l}" y="${h - 4}" font-size="13" fill="var(--soft)">pH　縱軸 log D</text>`;
+    return g;
+  });
+  bind(['bK', 'bA', 'b2', 'bC'], draw);
+}
+
+/* ================= CH8 leaching ================= */
+bind(['lF', 'lO', 'lS', 'lN'], () => {
+  const F = num('lF'), o = num('lO') / 100, S = num('lS'), N = num('lN'), B = F * (1 - o), A = F * o, M = A + S, x = A / M, L1 = Math.min(M, B / N), V1 = M - L1, mx = F + S;
+  $('#lBars').innerHTML = bars([
+    ['溢流 V₁', [[V1 * x / mx * 100, 'var(--c8)'], [V1 * (1 - x) / mx * 100, 'var(--c7)']], fx(V1, 1) + ' kg'],
+    ['底流 L₁', [[B / mx * 100, 'var(--soft)'], [L1 * x / mx * 100, 'var(--c8)'], [L1 * (1 - x) / mx * 100, 'var(--c7)']], fx(L1, 1) + ' kg 溶液'],
+  ]) + '<p style="font-size:13px;color:var(--soft)">橘 = 油、藍 = 己烷、灰 = 不溶固體</p>';
+  setSteps($('#lSteps'), [
+    TX`進料：$B=${tf(B, 1)}$ kg 不溶固體；$L_0$ 溶液 $=${tf(A, 1)}$ kg 油（$y_{A0}=1.0$），$N_0=\dfrac{${tf(B, 1)}}{${tf(A, 1)}}=${tf(B / A, 2)}$`,
+    TX`混合點：$M=L_0+V_2=${tf(A, 1)}+${tf(S, 1)}=${tf(M, 1)}$ kg；$x_{AM}=\dfrac{${tf(A, 1)}}{${tf(M, 1)}}=${tf(x, 3)}$；$N_M=\dfrac{${tf(B, 1)}}{${tf(M, 1)}}=${tf(B / M, 3)}$`,
+    TX`底流溶液 $L_1=\dfrac{B}{N_1}=\dfrac{${tf(B, 1)}}{${tf(N, 2)}}=${tf(L1, 1)}$ kg；$V_1=M-L_1=${tf(M, 1)}-${tf(L1, 1)}=${tf(V1, 1)}$ kg`,
+    TX`單段平衡：$x_{A1}=y_{A1}=x_{AM}=${tf(x, 3)}$`,
+    TX`<span class="ans">溢流 $V_1=${tf(V1, 1)}$ kg（油 ${fx(V1 * x, 1)}、己烷 ${fx(V1 * (1 - x), 1)} kg）；底流 $L_1=${tf(L1, 1)}$ kg 溶液（油 ${fx(L1 * x, 1)} kg）＋ ${fx(B, 1)} kg 固體</span>`]);
+});
+{
+  const el = $('#lrate'); let tt = 0;
+  const o = {el};
+  const draw = svgChart(el, (w, h) => {
+    const k = num('lk'); $('#lkv').textContent = fx(k, 2);
+    const l = 44, rt = 14, t = 14, b = 34, W = w - l - rt, H = h - t - b, T = 40, X = x => l + x / T * W, Y = v => t + H - v * H;
+    let d = ''; for (let i = 0; i <= 120; i++) { const x = T * i / 120; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(1 - Math.exp(-k * x)).toFixed(1); }
+    const t90 = Math.log(10) / k, cur = tt % T, cv = 1 - Math.exp(-k * cur);
+    let g = `<line x1="${l}" x2="${w - rt}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--soft)" stroke-dasharray="5 4"/><text x="${w - rt - 4}" y="${Y(1) - 6}" text-anchor="end" font-size="13" fill="var(--soft)">c_AS（飽和）</text>`;
+    g += `<path d="${d}" fill="none" stroke="var(--k)" stroke-width="3"/>`;
+    if (t90 < T) g += `<line x1="${X(t90)}" x2="${X(t90)}" y1="${Y(.9)}" y2="${t + H}" stroke="var(--c6)" stroke-dasharray="3 3"/><text x="${X(t90) + 4}" y="${t + H - 6}" font-size="13" fill="var(--c6)">90%：${fx(t90, 1)} min</text>`;
+    g += `<circle cx="${X(cur)}" cy="${Y(cv)}" r="6" fill="var(--k)"/><text x="${l}" y="${h - 8}" font-size="13" fill="var(--soft)">時間（min）0–40　縱軸 c_A/c_AS</text>`;
+    return g;
+  });
+  o.el = el;
+  anim(o, dt => { tt += dt * 6; draw(); }, $('#lrPlay'));
+  bind(['lk'], draw);
+}
+bind(['acW', 'acB'], () => {
+  const w = num('acW'), b = num('acB'), gw = Math.exp(w), gb = Math.exp(b), K = gw / gb;
+  setSteps($('#acSteps'), [
+    TX`由 $\dfrac{A_{ij}}{RT}=\ln\gamma^{\infty}$：水相 $\gamma^{\infty}=e^{${tf(w)}}=${tf(gw, 2)}$；苯相 $\gamma^{*\infty}=e^{${tf(b)}}=${tf(gb, 2)}$`,
+    TX`$K=\dfrac{\gamma^{\infty}}{\gamma^{*\infty}}=\dfrac{${tf(gw, 2)}}{${tf(gb, 2)}}=e^{\,${tf(w)}-${tf(b)}}$`,
+    TX`<span class="ans">$K\approx${tf(K, 2)}$（莫耳分率基準：苯相／水相）</span>`,
+    TX`丙酮在水中 $\gamma$ 大、「不自在」，所以偏好進入苯；換成質量分率基準 $K'\approx${tf(K, 2)}\times\dfrac{18.02}{78.11}=${tf(K * 18.02 / 78.11, 2)}$`]);
+});
+
+/* ================= CH9 nucleation & growth ================= */
+{
+  const o = cv($('#nuc'));
+  let X = [], stir = false, acc = 0, ang = 0, ht = 0;
+  const lnS = () => Math.log(num('nS'));
+  const hex = (ctx, x, y, r, a) => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const t = a + i * Math.PI / 3; ctx[i ? 'lineTo' : 'moveTo'](x + r * Math.cos(t), y + r * Math.sin(t)); } ctx.closePath(); };
+  const upd = () => { const s = num('nS'), L = Math.log(s); $('#nSv').textContent = fx(s, 2); $('#nRc').textContent = L > 0 ? fx(2.2 / L, 1) + '（相對）' : '∞'; a.dirty = true; };
+  const a = anim(o, dt => {
+    const {ctx, w, h} = o, L = lnS(), rc = L > 0 ? 2.2 / L : Infinity;
+    if (dt && L > 0) { acc += 14 * Math.exp(-0.2 / (L * L)) * dt; while (acc > 1 && X.length < 140) { acc--; X.push({x: rnd(20, w - 20), y: rnd(20, h - 20), r: rc * rnd(0.75, 1.5), a: rnd(0, 6), va: rnd(-.6, .6), cd: 0}); } }
+    const cx = w / 2, cy = h * 0.62; ang += (stir ? 4 : 0) * dt;
+    for (const c of X) {
+      c.r += 9 * (L - 2.2 / Math.max(c.r, .5)) * dt; c.r = Math.min(c.r, 26); c.a += c.va * dt; c.cd -= dt;
+      if (stir) { const dx = c.x - cx, dy = c.y - cy, d = Math.hypot(dx, dy) || 1; c.x += (-dy / d) * 60 * dt; c.y += (dx / d) * 60 * dt;
+        const bx = Math.cos(ang), by = Math.sin(ang), proj = dx * bx + dy * by, perp = Math.abs(dx * by - dy * bx);
+        if (Math.abs(proj) < 46 && perp < c.r + 3 && c.r > 9 && c.cd < 0 && X.length < 140) { c.cd = 1.2; c.r *= 0.92; for (let k = 0; k < 2; k++) X.push({x: c.x + rnd(-6, 6), y: c.y + rnd(-6, 6), r: rnd(3, 5) + (rc < 6 ? 1 : 0), a: rnd(0, 6), va: rnd(-1, 1), cd: 1}); } }
+      else { c.y += 6 * dt; c.x += rnd(-1, 1) * 6 * dt; }
+      c.x = clamp(c.x, 10, w - 10); if (c.y > h - c.r - 4) c.y = h - c.r - 4;
+    }
+    X = X.filter(c => c.r > 0.8);
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = rgba(C.c9, clamp((num('nS') - 0.9) * 0.12, 0.02, 0.14)); ctx.fillRect(0, 0, w, h);
+    if (stir) { ctx.strokeStyle = C.soft; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, cy); ctx.stroke(); ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - Math.cos(ang) * 46, cy - Math.sin(ang) * 46); ctx.lineTo(cx + Math.cos(ang) * 46, cy + Math.sin(ang) * 46); ctx.stroke(); }
+    for (const c of X) { hex(ctx, c.x, c.y, c.r, c.a); ctx.fillStyle = c.r < rc ? rgba(C.c9, .12) : rgba(C.c9, .3); ctx.fill(); ctx.strokeStyle = C.c9; ctx.lineWidth = c.r < rc ? 1 : 1.6; ctx.stroke(); }
+    ctx.font = '600 13px "Noto Sans TC",sans-serif'; ctx.fillStyle = C.ink; ctx.fillText(L > 0 ? `過飽和 S = ${fx(num('nS'), 2)}` : `未飽和 S = ${fx(num('nS'), 2)}：晶體溶解`, 12, 20);
+    ht += dt; if (ht > .3 || !dt) { ht = 0; $('#nCnt').textContent = X.length; const bins = [0, 0, 0, 0, 0, 0]; X.forEach(c => bins[Math.min(5, Math.floor(c.r / 4.5))]++); const m = Math.max(1, ...bins); $('#nHist').innerHTML = bins.map((b, i) => `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:2px"><i style="display:block;height:${b / m * 52}px;background:var(--k);border-radius:4px 4px 0 0;transition:height .3s"></i><small style="font-size:13px;color:var(--soft);text-align:center">${['小', '', '', '', '', '大'][i] || '·'}</small></div>`).join(''); }
+  }, $('#nPlay'));
+  bind(['nS'], upd);
+  for (let k = 0; k < 14; k++) X.push({x: rnd(30, o.w - 30), y: rnd(30, o.h - 30), r: rnd(7, 20), a: rnd(0, 6), va: rnd(-.6, .6), cd: 0});
+  toggle($('#nStir'), '攪拌中（接觸成核）', '攪拌（接觸成核）', v => { stir = v; });
+  $('#nReset').addEventListener('click', () => { X = []; a.dirty = true; });
+}
+
+/* ================= CH9 MSMPR ================= */
+{
+  const draw = svgChart($('#msmpr'), (w, h) => {
+    const G = num('mG'), tau = num('mT'), Gt = G * tau, n0 = 1e6, Lmax = 2000;
+    $('#mGv').textContent = fx(G, 1); $('#mTv').textContent = fx(tau, 0); $('#mSl').textContent = sci(-1 / Gt) + ' μm⁻¹'; $('#mLd').textContent = fx(3 * Gt, 0) + ' μm';
+    const l = 46, rt = 46, t = 14, b = 40, W = w - l - rt, H = h - t - b, X = L => l + L / Lmax * W, Yn = v => t + H - clamp(v, 0, 14) / 14 * H, Ym = v => t + H - v * H * 0.92;
+    let dn = '', dm = `M${X(0)},${Ym(0)}`; const mm = (3 * Gt) ** 3 * Math.exp(-3);
+    for (let i = 0; i <= 200; i++) { const L = Lmax * i / 200; dn += (i ? 'L' : 'M') + X(L).toFixed(1) + ',' + Yn(Math.log(n0) - L / Gt).toFixed(1); dm += 'L' + X(L).toFixed(1) + ',' + Ym(L ** 3 * Math.exp(-L / Gt) / mm).toFixed(1); }
+    dm += `L${X(Lmax)},${Ym(0)} Z`;
+    let g = '';
+    for (let v = 0; v <= 14; v += 2) g += `<line x1="${l}" x2="${w - rt}" y1="${Yn(v)}" y2="${Yn(v)}" stroke="var(--line)"/><text x="${l - 6}" y="${Yn(v) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${v}</text>`;
+    for (let L = 0; L <= Lmax; L += 500) g += `<text x="${X(L)}" y="${h - 22}" text-anchor="middle" font-size="13" fill="var(--soft)">${L}</text>`;
+    g += `<path d="${dm}" fill="var(--c8)" opacity=".22"/><path d="${dn}" fill="none" stroke="var(--k)" stroke-width="3.5"/>`;
+    const xd = X(3 * Gt); if (3 * Gt < Lmax) g += `<line x1="${xd}" x2="${xd}" y1="${t}" y2="${t + H}" stroke="var(--c8)" stroke-dasharray="5 4"/><text x="${xd + 6}" y="${t + 16}" font-size="13" fill="var(--c8)">L_D = 3Gτ</text>`;
+    const Lq = clamp((Math.log(n0) - 6) * Gt, 50, Lmax * .8); g += `<text x="${X(Lq) + 8}" y="${Yn(Math.log(n0) - Lq / Gt) - 8}" font-size="13" font-weight="700" fill="var(--k)">ln n（直線）</text><text x="${w - 6}" y="${t + H - 8}" text-anchor="end" font-size="13" fill="var(--c8)">質量分布 ∝ L³n</text>`;
+    g += `<text x="${l}" y="${h - 4}" font-size="13" fill="var(--soft)">粒徑 L（μm）　左軸 ln n</text>`;
+    return g;
+  });
+  bind(['mG', 'mT'], draw);
+}
+
+/* ================= CH9 Miller 3D ================= */
+{
+  const o = cv($('#mil'));
+  let yaw = -0.7, pitch = 0.45, drag = null, lat = 'sc';
+  const V = [];
+  for (let i = 0; i < 8; i++) V.push([i & 1, (i >> 1) & 1, (i >> 2) & 1]);
+  const E = []; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) { const d = (i ^ j); if (d === 1 || d === 2 || d === 4) E.push([i, j]); }
+  const hkl = () => [num('mh'), num('mk'), num('ml')].map(v => clamp(Math.round(v) || 0, 0, 6));
+  const say = () => { const [h, k, l] = hkl(); if (!h && !k && !l) { $('#milSay').textContent = '(000) 不是晶面，請至少輸入一個非零指數。'; a.dirty = true; return; }
+    const ic = v => v ? (v === 1 ? '1' : '\\tfrac{1}{' + v + '}') : '\\infty'; $('#milSay').innerHTML = TX`截距 $x=${ic(h)},\ y=${ic(k)},\ z=${ic(l)}$ → 取倒數 → $(${h}\,${k}\,${l})$${!h || !k || !l ? '；指數為 0 代表平面平行該軸' : ''}`; typeset($('#milSay')); a.dirty = true; };
+  const plane = () => { const n = hkl(); if (!n.some(Boolean)) return []; const f = p => n[0] * p[0] + n[1] * p[1] + n[2] * p[2] - 1, pts = [];
+    for (const [i, j] of E) { const A = V[i], B = V[j], fa = f(A), fb = f(B); if (Math.abs(fa) < 1e-9) pts.push(A); if (fa * fb < 0) { const t = fa / (fa - fb); pts.push(A.map((v, k) => v + (B[k] - v) * t)); } }
+    const u = []; for (const p of pts) if (!u.some(q => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < 1e-6)) u.push(p);
+    if (u.length < 3) return []; const c = [0, 1, 2].map(k => u.reduce((s, p) => s + p[k], 0) / u.length);
+    const nn = n.map(v => v / Math.hypot(...n)), a0 = Math.abs(nn[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
+    const cr = (x, y) => [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], e1 = cr(nn, a0), e2 = cr(nn, e1);
+    return u.map(p => { const d = p.map((v, k) => v - c[k]); return [Math.atan2(d[0] * e2[0] + d[1] * e2[1] + d[2] * e2[2], d[0] * e1[0] + d[1] * e1[1] + d[2] * e1[2]), p]; }).sort((x, y) => x[0] - y[0]).map(x => x[1]); };
+  const a = anim(o, dt => {
+    const {ctx, w, h} = o; if (!drag) yaw += dt * 0.35;
+    const s = Math.min(w, h) * 0.42, cx = w / 2, cy = h / 2 + 10;
+    const pr = p => { const x = p[0] - .5, y = p[1] - .5, z = p[2] - .5; const x1 = x * Math.cos(yaw) - y * Math.sin(yaw), y1 = x * Math.sin(yaw) + y * Math.cos(yaw); return [cx + x1 * s, cy - (z * Math.cos(pitch) + y1 * Math.sin(pitch)) * s]; };
+    ctx.clearRect(0, 0, w, h);
+    const poly = plane();
+    if (poly.length) { ctx.beginPath(); poly.forEach((p, i) => { const q = pr(p); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.closePath(); ctx.fillStyle = rgba(C.c9, .35); ctx.fill(); ctx.strokeStyle = C.c9; ctx.lineWidth = 2.5; ctx.stroke(); }
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.6; for (const [i, j] of E) { const p = pr(V[i]), q = pr(V[j]); ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(...q); ctx.stroke(); }
+    const LP = V.map(v => v.slice()); if (lat === 'bcc') LP.push([.5, .5, .5]); if (lat === 'fcc') LP.push([.5, .5, 0], [.5, .5, 1], [.5, 0, .5], [.5, 1, .5], [0, .5, .5], [1, .5, .5]);
+    for (const p of LP) { const q = pr(p), cen = p.some(v => v === .5); ctx.beginPath(); ctx.arc(q[0], q[1], cen ? 8 : 6, 0, 7); ctx.fillStyle = cen ? C.c8 : rgba(C.c7, .85); ctx.fill(); }
+    const O = pr([0, 0, 0]); ctx.font = '600 14px "Noto Sans TC",sans-serif';
+    [[[1.32, 0, 0], 'a (x)', C.c6], [[0, 1.32, 0], 'b (y)', C.c7], [[0, 0, 1.32], 'c (z)', C.c8]].forEach(([p, t, c]) => { const q = pr(p); ctx.strokeStyle = c; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(...O); ctx.lineTo(...q); ctx.stroke(); ctx.fillStyle = c; ctx.fillText(t, q[0] + 4, q[1] - 4); });
+    const n = hkl(); n.forEach((v, k) => { if (v) { const p = [0, 0, 0]; p[k] = 1 / v; const q = pr(p); ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, 7); ctx.fillStyle = C.c9; ctx.fill(); } });
+    ctx.beginPath(); ctx.arc(O[0], O[1], 4, 0, 7); ctx.fillStyle = C.ink; ctx.fill();
+    ctx.fillStyle = C.c9; ctx.font = '800 22px Figtree,sans-serif'; ctx.fillText(`(${n.join('')})`, 14, 30);
+  }, $('#milPlay'));
+  o.el.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; o.el.setPointerCapture(e.pointerId); });
+  o.el.addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - drag[0]) * 0.01; pitch = clamp(pitch + (e.clientY - drag[1]) * 0.01, -1.2, 1.2); drag = [e.clientX, e.clientY]; a.dirty = true; });
+  o.el.addEventListener('pointerup', () => { drag = null; });
+  $$('#milPre button[data-hkl]').forEach(b => b.addEventListener('click', () => { const v = b.dataset.hkl.split(','); ['mh', 'mk', 'ml'].forEach((id, i) => $('#' + id).value = v[i]); say(); }));
+  bind(['mh', 'mk', 'ml'], say);
+  seg('#latSeg', 'lat', v => { lat = v; a.dirty = true; });
+}
+
+/* ================= CH9 Na2CO3 yield ================= */
+bind(['cF', 'cW', 'cS', 'cE'], () => {
+  const F = num('cF'), w = num('cW') / 100, s = num('cS'), e = num('cE') / 100, W = F * e, a = 106.0 / 286.2, b = s / (100 + s), so = F * w;
+  const Cc = (so - b * (F - W)) / (a - b), S = F - W - Cc;
+  $('#cE').previousSibling.textContent = `蒸發水（${fx(e * 100, 1)}% = ${fx(W, 0)} kg）`;
+  $('#cBars').innerHTML = bars([['晶體 C', Cc / F * 100, fx(Cc, 0) + ' kg'], ['母液 S', S / F * 100, fx(S, 0) + ' kg', 'var(--c7)'], ['蒸發 W', W / F * 100, fx(W, 0) + ' kg', 'var(--soft)']]);
+  setSteps($('#cSteps'), [
+    TX`溶質 ${fx(so, 0)} kg、水 ${fx(F - so, 0)} kg；晶體中 Na₂CO₃ 分率 $\dfrac{106.0}{286.2}=${tf(a, 4)}$；母液中 $\dfrac{${tf(s, 1)}}{${tf(100 + s, 1)}}=${tf(b, 4)}$`,
+    TX`總量：$${tf(F, 0)}=S+C+${tf(W, 0)}\;\Rightarrow\;S=${tf(F - W, 0)}-C$`,
+    TX`溶質：$${tf(so, 0)}=${tf(b, 4)}\,(${tf(F - W, 0)}-C)+${tf(a, 4)}\,C\;\Rightarrow\;${tf(a - b, 4)}\,C=${tf(so - b * (F - W), 1)}$`,
+    TX`<span class="ans">$C\approx${tf(Cc, 0)}$ kg Na₂CO₃·10H₂O（母液約 ${fx(S, 0)} kg）</span>`]);
+});
+
+/* ================= formulas ================= */
+{
+  const FS = [
+    ['CH6 薄膜分離', 's6', [[TX`J=-A\dfrac{dX}{dx}`, '通量正比於驅動力梯度'], [TX`R=\dfrac{C_f-C_p}{C_f}`, '截留率'], [TX`\alpha_{A/B}=\dfrac{y_A/y_B}{x_A/x_B}`, '分離因子'], [TX`N_w=\dfrac{\Delta P}{\mu(R_m+R_c)}`, '死端 MF，濾餅阻力'], [TX`N_w=A_w(\Delta P-\Delta\pi)`, 'UF/RO 水通量'], [TX`N_w=k_c\ln\dfrac{c_g}{c_1}`, '凝膠層模型（延伸）'], [TX`J_s=J_m\dfrac{\mu_m}{\mu_s}`, '通量溫度校正，比通量 = J/ΔP'], [TX`\pi=\dfrac{n}{V_m}RT`, '滲透壓，n 計解離粒子'], [TX`N_s=A_s(c_1-c_2)`, 'RO 溶質通量'], [TX`R=\dfrac{B(\Delta P-\Delta\pi)}{1+B(\Delta P-\Delta\pi)}`, 'RO 截留率，B = A_w/(A_s c_w2)'], [TX`c_1=\dfrac{c_f-\theta c_2}{1-\theta}`, 'RO 完全混合，θ = 回收率'], [TX`N_A=\dfrac{c_1-c_2}{\frac{1}{k_{c1}}+\frac{L}{D_{AB}K'}+\frac{1}{k_{c2}}}`, '透析串聯阻力']]],
+    ['CH7 電化學分離', 's7', [[TX`m=\dfrac{ItM}{zF}`, '法拉第定律，陽極金屬溶解量'], [TX`EC=\dfrac{UIt}{V}`, '單位水量能耗 kWh/m³'], [TX`CCC=\dfrac{C}{z^6}`, 'Schulze–Hardy 規則'], [TX`G=G_A+G_{el}`, 'DLVO 總交互能'], [TX`G_A=-\dfrac{A_HR}{12h}`, '凡得瓦吸引'], [TX`G_{el}=2\pi\varepsilon_r\varepsilon_0R\varphi_\delta^2e^{-\kappa h}`, '靜電排斥'], [TX`\alpha=\dfrac{C_0-C_t}{C_0}\times100\%`, '浮除效率'], [TX`V_{H_2}=kIt`, '產氣體積'], [TX`\gamma_{sg}=\gamma_{sl}+\gamma_{lg}\cos\theta_c`, 'Young 方程式'], [TX`W=\gamma_{lg}(1-\cos\theta_c)`, '氣泡附著功'], [TX`j_{lim}=\dfrac{FDC}{(\bar t-t)\delta}`, '電透析極限電流密度'], [TX`C=\dfrac{q}{U},\ W=\tfrac12CU^2`, '電容與最大儲能']]],
+    ['CH8 萃取', 's8', [[TX`D=\dfrac{[A]_{org}}{[A]_{aq}}`, '分配比'], [TX`D=\dfrac{K_D(1+2K_2K_D[\mathrm{HBz}])}{1+K_a/[\mathrm{H^+}]}`, '苯甲酸分配比'], [TX`L+V=M,\ Lx_A+Vy_A=Mx_{AM}`, '混合點質量平衡'], [TX`\dfrac{L}{V}=\dfrac{\overline{VM}}{\overline{LM}}`, '槓桿法則'], [TX`\gamma_ix_i=\gamma_i^*x_i^*`, '兩相活性相等'], [TX`K_i=\dfrac{\gamma_i^\infty}{\gamma_i^{*\infty}}`, '稀薄時分配係數'], [TX`A_{ij}=RT\ln\gamma_{ij}^\infty`, '二元交互作用參數'], [TX`B=N_0L_0=N_1L_1=N_MM`, '浸出不溶固體守恆'], [TX`N_A=k_L(c_{AS}-c_A)`, '浸出質傳速率'], [TX`\ln\dfrac{c_{AS}-c_A}{c_{AS}-c_{A0}}=-\dfrac{k_LA}{V}t`, '批次浸出積分式']]],
+    ['CH9 結晶', 's9', [[TX`F=C+S+W`, '結晶總質量平衡（加溶質平衡）'], [TX`\dfrac{N_A}{A_i}=k_y(y_A-y_A')`, '質傳控制成長'], [TX`\dfrac{N_A}{A_i}=k_s(y_A'-y_{Ae})`, '表面反應控制成長'], [TX`\dfrac{\Delta L}{\Delta t}=G`, 'ΔL law'], [TX`CV=\dfrac{100(PD_{16}-PD_{84})}{2PD_{50}}`, '粒徑變異係數'], [TX`n=\dfrac{dN}{dL}`, '族群密度'], [TX`-\dfrac{\Delta n\,\Delta L}{n\,\Delta L}=\dfrac{Q\Delta t}{V}`, 'MSMPR 族群平衡'], [TX`n=n^0\exp\left(-\dfrac{L}{G\tau}\right)`, 'MSMPR 粒徑分布'], [TX`L_D=3G\tau`, '主要粒徑（延伸）'], [TX`h:k:l=\dfrac{1}{n_x}:\dfrac{1}{n_y}:\dfrac{1}{n_z}`, 'Miller 指數']]]
+  ];
+  const render = () => { const q = $('#fq').value.trim().toLowerCase();
+    $('#fsList').innerHTML = FS.map(([t, cls, rows]) => { const r = rows.filter(x => !q || (x[0] + x[1] + t).toLowerCase().includes(q)); return r.length ? `<section class="${cls}"><h3>${t}</h3>${r.map(x => `<div class="fr"><div>$${x[0]}$</div><span>${esc(x[1])}</span></div>`).join('')}</section>` : ''; }).join('') || '<p style="color:var(--soft)">沒有符合的公式。</p>'; typeset($('#fsList')); };
+  $('#fq').addEventListener('input', render); render();
+}
+
+/* ================= quiz ================= */
+{
+  const QS = [
+    ['CH6', '壓力驅動膜的孔徑由大到小，正確的是？', ['MF > UF > NF > RO', 'RO > NF > UF > MF', 'UF > MF > NF > RO', 'MF > NF > UF > RO'], 0, '孔徑越小，操作壓力越高：MF 1–50 psi，RO 150–800 psi。'],
+    ['CH6', '比較不同月份的膜比通量前，必須先做什麼？', ['換算成質量通量', '校正到標準溫度（黏度）', '扣掉反洗水量', '除以膜面積'], 1, TX`水溫影響黏度：$J_s=J_m\dfrac{\mu_m}{\mu_s}$。`],
+    ['CH6', '0.10 g mol NaCl／1000 g 水計算滲透壓時，n 應取？', ['0.05 g mol', '0.10 g mol', '0.20 g mol', '0.30 g mol'], 2, TX`NaCl 解離成 $\mathrm{Na^+}$ 與 $\mathrm{Cl^-}$ 兩個粒子。`],
+    ['CH6', 'RO 水回收率 75%、產水 20 CMD，需要原水多少？', ['15 CMD', '25 CMD', '26.7 CMD', '80 CMD'], 2, TX`$Q_f=\dfrac{Q_p}{r}=\dfrac{20}{0.75}=26.7$ CMD。`],
+    ['CH6', '講義透析例題中，哪一段是控制步驟？', [TX`液膜 $\dfrac{1}{k_{c1}}$`, TX`薄膜 $\dfrac{L}{D_{AB}K'}$`, TX`液膜 $\dfrac{1}{k_{c2}}$`, '三段一樣大'], 1, TX`膜阻 $2.857\times10^5$ s/m，約占總阻力 85%。`],
+    ['CH7', '依 Schulze–Hardy 規則，Al³⁺ 相對 Na⁺ 的臨界凝聚濃度約為？', [TX`$\frac{1}{3}$`, TX`$\frac{1}{9}$`, TX`$\frac{1}{27}$`, TX`$\frac{1}{729}$`], 3, TX`$CCC\propto\dfrac{1}{z^6}$，$3^6=729$。`],
+    ['CH7', TX`接觸角 $\theta_c=180^\circ$ 時，氣泡附著功為？`, ['$0$', TX`$\gamma_{lg}$`, TX`$2\gamma_{lg}$`, '無法定義'], 2, TX`$W=\gamma_{lg}(1-\cos180^\circ)=2\gamma_{lg}$，最容易浮除。`],
+    ['CH7', '電透析中只讓陽離子通過的膜是？', ['CEM', 'AEM', 'BPM', '多孔碳電極'], 0, 'CEM 帶固定負電荷，吸引並傳遞陽離子。'],
+    ['CH7', 'MCDI 的電荷效率高於 CDI，主要原因是？', ['電極比表面積更大', 'IEM 阻擋同號離子被擠出', '不需要通電', '使用流動電極'], 1, 'CDI 充電時同號離子被排出，浪費電荷。'],
+    ['CH8', TX`苯甲酸系統中，水相 pH 升高到超過 $pK_a$ 後，D 會？`, ['上升', '下降', '不變', '先升後降'], 1, TX`分母 $1+\dfrac{K_a}{[\mathrm{H^+}]}$ 變大，酸以離子態留在水相。`],
+    ['CH8', TX`$x_{AM}=0.10$，L 的 $x_A=0.12$，V 的 $y_A=0.04$，$M=100$ kg，則 L 為？`, ['25 kg', '50 kg', '75 kg', '90 kg'], 2, TX`$\dfrac{L}{V}=\dfrac{0.10-0.04}{0.12-0.10}=3$，L = 75、V = 25。`],
+    ['CH8', '單段浸出中，平衡時溢流與底流溶液的組成？', ['溢流較濃', '底流較濃', '相同', '視 N 而定'], 2, TX`$x_{A1}=y_{A1}=x_{AM}$。`],
+    ['CH9', 'Na₂CO₃ 以十水合物析出，晶體中 Na₂CO₃ 的質量分率約為？', ['1.000', '0.370', '0.215', '0.177'], 1, TX`$\dfrac{106.0}{286.2}=0.370$；0.177 是母液中的分率。`],
+    ['CH9', TX`MSMPR 結晶器的主要粒徑 $L_D$ 為？`, [TX`$G\tau$`, TX`$2G\tau$`, TX`$3G\tau$`, TX`$G\tau/3$`], 2, TX`質量分布 $L^3n$ 在 $L=3G\tau$ 有峰值。`],
+    ['CH9', '截距為 1a、2b、4c 的晶面，Miller 指數是？', ['(124)', '(421)', '(241)', '(111)'], 1, TX`倒數 $1:\tfrac12:\tfrac14$，乘 4 得 (421)。`]
+  ];
+  let got = 0, done = 0;
+  const render = () => { got = 0; done = 0; $('#qScore').textContent = `0 / ${QS.length}`;
+    $('#qz').innerHTML = QS.map((q, i) => `<div class="q" data-i="${i}"><small>${q[0]}</small><p>${q[1]}</p>${q[2].map((o, j) => `<button data-j="${j}">${o.replace(/[<>]/g, c => c === '<' ? '&lt;' : '&gt;')}</button>`).join('')}<p class="why" hidden></p></div>`).join(''); typeset($('#qz')); };
+  $('#qz').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const card = b.closest('.q'); if (card.dataset.done) return; const q = QS[+card.dataset.i], j = +b.dataset.j;
+    card.dataset.done = 1; done++; if (j === q[3]) { got++; b.classList.add('ok'); } else { b.classList.add('no'); card.querySelectorAll('button')[q[3]].classList.add('ok'); }
+    const why = card.querySelector('.why'); why.hidden = false; why.innerHTML = (j === q[3] ? '答對！' : '正解見綠色。') + q[4]; typeset(why);
+    $('#qScore').textContent = `${got} / ${QS.length}`; });
+  $('#qReset').addEventListener('click', render); render();
+}
+}
+</script>
+<script>{
+const css = document.createElement('style');
+css.textContent = '.__rd{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-top:10px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--soft);font-size:14px;font-weight:600;cursor:pointer}.__rd[aria-pressed=true]{background:var(--k);border-color:transparent;color:#fff}.__seen{box-shadow:inset 0 4px 0 var(--k)}.addh{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:36px 0 0;color:var(--k)}';
+document.head.appendChild(css);
+const units = [...document.querySelectorAll('section[id^=ch] .lab, section[id^=ch] .card')].filter(u => u.querySelector('h3'));
+const seen = new Set();
+const mark = (u, v, quiet) => {
+  const k = u.dataset.k; if (v === seen.has(k)) return;
+  v ? seen.add(k) : seen.delete(k);
+  u.classList.toggle('__seen', v);
+  const b = u.querySelector('.__rd'); b.setAttribute('aria-pressed', v); b.textContent = v ? '✓ 已讀' : '標記為已讀';
+  if (!quiet) __B.send({ kind: 'seen', k, v });
+};
+let ix = 0;
+units.forEach(u => {
+  u.dataset.k = u.dataset.uk || (u.closest('section[id^=ch]').id.toUpperCase() + '-' + (ix++));
+  const b = document.createElement('button'); b.type = 'button'; b.className = '__rd'; b.setAttribute('aria-pressed', 'false'); b.textContent = '標記為已讀';
+  b.addEventListener('click', () => mark(u, !seen.has(u.dataset.k)));
+  const h = u.querySelector('h3'); h.after(b);
+});
+const timers = new Map();
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const u = e.target;
+  if (e.isIntersecting) { if (!timers.has(u)) timers.set(u, setTimeout(() => { timers.delete(u); mark(u, true); }, 8000)); }
+  else { clearTimeout(timers.get(u)); timers.delete(u); }
+}), { threshold: 0.45 });
+units.forEach(u => io.observe(u));
+__B.on.init = m => { (m.seen || []).forEach(k => { const u = units.find(x => x.dataset.k === k); if (u) mark(u, true, true); }); };
+__B.on.goto = m => { const el = m.k ? units.find(x => x.dataset.k === m.k) : document.getElementById(m.id); if (el) el.scrollIntoView({ block: 'start' }); };
+__B.send({ kind: 'ready', page: 'notes', units: units.map(u => ({ k: u.dataset.k, t: u.querySelector('h3').textContent.trim() })) });
+}
+</script>
+<script>{
+const css = document.createElement('style');
+css.textContent = `.ax{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start;margin:6px 0 4px}
+.ax svg{width:100%;display:block;border-radius:12px;background:var(--tint)}
+.ax .side{display:flex;flex-direction:column;gap:12px}
+.ax .seg{display:flex;flex-wrap:wrap;gap:6px}.ax .seg button{min-height:40px;padding:0 12px}
+.ax text{font-family:'Noto Sans TC',system-ui,sans-serif}
+@media(max-width:860px){.ax{grid-template-columns:minmax(0,1fr)}}`;
+document.head.appendChild(css);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = (x, d = 1) => Number.isFinite(x) ? x.toFixed(d) : '—';
+/* run a draw(t) loop only while the element is on screen */
+function loop(el, draw) {
+  let on = false, raf = 0, t0 = performance.now();
+  const tick = now => { draw((now - t0) / 1000); if (on && !RM) raf = requestAnimationFrame(tick); };
+  new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(tick); })).observe(el);
+  draw(0);
+  return () => { if (!on || RM) draw((performance.now() - t0) / 1000); };
+}
+const slider = (id, label, min, max, step, val) => `<div class="ctl"><label for="${id}">${label}<b id="${id}v"></b></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+const $ = id => document.getElementById(id);
+
+/* ============ UF: concentration polarization & gel layer ============ */
+{
+  const box = $('axUF');
+  if (box) {
+    box.innerHTML = `<svg viewBox="0 0 560 300" id="ufS" role="img" aria-label="UF 膜面濃度邊界層與凝膠層動畫，以及通量對壓力曲線"></svg>
+      <div class="side">${slider('ufP', '操作壓力 ΔP', 0, 100, 1, 20)}${slider('ufC', '進料蛋白質濃度 c₁', 0.5, 6, 0.5, 0.5)}
+      <div class="read"><div><small>水通量 N_w</small><strong id="ufN"></strong></div><div><small>膜面濃度 c_s</small><strong id="ufCs"></strong></div></div>
+      <p class="say" id="ufSay"></p><p class="sub">係數為示意值：凝膠濃度 c_g = 25%，k_c 固定。</p></div>`;
+    const cg = 25, kc = 2.2, Aw = 0.12;
+    const flux = (P, c) => Math.min(Aw * P, kc * Math.log(cg / c));
+    const dots = Array.from({ length: 90 }, () => ({ y: Math.random(), x: Math.random(), s: .4 + Math.random() * .6 }));
+    const S = $('ufS');
+    const draw = t => {
+      const P = +$('ufP').value, c1 = +$('ufC').value, N = flux(P, c1), gel = Aw * P >= kc * Math.log(cg / c1) - 1e-9;
+      const cs = Math.min(cg, c1 * Math.exp(N / kc));
+      $('ufPv').textContent = P + ' psi'; $('ufCv').textContent = c1 + ' %';
+      $('ufN').textContent = fmt(N, 2); $('ufCs').textContent = fmt(cs, 1) + ' %';
+      $('ufSay').textContent = gel ? '已形成凝膠層：膜面濃度到達 c_g，再加壓通量也不會增加，只會讓凝膠層更厚。' : '濃度極化：水把蛋白質帶到膜面，膜面濃度 c_s 比主體 c₁ 高。壓力越大，c_s 越高。';
+      // left panel: x 20..300, membrane at 262
+      const L = 20, R = 262, top = 40, bot = 270, bl = 120;
+      const prof = x => { const y = (x - bl) / (R - bl); return x < bl ? c1 : c1 * Math.exp(N / kc * y); };
+      const cy = c => bot - Math.min(c, cg) / cg * (bot - top - 10);
+      let path = `M${L},${cy(c1)}`; for (let x = L; x <= R; x += 4) path += ` L${x},${cy(prof(x))}`;
+      const gw = gel ? Math.min(16, 4 + (Aw * P - kc * Math.log(cg / c1)) * 1.2) : 0;
+      let g = `<rect x="${L}" y="${top}" width="${R - L}" height="${bot - top}" fill="var(--panel)" opacity=".6"/>
+        <rect x="${bl}" y="${top}" width="${R - bl}" height="${bot - top}" style="fill:var(--k)" opacity=".07"/>
+        <line x1="${bl}" y1="${top}" x2="${bl}" y2="${bot}" stroke="var(--soft)" stroke-dasharray="4 4"/>
+        <text x="${(bl + R) / 2}" y="${top - 8}" text-anchor="middle" font-size="12" fill="var(--soft)">邊界層 δ</text>
+        <text x="${L + 4}" y="${top - 8}" font-size="12" fill="var(--soft)">主體 c₁</text>`;
+      // solute dots drifting toward the membrane, denser near it
+      for (const d of dots) {
+        const ph = (d.x + t * 0.08 * (0.3 + N / 4) * d.s) % 1;
+        const x = L + ph * (R - L - gw);
+        const keep = Math.min(1, prof(x) / Math.max(cs, c1) * 1.15);
+        if (d.y > keep) continue;
+        const y = top + 8 + ((d.y * 997 + d.x * 31) % 1) * (bot - top - 16);
+        g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" style="fill:var(--c9)" opacity=".75"/>`;
+      }
+      // water arrows passing through
+      for (let i = 0; i < 6; i++) { const y = top + 20 + i * 38, ph = (t * (0.15 + N / 10) + i * .17) % 1, x = L + ph * (560 - L - 20);
+        g += `<text x="${x}" y="${y}" font-size="14" style="fill:var(--c7)" opacity="${N > .05 ? .85 : .2}">→</text>`; }
+      if (gel) g += `<rect x="${R - gw}" y="${top}" width="${gw}" height="${bot - top}" style="fill:var(--c8)" opacity=".75"/><text x="${R - gw - 4}" y="${bot - 6}" text-anchor="end" font-size="12" style="fill:var(--c8)" font-weight="700">凝膠層</text>`;
+      g += `<rect x="${R}" y="${top}" width="9" height="${bot - top}" fill="var(--soft)" opacity=".6"/><text x="${R + 4}" y="${bot + 18}" text-anchor="middle" font-size="12" fill="var(--soft)">膜</text>
+        <path d="${path}" fill="none" style="stroke:var(--c9)" stroke-width="3"/><text x="${R - 6}" y="${cy(cs) - 6}" text-anchor="end" font-size="12" style="fill:var(--c9)" font-weight="700">c_s</text>
+        <text x="${R + 12}" y="${bot - 6}" font-size="12" fill="var(--soft)">透過液</text>`;
+      // right panel: N vs ΔP
+      const X0 = 330, X1 = 545, Y0 = 270, Y1 = 60, Nmax = 12;
+      const px = p => X0 + p / 100 * (X1 - X0), py = n => Y0 - n / Nmax * (Y0 - Y1);
+      g += `<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="var(--soft)"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 10}" stroke="var(--soft)"/>
+        <text x="${X1}" y="${Y0 + 18}" text-anchor="end" font-size="12" fill="var(--soft)">ΔP</text><text x="${X0 + 4}" y="${Y1 - 14}" font-size="12" fill="var(--soft)">N_w</text>
+        <line x1="${px(0)}" y1="${py(0)}" x2="${px(100)}" y2="${py(Aw * 100)}" stroke="var(--soft)" stroke-dasharray="4 4"/>`;
+      for (const cc of [0.5, 4, 6]) { let d = ''; for (let p = 0; p <= 100; p += 2) d += (p ? ' L' : 'M') + px(p) + ',' + py(flux(p, cc)); g += `<path d="${d}" fill="none" stroke="var(--soft)" stroke-width="1.5" opacity=".7"/><text x="${X1 - 2}" y="${py(flux(100, cc)) - 4}" text-anchor="end" font-size="11" fill="var(--soft)">${cc}%</text>`; }
+      let d = ''; for (let p = 0; p <= 100; p += 2) d += (p ? ' L' : 'M') + px(p) + ',' + py(flux(p, c1));
+      g += `<path d="${d}" fill="none" style="stroke:var(--k)" stroke-width="3"/><circle cx="${px(P)}" cy="${py(N)}" r="6" style="fill:var(--k)"/>`;
+      S.innerHTML = g;
+    };
+    const redraw = loop(box, draw);
+    ['ufP', 'ufC'].forEach(i => $(i).addEventListener('input', redraw));
+  }
+}
+
+/* ============ ED: limiting current, three regions ============ */
+{
+  const box = $('axIV');
+  if (box) {
+    box.innerHTML = `<svg viewBox="0 0 560 300" id="ivS" role="img" aria-label="電透析膜面濃度與 I–V 曲線三區動畫"></svg>
+      <div class="side">${slider('ivV', '外加電壓 ΔV', 0, 100, 1, 25)}
+      <div class="read"><div><small>電流 i / i_lim</small><strong id="ivI"></strong></div><div><small>膜面濃度 C_m / C_b</small><strong id="ivC"></strong></div></div>
+      <p class="say" id="ivSay"></p><p class="sub">曲線形狀依講義圖畫出，數值為示意。</p></div>`;
+    const V1 = 35, V2 = 75;
+    const cur = V => V <= V1 ? 0.9 * V / V1 : V <= V2 ? 0.9 + 0.1 * (V - V1) / (V2 - V1) : 1 + 0.035 * (V - V2) + 0.0025 * (V - V2) ** 2;
+    const ions = Array.from({ length: 40 }, () => ({ y: Math.random(), x: Math.random(), s: .6 + Math.random() * .8 }));
+    const S = $('ivS');
+    const draw = t => {
+      const V = +$('ivV').value, i = cur(V), r = Math.min(i, 1), cm = Math.max(0, 1 - r), reg = V <= V1 ? 1 : V <= V2 ? 2 : 3;
+      $('ivVv').textContent = V + '（相對）'; $('ivI').textContent = fmt(i, 2); $('ivC').textContent = fmt(cm, 2);
+      $('ivSay').textContent = ['', '第 I 區 歐姆區：電流隨電壓線性上升，膜面濃度逐漸下降。', '第 II 區 極限電流：膜面濃度接近 0，離子供應跟不上，再加電壓電流幾乎不變。', '第 III 區 過極限電流：膜面發生水解離（H⁺、OH⁻）和電對流，電流再上升，但耗能高、pH 改變。'][reg];
+      const L = 20, M = 250, top = 40, bot = 270, bl = 160;
+      const cy = c => bot - c * (bot - top - 30);
+      let g = `<rect x="${L}" y="${top}" width="${M - L}" height="${bot - top}" fill="var(--panel)" opacity=".6"/>
+        <rect x="${bl}" y="${top}" width="${M - bl}" height="${bot - top}" style="fill:var(--k)" opacity=".07"/>
+        <text x="${(bl + M) / 2}" y="${top - 8}" text-anchor="middle" font-size="12" fill="var(--soft)">擴散邊界層 δ</text>
+        <text x="${L + 4}" y="${top - 8}" font-size="12" fill="var(--soft)">淡化室主體 C_b</text>`;
+      for (const d of ions) {
+        const ph = (d.x + t * (0.04 + 0.12 * r) * d.s) % 1, x = L + ph * (M - L);
+        const keep = x < bl ? 1 : 1 - (1 - cm) * (x - bl) / (M - bl);
+        if ((d.y * 7.31) % 1 > keep) continue;
+        const y = top + 10 + d.y * (bot - top - 20);
+        g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" style="fill:var(--c7)"/><text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-size="8" fill="#fff">+</text>`;
+      }
+      g += `<path d="M${L},${cy(1)} L${bl},${cy(1)} L${M},${cy(cm)}" fill="none" style="stroke:var(--k)" stroke-width="3"/>
+        <text x="${M - 4}" y="${cy(cm) - 8}" text-anchor="end" font-size="12" style="fill:var(--k)" font-weight="700">C_m</text>
+        <rect x="${M}" y="${top}" width="12" height="${bot - top}" style="fill:var(--c7)" opacity=".55"/><text x="${M + 6}" y="${bot + 18}" text-anchor="middle" font-size="12" fill="var(--soft)">CEM</text>`;
+      if (reg === 3) for (let k = 0; k < 6; k++) { const ph = (t * .7 + k / 6) % 1, y = top + 20 + k * 38;
+        g += `<text x="${M - 8 - ph * 50}" y="${y}" font-size="12" style="fill:var(--c8)" font-weight="700" opacity="${1 - ph}">OH⁻</text><text x="${M + 16 + ph * 30}" y="${y + 14}" font-size="12" style="fill:var(--c9)" font-weight="700" opacity="${1 - ph}">H⁺</text>`; }
+      const X0 = 330, X1 = 545, Y0 = 270, Y1 = 60, Im = 2.2;
+      const px = v => X0 + v / 100 * (X1 - X0), py = c => Y0 - c / Im * (Y0 - Y1);
+      g += `<rect x="${px(0)}" y="${Y1}" width="${px(V1) - px(0)}" height="${Y0 - Y1}" fill="var(--soft)" opacity="${reg === 1 ? .12 : 0}"/><rect x="${px(V1)}" y="${Y1}" width="${px(V2) - px(V1)}" height="${Y0 - Y1}" fill="var(--soft)" opacity="${reg === 2 ? .12 : 0}"/><rect x="${px(V2)}" y="${Y1}" width="${px(100) - px(V2)}" height="${Y0 - Y1}" fill="var(--soft)" opacity="${reg === 3 ? .12 : 0}"/>
+        <line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="var(--soft)"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 10}" stroke="var(--soft)"/>
+        <text x="${X1}" y="${Y0 + 18}" text-anchor="end" font-size="12" fill="var(--soft)">ΔV</text><text x="${X0 + 4}" y="${Y1 - 14}" font-size="12" fill="var(--soft)">I</text>
+        <line x1="${X0}" y1="${py(1)}" x2="${X1}" y2="${py(1)}" stroke="var(--soft)" stroke-dasharray="4 4"/><text x="${X0 + 4}" y="${py(1) - 4}" font-size="11" fill="var(--soft)">i_lim</text>
+        <text x="${(px(0) + px(V1)) / 2}" y="${Y1 + 14}" text-anchor="middle" font-size="13" fill="var(--soft)" font-weight="700">I</text><text x="${(px(V1) + px(V2)) / 2}" y="${Y1 + 14}" text-anchor="middle" font-size="13" fill="var(--soft)" font-weight="700">II</text><text x="${(px(V2) + px(100)) / 2}" y="${Y1 + 14}" text-anchor="middle" font-size="13" fill="var(--soft)" font-weight="700">III</text>`;
+      let d = ''; for (let v = 0; v <= 100; v += 1) d += (v ? ' L' : 'M') + px(v).toFixed(1) + ',' + py(cur(v)).toFixed(1);
+      g += `<path d="${d}" fill="none" style="stroke:var(--k)" stroke-width="3"/><circle cx="${px(V)}" cy="${py(i)}" r="6" style="fill:var(--k)"/>`;
+      S.innerHTML = g;
+    };
+    const redraw = loop(box, draw);
+    $('ivV').addEventListener('input', redraw);
+  }
+}
+
+/* ============ crystal packing: angles around one vertex ============ */
+{
+  const box = $('axPack');
+  if (box) {
+    const OPTS = [[2, 'C2 長方形'], [3, 'C3 三角形'], [4, 'C4 正方形'], [5, 'C5 五邊形'], [6, 'C6 六邊形'], [7, 'C7 七邊形']];
+    box.innerHTML = `<svg viewBox="0 0 400 300" id="pkS" role="img" aria-label="把多邊形繞一個頂點排一圈，看能不能剛好排滿 360 度"></svg>
+      <div class="side"><div class="seg" role="group" aria-label="堆積單元">${OPTS.map(([n, l]) => `<button data-n="${n}" aria-pressed="${n === 5}">${l}</button>`).join('')}</div>
+      <button id="pkGo">重播</button>
+      <div class="read"><div><small>一個頂角</small><strong id="pkA"></strong></div><div><small>繞一圈</small><strong id="pkSum"></strong></div></div>
+      <p class="say" id="pkSay"></p></div>`;
+    let n = 5, t0 = performance.now();
+    const S = $('pkS');
+    const poly = (k, ang, rot, idx) => { // polygon with one vertex at origin, interior between rays rot and rot+ang
+      if (k === 2) { const a = 52, b = 26; const u = [Math.cos(rot), Math.sin(rot)], v = [Math.cos(rot + Math.PI / 2), Math.sin(rot + Math.PI / 2)];
+        const L = idx % 2 ? b : a, W = idx % 2 ? a : b;
+        return [[0, 0], [u[0] * L, u[1] * L], [u[0] * L + v[0] * W, u[1] * L + v[1] * W], [v[0] * W, v[1] * W]]; }
+      const s = 62, P = [[0, 0]]; let d = rot;
+      for (let i = 0; i < k - 1; i++) { const p = P[P.length - 1]; P.push([p[0] + s * Math.cos(d), p[1] + s * Math.sin(d)]); d += 2 * Math.PI / k; }
+      return P;
+    };
+    const draw = () => {
+      const t = (performance.now() - t0) / 1000;
+      const ang = n === 2 ? Math.PI / 2 : Math.PI * (n - 2) / n, deg = ang * 180 / Math.PI;
+      const fit = Math.floor(2 * Math.PI / ang + 1e-9), exact = Math.abs(fit * ang - 2 * Math.PI) < 1e-6;
+      const total = exact ? fit : fit + 1, shown = RM ? total : Math.min(total, Math.floor(t / 0.7) + 1);
+      $('pkA').textContent = fmt(deg, 1) + '°'; $('pkSum').textContent = exact ? `${fit} 個 = 360°` : `${fit} 個 = ${fmt(fit * deg, 1)}°`;
+      $('pkSay').textContent = exact ? `剛好排滿 360°，沒有空隙，可以無限重複排成晶格。` : `${fit} 個只有 ${fmt(fit * deg, 1)}°，留下 ${fmt(360 - fit * deg, 1)}° 的空隙；再放一個又會重疊 ${fmt((fit + 1) * deg - 360, 1)}°。所以 ${n} 次對稱的單元排不成晶格。`;
+      let g = `<g transform="translate(200,150)">`;
+      for (let k = 0; k < shown; k++) {
+        const over = !exact && k === fit, prog = RM ? 1 : Math.min(1, (t - k * 0.7) / 0.5);
+        const rot = -Math.PI / 2 + k * ang, P = poly(n, ang, rot, k).map(([x, y]) => [x * prog, y * prog]);
+        g += `<polygon points="${P.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" style="fill:${over ? 'var(--bad)' : 'var(--k)'};stroke:var(--panel)" stroke-width="2" opacity="${over ? .55 : .78}"/>`;
+      }
+      if (!exact && shown >= fit) { const a0 = -Math.PI / 2 + fit * ang, a1 = -Math.PI / 2 + 2 * Math.PI, r = 40;
+        g += `<path d="M0,0 L${r * Math.cos(a0)},${r * Math.sin(a0)} A${r},${r} 0 0 1 ${r * Math.cos(a1)},${r * Math.sin(a1)} Z" fill="none" style="stroke:var(--bad)" stroke-width="2.5" stroke-dasharray="4 3"/>`; }
+      g += `<circle r="4" fill="var(--ink)"/></g>`;
+      S.innerHTML = g;
+    };
+    const redraw = loop(box, draw);
+    box.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; n = +b.dataset.n; t0 = performance.now();
+      box.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-pressed', x === b)); redraw(); });
+    $('pkGo').addEventListener('click', () => { t0 = performance.now(); redraw(); });
+  }
+}
+
+/* ============ particle size distribution & CV ============ */
+{
+  const box = $('axPSD');
+  if (box) {
+    box.innerHTML = `<svg viewBox="0 0 520 300" id="psS" role="img" aria-label="累積篩上百分比對粒徑的曲線，標出 PD16、PD50、PD84 並計算 CV"></svg>
+      <div class="side">${slider('psM', '中位粒徑 PD₅₀', 0.1, 1, 0.01, 0.4)}${slider('psW', '分布寬度', 0.05, 0.8, 0.01, 0.35)}
+      <div class="read"><div><small>PD₁₆ / PD₈₄（mm）</small><strong id="psP"></strong></div><div><small>CV</small><strong id="psCV"></strong></div></div>
+      <p class="say">累積篩上 16% 讀到的是比較大的粒徑 PD₁₆，84% 讀到的是比較小的 PD₈₄。分布越寬，兩者差越多，CV 越大。</p></div>`;
+    const S = $('psS');
+    // inverse normal for a few probabilities (z for 16% retained = +1 sigma in size)
+    const draw = () => {
+      const m = +$('psM').value, w = +$('psW').value;
+      const pd = p => m * Math.exp(w * zq(1 - p / 100)); // p% retained (larger than)
+      const p16 = pd(16), p50 = m, p84 = pd(84), cv = 100 * (p16 - p84) / (2 * p50);
+      $('psMv').textContent = fmt(m, 2) + ' mm'; $('psWv').textContent = fmt(w, 2);
+      $('psP').textContent = `${fmt(p16, 2)} / ${fmt(p84, 2)}`; $('psCV').textContent = fmt(cv, 1) + '%';
+      const X0 = 60, X1 = 500, Y0 = 260, Y1 = 40, Dm = 2;
+      const px = p => X0 + p / 100 * (X1 - X0), py = d => Y0 - Math.min(d, Dm) / Dm * (Y0 - Y1);
+      let g = `<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="var(--soft)"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1}" stroke="var(--soft)"/>
+        <text x="${X1}" y="${Y0 + 26}" text-anchor="end" font-size="12" fill="var(--soft)">累積篩上百分比（%）</text><text x="${X0}" y="${Y1 - 12}" text-anchor="middle" font-size="12" fill="var(--soft)">PD（mm）</text>`;
+      for (const d of [0.5, 1, 1.5, 2]) g += `<text x="${X0 - 8}" y="${py(d) + 4}" text-anchor="end" font-size="11" fill="var(--soft)">${d}</text>`;
+      let d = ''; for (let p = 1; p <= 99; p++) d += (p > 1 ? ' L' : 'M') + px(p).toFixed(1) + ',' + py(pd(p)).toFixed(1);
+      g += `<path d="${d}" fill="none" style="stroke:var(--k)" stroke-width="3"/>`;
+      for (const [p, v, l] of [[16, p16, 'PD₁₆'], [50, p50, 'PD₅₀'], [84, p84, 'PD₈₄']]) g += `<line x1="${px(p)}" y1="${Y0}" x2="${px(p)}" y2="${py(v)}" stroke="var(--soft)" stroke-dasharray="4 4"/><line x1="${X0}" y1="${py(v)}" x2="${px(p)}" y2="${py(v)}" stroke="var(--soft)" stroke-dasharray="4 4"/><circle cx="${px(p)}" cy="${py(v)}" r="5" style="fill:var(--k)"/><text x="${px(p) + 8}" y="${py(v) - 8}" font-size="12" fill="var(--ink)" font-weight="700">${l} = ${fmt(v, 2)}</text><text x="${px(p)}" y="${Y0 + 14}" text-anchor="middle" font-size="11" fill="var(--soft)">${p}</text>`;
+      S.innerHTML = g;
+    };
+    // Acklam-style rational approximation of the normal quantile
+    function zq(p) { const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924], b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857], c = [-.00778489400243029, -.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878], dd = [.00778469570904146, .32246712907004, 2.445134137143, 3.75440866190742];
+      const q = Math.min(Math.max(p, 1e-6), 1 - 1e-6);
+      if (q < .02425) { const r = Math.sqrt(-2 * Math.log(q)); return (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((dd[0] * r + dd[1]) * r + dd[2]) * r + dd[3]) * r + 1); }
+      if (q > 1 - .02425) return -zq(1 - q);
+      const r = q - .5, s = r * r; return (((((a[0] * s + a[1]) * s + a[2]) * s + a[3]) * s + a[4]) * s + a[5]) * r / (((((b[0] * s + b[1]) * s + b[2]) * s + b[3]) * s + b[4]) * s + 1); }
+    ['psM', 'psW'].forEach(i => $(i).addEventListener('input', draw)); draw();
+  }
+}
+}
+</script>
+</body>
+</html>

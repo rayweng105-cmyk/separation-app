@@ -1,0 +1,14 @@
+{
+  "name": "分離程序學習 App",
+  "short_name": "分離程序",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a3049",
+  "theme_color": "#0a3049",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

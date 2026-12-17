@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>分離程序學習 App</title>
+<meta name="claude:search" content="A study app for a separation processes course (CH6–CH9: membrane separation, electrochemical separation, extraction, crystallization). It combines interactive lecture notes with animations, a 167-question true/false quiz with explanations, and worked solutions to a midterm exam (heat conduction, reaction kinetics, ozone absorption, CMFR, crystallizer recycle, Langmuir isotherm, distillation). A learning progress bar tracks sections read, questions answered correctly and exam problems mastered, overall and per chapter.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分離程序">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a3049">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0d1418);--ink:light-dark(#12202b,#e6edf1);--soft:light-dark(#4b5967,#a7b4bf);--line:light-dark(#dde2e5,#26343d);--panel:light-dark(#fff,#13212a);--tint:light-dark(#eef2f3,#1a2c37);--sea:#0a3049;--hi:#3cc7bf;--c6:light-dark(#08807b,#3cc7bf);--c7:light-dark(#2d54d8,#89a5ff);--c8:light-dark(#b0650a,#f2a93b);--c9:light-dark(#b8165a,#ff78a8);--ok:light-dark(#1d7a3c,#5fd08a);--hdr:120px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Figtree','Noto Sans TC',sans-serif;line-height:1.1;margin:0}
+p{margin:0}
+button{font:inherit;font-size:15px;color:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+/* header */
+.app{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top);background:linear-gradient(160deg,#0e4f71,#0a3049);color:#eef6fa}
+.bar1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:12px 8px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:40px;height:40px;border-radius:10px;flex:none}.bar1 h1{font-size:clamp(20px,2.6vw,26px);font-weight:800}
+.prog{flex:1 1 280px;display:flex;align-items:center;gap:12px}
+.prog .tr{flex:1;height:14px;border-radius:7px;background:rgba(255,255,255,.14);overflow:hidden;display:flex}
+.prog .tr i{display:block;height:100%;transition:width .5s}
+.prog b{font:800 26px/1 'Figtree',sans-serif;min-width:3.2em;text-align:right}
+.sub{font-size:13.5px;color:#bcd6e3;width:100%;display:flex;flex-wrap:wrap;gap:4px 18px}
+.sub span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--d);margin-right:6px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;color:#cfe3ec;text-decoration:none;font-weight:700;border-radius:10px 10px 0 0}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+/* views */
+.view[hidden]{display:none}
+.frame{display:block;width:100%;height:calc(100dvh - var(--hdr));border:0;background:var(--bg)}
+.band{padding-block:clamp(22px,3.5vw,44px)}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.big{font:800 clamp(72px,12vw,140px)/.9 'Figtree',sans-serif;color:var(--c6)}
+.hero .lead{color:var(--soft);margin-top:10px;max-width:30em}
+.mods{display:grid;gap:12px}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.mod h3{font-size:19px;font-weight:800}
+.mod p{color:var(--soft);font-size:14.5px}
+.mod .tr{grid-column:1/-1;height:10px;border-radius:5px;background:var(--tint);overflow:hidden}
+.tr i{display:block;height:100%;background:var(--k,var(--c6));transition:width .5s}
+.mod button{background:var(--k);color:#fff;border-color:transparent}
+h2.sec{font-size:clamp(24px,3vw,32px);font-weight:800;margin:clamp(26px,4vw,44px) 0 14px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.chb{border-top:4px solid var(--k);background:var(--panel);border-radius:0 0 14px 14px;padding:12px 14px;display:grid;gap:6px}
+.chb h3{font-size:18px;font-weight:800}
+.chb .row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13.5px;color:var(--soft)}
+.chb .row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.chb .tr{height:8px;border-radius:4px;background:var(--tint);overflow:hidden}
+.next{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.next button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;font-weight:500}
+.next button i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--k)}
+.acct[hidden],.acct [hidden]{display:none!important}
+.acct{margin-top:28px;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);display:grid;gap:12px;max-width:560px}
+.acct h3{font-size:18px}.acct form{display:grid;gap:8px}.acct input{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.acct .row2{display:flex;flex-wrap:wrap;gap:8px}.acct .pri{background:#0e4f71;color:#fff;border-color:transparent}.acct .lnk{background:transparent;border:0;color:var(--soft);text-decoration:underline;padding:0 4px}
+#acMsg{font-size:14px;color:var(--soft);min-height:1em}#acMsg.bad{color:#d1495b}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;color:var(--soft);font-size:14px}
+.confirm{display:none;gap:8px;align-items:center}.confirm.on{display:flex}
+.danger{background:#b42318;color:#fff;border-color:transparent}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* midterm */
+.mid-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.mid-top h2{font-size:clamp(28px,4vw,42px);font-weight:900}
+.mid-top p{color:var(--soft);margin-top:6px;max-width:44em}
+.pb{border:1px solid var(--line);background:var(--panel);border-radius:18px;margin-top:20px;overflow:hidden}
+.pb.done{border-color:var(--ok);box-shadow:inset 6px 0 0 var(--ok)}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ph h3{font-size:21px;font-weight:800}
+.tag{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--tint);color:var(--soft);font-weight:600}
+.ph .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.q{padding:14px 18px;font-size:15.5px}
+.q .en{font-family:'Figtree','Noto Sans TC',sans-serif}
+.q ol{margin:8px 0 0;padding-left:1.4em}
+.q table{border-collapse:collapse;margin-top:10px;font-size:15px}
+.q th,.q td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:left}
+.sol{border-top:1.5px dashed var(--line);padding:14px 18px 18px;display:grid;gap:12px}
+.sol[hidden]{display:none}
+.sol h4{margin:6px 0 0;font-size:16.5px;color:var(--c6)}
+.f{background:var(--tint);border-radius:10px;padding:4px 14px;overflow-x:auto;overflow-y:hidden}
+.ansr{display:flex;flex-wrap:wrap;gap:8px}
+.ansr span{background:var(--c6);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.note{color:var(--soft);font-size:14px}
+.pb svg{width:100%;max-width:560px;display:block;background:var(--tint);border-radius:12px}
+.got[aria-pressed=true]{background:var(--ok);color:#fff;border-color:transparent}
+.katex{font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="app" id="hdr">
+  <div class="wrap">
+    <div class="bar1">
+      <h1 class="brand"><img src="apple-touch-icon.png" alt="" width="40" height="40">分離程序學習 App</h1>
+      <div class="prog" aria-label="整體學習進度">
+        <span class="tr" id="gBar"></span><b id="gPct">0%</b>
+      </div>
+      <div class="sub" id="gSub"></div>
+    </div>
+    <nav class="tabs" aria-label="功能">
+      <a href="#home" data-v="home">總覽</a>
+      <a href="#notes" data-v="notes">互動複習</a>
+      <a href="#quiz" data-v="quiz">是非題</a>
+      <a href="#midterm" data-v="midterm">期中考詳解</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="wrap band">
+    <div class="hero">
+      <div>
+        <div class="big" id="hPct">0%</div>
+        <p class="lead" id="hLead">CH6–CH9 的整體學習進度。互動複習算「已讀的單元」，是非題算「答對過的題目」，期中考算「標記已會的配分」，三者各占三分之一。</p>
+      </div>
+      <div class="mods" id="mods"></div>
+    </div>
+    <h2 class="sec">各章進度</h2>
+    <div class="chs" id="chs"></div>
+    <h2 class="sec">接下來讀這些</h2>
+    <ul class="next" id="next"></ul>
+    <div class="acct" id="acct" hidden>
+      <h3>帳號與跨裝置同步</h3>
+      <div id="acIn">
+        <div class="row2"><button type="button" class="pri" id="acGoogle">用 Google 登入</button></div>
+        <p style="font-size:14px;color:var(--soft);margin:10px 0 6px">或用 Email 登入（從主畫面開 App 時建議用這個）：</p>
+        <form id="acForm">
+          <input id="acEmail" type="email" autocomplete="username" placeholder="Email" aria-label="Email">
+          <input id="acPw" type="password" autocomplete="current-password" placeholder="密碼（至少 6 個字元）" aria-label="密碼">
+          <div class="row2"><button type="submit" class="pri">登入</button><button type="button" id="acSignup">註冊新帳號</button><button type="button" class="lnk" id="acForgot">忘記密碼</button></div>
+        </form>
+      </div>
+      <div id="acOut" hidden class="row2" style="align-items:center"><span>已登入：<b id="acWho"></b></span><button type="button" id="acLogout">登出</button></div>
+      <p id="acMsg" aria-live="polite"></p>
+    </div>
+    <div class="foot">
+      <span id="syncNote">進度會記在這個瀏覽器。</span>
+      <button id="rst">重設所有進度</button>
+      <span class="confirm" id="rstC">確定要清空？<button class="danger" id="rstY">清空</button><button id="rstN">取消</button></span>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-notes" hidden><iframe class="frame" id="fNotes" title="互動複習" sandbox="allow-scripts allow-forms" data-src="notes.html"></iframe></section>
+<section class="view" id="v-quiz" hidden><iframe class="frame" id="fQuiz" title="是非題測驗" sandbox="allow-scripts allow-forms" data-src="tf.html"></iframe></section>
+
+<section class="view" id="v-midterm" hidden>
+<div class="wrap band">
+  <div class="mid-top">
+    <div>
+      <h2>2026-2 期中考詳解</h2>
+      <p>7 題共 125 分。先自己算，再按「看詳解」對答案；弄懂了就按「我會了」，進度條會依配分前進。詳解是依題目數據自行推導驗算的參考解，不是老師公布的官方解答，若和課堂版本不同請以課堂為準。</p>
+    </div>
+    <div class="prog" style="max-width:420px;flex:1 1 260px" aria-label="期中考進度"><span class="tr" style="background:var(--tint)"><i id="mBar" style="background:var(--ok)"></i></span><b id="mPct" style="font-size:20px">0 / 125</b></div>
+  </div>
+
+  <article class="pb" data-n="1" data-pt="20">
+    <div class="ph"><h3>第 1 題　複合壁熱傳導</h3><span class="tag">20 分</span><span class="tag">穩態一維傳導</span><span class="sp"><button class="tog">看詳解</button><button class="got" aria-pressed="false">我會了</button></span></div>
+    <div class="q en">A composite wall: a central aluminum slab (4 mm, $k_{Al}=205$ W/m·K) with a stainless-steel layer on each side (3 mm each, $k_{SS}=16$ W/m·K). Perfect contact, steady state, 1-D. Left surface 350 °C, right surface 50 °C.
+      <ol><li>The temperature distribution across the composite wall. [10]</li><li>The heat flux through the wall, in kW/m². [10]</li></ol></div>
+    <div class="sol" hidden>
+      <h4>想法</h4><p>三層串聯，就像電阻串聯：每層的熱阻 $R=L/k$（每單位面積），通過每一層的熱通量都一樣。</p>
+      <h4>步驟 1：各層熱阻</h4>
+      <div class="f">$$R_{SS}=\frac{0.003}{16}=1.875\times10^{-4},\quad R_{Al}=\frac{0.004}{205}=1.951\times10^{-5}\ \ \mathrm{m^2\,K/W}$$$$R_{tot}=2R_{SS}+R_{Al}=3.945\times10^{-4}\ \mathrm{m^2\,K/W}$$</div>
+      <h4>步驟 2：熱通量（第 2 小題）</h4>
+      <div class="f">$$q''=\frac{T_s-T_{s'}}{R_{tot}}=\frac{350-50}{3.945\times10^{-4}}=7.60\times10^{5}\ \mathrm{W/m^2}\approx 760\ \mathrm{kW/m^2}$$</div>
+      <h4>步驟 3：介面溫度與溫度分布（第 1 小題）</h4>
+      <div class="f">$$T_1=350-q''R_{SS}=350-142.6=207.4^\circ\mathrm C$$$$T_2=T_1-q''R_{Al}=207.4-14.8=192.6^\circ\mathrm C$$$$\text{檢查：}\ 192.6-142.6=50^\circ\mathrm C\ \checkmark$$</div>
+      <p>每一層 $k$ 為常數、沒有生熱，$\dfrac{d^2T}{dx^2}=0$，所以層內是直線（$x$ 以 mm 計，從左表面量起）：</p>
+      <div class="f">$$T(x)=\begin{cases}350-47.53\,x & 0\le x\le 3\\ 207.4-3.71\,(x-3) & 3\le x\le 7\\ 192.6-47.53\,(x-7) & 7\le x\le 10\end{cases}$$</div>
+      <svg viewBox="0 0 560 250" role="img" aria-label="溫度分布：不鏽鋼層溫度陡降，鋁層幾乎持平">
+        <g font-size="13" fill="currentColor">
+          <rect x="60" y="20" width="135" height="190" fill="#8fa3b3" opacity=".25"/><rect x="195" y="20" width="180" height="190" fill="#c0c6cc" opacity=".35"/><rect x="375" y="20" width="135" height="190" fill="#8fa3b3" opacity=".25"/>
+          <text x="127" y="40" text-anchor="middle">SS 3 mm</text><text x="285" y="40" text-anchor="middle">Al 4 mm</text><text x="442" y="40" text-anchor="middle">SS 3 mm</text>
+          <polyline points="60,30 195,147 375,159 510,210" fill="none" stroke="#e0533d" stroke-width="3.5"/>
+          <circle cx="60" cy="30" r="4" fill="#e0533d"/><circle cx="195" cy="147" r="4" fill="#e0533d"/><circle cx="375" cy="159" r="4" fill="#e0533d"/><circle cx="510" cy="210" r="4" fill="#e0533d"/>
+          <text x="66" y="62">350 °C</text><text x="200" y="138">207.4 °C</text><text x="330" y="182">192.6 °C</text><text x="452" y="232">50 °C</text>
+          <text x="60" y="244">x = 0</text><text x="482" y="244">10 mm</text>
+        </g>
+      </svg>
+      <div class="ansr"><span>q″ ≈ 760 kW/m²</span><span>T₁ ≈ 207.4 °C</span><span>T₂ ≈ 192.6 °C</span></div>
+      <p class="note">觀念：k 小的不鏽鋼層溫度降得多（各約 142.6 °C），導熱好的鋁層只降約 14.8 °C。</p>
+    </div>
+  </article>
+
+  <article class="pb" data-n="2" data-pt="15">
+    <div class="ph"><h3>第 2 題　可逆反應 A ⇌ B</h3><span class="tag">15 分</span><span class="tag">反應動力學</span><span class="sp"><button class="tog">看詳解</button><button class="got" aria-pressed="false">我會了</button></span></div>
+    <div class="q en">Reversible reaction $A \rightleftharpoons B$ (forward $k_1$, reverse $k_2$). At $t=0$, $[A]=[A]_0$, $[B]=[B]_0$; at any time $[A]+[B]=C_T$.
+      <ol><li>Sketch the concentration profiles of A and B vs. time. [5]</li><li>Derive [A] as a function of time. [10]</li></ol></div>
+    <div class="sol" hidden>
+      <h4>步驟 1：速率式</h4>
+      <div class="f">$$\frac{d[A]}{dt}=-k_1[A]+k_2[B],\qquad [B]=C_T-[A]$$$$\Rightarrow\ \frac{d[A]}{dt}=k_2C_T-(k_1+k_2)[A]$$</div>
+      <h4>步驟 2：平衡濃度</h4>
+      <p>平衡時 $d[A]/dt=0$：</p>
+      <div class="f">$$[A]_{eq}=\frac{k_2C_T}{k_1+k_2},\qquad [B]_{eq}=\frac{k_1C_T}{k_1+k_2},\qquad \frac{[B]_{eq}}{[A]_{eq}}=\frac{k_1}{k_2}=K$$</div>
+      <h4>步驟 3：分離變數積分</h4>
+      <div class="f">$$\int_{[A]_0}^{[A]}\frac{d[A]}{[A]-[A]_{eq}}=-(k_1+k_2)\int_0^t dt\ \Rightarrow\ \ln\frac{[A]-[A]_{eq}}{[A]_0-[A]_{eq}}=-(k_1+k_2)t$$</div>
+      <div class="f">$$\boxed{[A]=\frac{k_2C_T}{k_1+k_2}+\left([A]_0-\frac{k_2C_T}{k_1+k_2}\right)e^{-(k_1+k_2)t}}$$</div>
+      <p>若 $[B]_0=0$（$C_T=[A]_0$）：$[A]=\dfrac{[A]_0}{k_1+k_2}\left(k_2+k_1e^{-(k_1+k_2)t}\right)$，而 $[B]=C_T-[A]$。</p>
+      <h4>第 1 小題：濃度–時間圖</h4>
+      <svg viewBox="0 0 560 240" role="img" aria-label="A 由初始值指數下降到 A_eq，B 指數上升到 B_eq，兩者相加恆為 C_T"><g id="rxn" font-size="13" fill="currentColor"></g></svg>
+      <p class="note">示意圖取 $k_1=2k_2$、$[B]_0=0$。重點：A 指數下降、B 指數上升，兩條曲線以同一個時間常數 $1/(k_1+k_2)$ 趨近平衡值；任何時刻 $[A]+[B]=C_T$（兩條線上下對稱於 $C_T/2$ 時才會交叉）；平衡時 $[B]/[A]=k_1/k_2$。</p>
+    </div>
+  </article>
+
+  <article class="pb" data-n="3" data-pt="20">
+    <div class="ph"><h3>第 3 題　臭氧吸收（伴隨化學反應）</h3><span class="tag">20 分</span><span class="tag">Hatta number</span><span class="sp"><button class="tog">看詳解</button><button class="got" aria-pressed="false">我會了</button></span></div>
+    <div class="q en">Ozone absorption at 20 °C, bulk dissolved O₃ = 0. Pseudo-first-order reaction, $k_{L,O_3}=1.20\times10^{-4}$ m/s, $Ha=1.80$, $C^*_{O_3}=0.2$ mol/m³.
+      <ol><li>Initial O₃ flux without reaction. [5]</li><li>Initial O₃ flux with reaction. [10]</li><li>How many times faster is absorption due to the reaction? [5]</li></ol></div>
+    <div class="sol" hidden>
+      <h4>第 1 小題：純物理吸收</h4>
+      <div class="f">$$N_0=k_L\,(C^*-C_b)=1.20\times10^{-4}\times(0.2-0)=2.40\times10^{-5}\ \mathrm{mol/m^2\,s}$$</div>
+      <h4>第 2 小題：有反應（膜理論、擬一級、$C_b=0$）</h4>
+      <div class="f">$$E=\frac{Ha}{\tanh Ha}=\frac{1.80}{\tanh 1.80}=\frac{1.80}{0.9468}=1.90$$$$N=E\,k_LC^*=1.90\times2.40\times10^{-5}=4.56\times10^{-5}\ \mathrm{mol/m^2\,s}$$</div>
+      <h4>第 3 小題：增強倍數</h4>
+      <div class="f">$$\frac{N}{N_0}=E\approx1.90\ \text{倍}$$</div>
+      <div class="ansr"><span>N₀ = 2.40×10⁻⁵</span><span>N = 4.56×10⁻⁵ mol/m²·s</span><span>約 1.9 倍</span></div>
+      <p class="note">$0.3&lt;Ha&lt;3$ 屬於中間區，反應同時發生在液膜和主體中，要用 $Ha/\tanh Ha$。$E\approx Ha$ 只適用於快速反應（$Ha&gt;3$，$\tanh Ha\to1$）。如果課堂直接用 $E=Ha$，答案會是 $4.32\times10^{-5}$ mol/m²·s、1.8 倍。</p>
+    </div>
+  </article>
+
+  <article class="pb" data-n="4" data-pt="10">
+    <div class="ph"><h3>第 4 題　二級反應 CMFR 體積</h3><span class="tag">10 分</span><span class="tag">反應器設計</span><span class="sp"><button class="tog">看詳解</button><button class="got" aria-pressed="false">我會了</button></span></div>
+    <div class="q en">Second-order decomposition, $k=0.43$ L/mol·s. Feed $C_0=1.0$ mol/L at $Q=0.1$ m³/s through a CMFR. Reactor volume for 90 % decomposition?</div>
+    <div class="sol" hidden>
+      <h4>步驟 1：CMFR 穩態質量平衡</h4>
+      <div class="f">$$0=QC_0-QC-V\,kC^2\ \Rightarrow\ V=\frac{Q\,(C_0-C)}{kC^2}$$</div>
+      <h4>步驟 2：代入（90 % 分解 → $C=0.1$ mol/L）</h4>
+      <div class="f">$$\tau=\frac{C_0-C}{kC^2}=\frac{1.0-0.1}{0.43\times0.1^2}=209.3\ \mathrm s$$$$V=Q\tau=0.1\times209.3=20.9\ \mathrm{m^3}$$</div>
+      <div class="ansr"><span>V ≈ 20.9 m³</span></div>
+      <p class="note">CMFR 的反應槽濃度等於出口濃度，所以速率要用 $C=0.1$ 計算，不是 $C_0$。單位注意：k 是 L/mol·s，濃度用 mol/L，算出 τ 的單位是 s。</p>
+    </div>
+  </article>
+
+  <article class="pb" data-n="5" data-pt="10">
+    <div class="ph"><h3>第 5 題　蒸發結晶器的回流量</h3><span class="tag">10 分</span><span class="tag">質量平衡（CH9）</span><span class="sp"><button class="tog">看詳解</button><button class="got" aria-pressed="false">我會了</button></span></div>
+    <div class="q en">Fresh feed 2000 kg/h of 25 wt% KNO₃ solution; product 500 kg/h solid KNO₃. The crystallization solution (45 wt% KNO₃) is recycled to join the fresh feed. 30 wt% of the water fed to the evaporator-crystallizer is evaporated; 1500 kg/h of water is evaporated. Find the recycle flow rate.</div>
+    <div class="sol" hidden>
+      <h4>步驟 1：新鮮進料組成</h4>
+      <div class="f">$$\mathrm{KNO_3}=0.25\times2000=500\ \mathrm{kg/h},\qquad \mathrm{H_2O}=1500\ \mathrm{kg/h}$$</div>
+      <p>整體檢查：KNO₃ 進 500 = 晶體出 500；水進 1500 = 蒸發 1500，數據一致。</p>
+      <h4>步驟 2：進入蒸發結晶器的總水量</h4>
+      <div class="f">$$0.30\,W_{in}=1500\ \Rightarrow\ W_{in}=5000\ \mathrm{kg/h}$$</div>
+      <h4>步驟 3：水來自新鮮進料和回流</h4>
+      <div class="f">$$1500+0.55\,R=5000\ \Rightarrow\ R=\frac{3500}{0.55}=6364\ \mathrm{kg/h}$$</div>
+      <h4>步驟 4：驗算蒸發結晶器</h4>
+      <div class="f">$$\text{進}=2000+6364=8364,\qquad \text{出}=1500\,(\text{蒸氣})+500\,(\text{晶體})+6364\,(\text{溶液})=8364\ \checkmark$$</div>
+      <div class="ansr"><span>R ≈ 6.36×10³ kg/h</span></div>
+      <p class="note">假設晶體是純的無水 KNO₃。關鍵是「30 % 的水被蒸發」指的是進入蒸發結晶器的水（新鮮＋回流），不是新鮮進料的水。</p>
+    </div>
+  </article>
+
+  <article class="pb" data-n="6" data-pt="20">
+    <div class="ph"><h3>第 6 題　Langmuir 等溫吸附</h3><span class="tag">20 分</span><span class="tag">吸附</span><span class="sp"><button class="tog">看詳解</button><button class="got" aria-pressed="false">我會了</button></span></div>
+    <div class="q en">Phenol on activated carbon, 25 °C, Langmuir isotherm.
+      <table><tr><th>Sample</th><th>$C_A$ (mg/L)</th><th>$q_A$ (mg/g)</th></tr><tr><td>1</td><td>5</td><td>10</td></tr><tr><td>2</td><td>10</td><td>15</td></tr><tr><td>3</td><td>20</td><td>20</td></tr></table>
+      <ol><li>Determine the Langmuir parameters. [10]</li><li>Estimate $q$ at $C=30$ mg/L. [10]</li></ol></div>
+    <div class="sol" hidden>
+      <h4>步驟 1：線性化</h4>
+      <div class="f">$$q=\frac{q_m b\,C}{1+bC}\ \Rightarrow\ \frac{C}{q}=\frac{1}{q_m b}+\frac{1}{q_m}\,C$$</div>
+      <h4>步驟 2：整理數據</h4>
+      <table style="border-collapse:collapse"><tr><th style="padding:4px 12px">C</th><th style="padding:4px 12px">C/q</th></tr><tr><td style="padding:4px 12px">5</td><td style="padding:4px 12px">0.500</td></tr><tr><td style="padding:4px 12px">10</td><td style="padding:4px 12px">0.667</td></tr><tr><td style="padding:4px 12px">20</td><td style="padding:4px 12px">1.000</td></tr></table>
+      <p>三點剛好在同一直線上（最小平方法結果相同）：</p>
+      <div class="f">$$\text{斜率}=\frac{1.000-0.500}{20-5}=0.0333=\frac{1}{q_m}\Rightarrow q_m=30\ \mathrm{mg/g}$$$$\text{截距}=0.500-0.0333\times5=0.333=\frac{1}{q_m b}\Rightarrow b=\frac{1}{30\times0.333}=0.10\ \mathrm{L/mg}$$</div>
+      <h4>第 2 小題</h4>
+      <div class="f">$$q=\frac{30\times0.10\times30}{1+0.10\times30}=\frac{90}{4}=22.5\ \mathrm{mg/g}$$</div>
+      <div class="ansr"><span>q_m = 30 mg/g</span><span>b = 0.10 L/mg</span><span>q(30) = 22.5 mg/g</span></div>
+      <p class="note">驗算：C = 5、10、20 代回去剛好得到 10、15、20 mg/g。也可以用 $1/q$ 對 $1/C$ 的線性化，結果相同。</p>
+    </div>
+  </article>
+
+  <article class="pb" data-n="7" data-pt="30">
+    <div class="ph"><h3>第 7 題　甲醇–水蒸餾的質量平衡</h3><span class="tag">30 分</span><span class="tag">蒸餾</span><span class="sp"><button class="tog">看詳解</button><button class="got" aria-pressed="false">我會了</button></span></div>
+    <div class="q en">Feed 200 kmol/h, 35 mol% methanol; distillate 95 mol%; bottoms 5 mol%. Steady state, no losses.
+      <ol><li>Molar flow rates D and B. [10]</li><li>Overall methanol recovery (%). [10]</li><li>If bottoms drops to 2 mol% (feed and distillate unchanged), the new D. [10]</li></ol></div>
+    <div class="sol" hidden>
+      <h4>第 1 小題：總質量＋甲醇平衡</h4>
+      <div class="f">$$D+B=200,\qquad 0.95D+0.05B=0.35\times200=70$$$$D=F\,\frac{z_F-x_B}{x_D-x_B}=200\times\frac{0.35-0.05}{0.95-0.05}=66.7\ \mathrm{kmol/h},\quad B=133.3\ \mathrm{kmol/h}$$</div>
+      <h4>第 2 小題：甲醇回收率</h4>
+      <div class="f">$$\text{Recovery}=\frac{D\,x_D}{F\,z_F}=\frac{66.7\times0.95}{70}=90.5\%$$</div>
+      <h4>第 3 小題：$x_B=0.02$</h4>
+      <div class="f">$$D=200\times\frac{0.35-0.02}{0.95-0.02}=71.0\ \mathrm{kmol/h},\quad B=129.0\ \mathrm{kmol/h}$$</div>
+      <div class="ansr"><span>D = 66.7、B = 133.3 kmol/h</span><span>回收率 90.5 %</span><span>新 D ≈ 71.0 kmol/h</span></div>
+      <p class="note">底部甲醇變少，代表更多甲醇跑到塔頂，所以 D 變大，回收率也升到約 96.3 %。</p>
+    </div>
+  </article>
+</div>
+</section>
+</main>
+
+<script type="application/json" id="meta">{"tf": {"CH6": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17", "Q18", "Q19", "Q20", "Q21", "Q22", "Q23", "Q24", "Q25", "Q26", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32", "Q33", "Q34", "Q35", "Q36", "Q37", "Q38", "Q39", "Q40", "Q41", "Q42", "Q43", "Q44", "Q45", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S31", "S32", "S33", "S34", "S44", "S45"], "CH7": ["Q46", "Q47", "Q48", "Q49", "Q50", "Q51", "Q52", "Q53", "Q54", "Q55", "Q56", "Q57", "Q58", "Q59", "Q60", "Q61", "Q62", "Q63", "Q64", "Q65", "Q66", "Q67", "Q68", "Q69", "Q70", "Q71", "Q72", "Q73", "Q74", "Q75", "Q76", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S35", "S36", "S37", "S38", "S42", "S43"], "CH8": ["Q77", "Q78", "Q79", "Q80", "Q81", "Q82", "Q83", "Q84", "Q85", "Q86", "Q87", "Q88", "Q89", "Q90", "Q91", "Q92", "Q93", "Q94", "Q95", "Q96", "S19", "S20", "S21", "S22", "S23", "S24", "S39", "S40", "S48"], "CH9": ["Q97", "Q98", "Q99", "Q100", "Q101", "Q102", "Q103", "Q104", "Q105", "Q106", "Q107", "Q108", "Q109", "Q110", "Q111", "Q112", "S25", "S26", "S27", "S28", "S29", "S30", "S41", "S46", "S47"], "MIX": ["Q113", "Q114", "Q115", "Q116", "Q117", "Q118", "Q119"]}, "notes": [["CH6-0", "膜的分類與合成膜"], ["CH6-1", "滲透 vs 逆滲透"], ["CH6-2", "壓力對通量的影響"], ["CH6-3", "透析的三段串聯阻力"], ["CH6-4", "例題 2：比通量的溫度校正"], ["CH6-5", "例題 3–5：滲透壓、截留率、回收率"], ["CH6-6", "例題 1：產水 75,700 m³/d 的 MF/UF 廠要幾架、幾個模組？"], ["CH6-7", "積垢機制與反洗"], ["CH6-8", "滲透蒸發與膜蒸餾"], ["CH6-A1", "各膜程序總比較"], ["CH6-A2", "UF：濃度極化與凝膠層"], ["CH6-A3", "RO：擴散型模型與完全混合模型"], ["CH7-9", "電混凝＋電浮除"], ["CH7-10", "DLVO：能障決定凝不凝"], ["CH7-11", "浮除理論：接觸角"], ["CH7-12", "電透析：離子交換膜讓離子選邊站"], ["CH7-13", "極限電流：膜面濃度降到 0 的那一刻"], ["CH7-14", "電容去離子：CDI vs MCDI"], ["CH7-15", "練習：法拉第定律（自出數字）"], ["CH7-16", "電浮除：電極反應與參數"], ["CH7-A1", "電極反應總整理"], ["CH7-A2", "DLVO 曲線與臨界粒徑怎麼讀"], ["CH7-A3", "電透析槽與極限電流三區"], ["CH7-A4", "電容、電雙層與儲能材料"], ["CH8-17", "槓桿法則（例題 2）"], ["CH8-18", "苯甲酸的分配比 D（例題 1）"], ["CH8-19", "單段平衡級與程序開發"], ["CH8-20", "例題 4：用己烷浸出大豆油"], ["CH8-21", "浸出速率"], ["CH8-22", "例題 3：丙酮從水轉移到苯"], ["CH8-23", "浸出劑速查"], ["CH8-A1", "平衡圖怎麼讀"], ["CH8-A2", "苯甲酸平衡式（例題 1 的式子）"], ["CH9-24", "成核與成長"], ["CH9-25", "MSMPR 粒徑分布"], ["CH9-26", "Miller 指數（例題 2）"], ["CH9-27", "例題 1：Na₂CO₃·10H₂O 結晶產率"], ["CH9-28", "成長速率：兩步串聯"], ["CH9-A1", "粒徑分布圖與族群密度"], ["CH9-A2", "堆積單元與晶體對稱性"]]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const META = JSON.parse($('meta').textContent);
+const CHS = [['CH6', '薄膜分離', '--c6'], ['CH7', '電化學分離', '--c7'], ['CH8', '萃取', '--c8'], ['CH9', '結晶', '--c9']];
+const NOTES = META.notes, TF = META.tf;
+const TF_ALL = Object.values(TF).flat();
+const MID_PTS = { 1: 20, 2: 15, 3: 20, 4: 10, 5: 10, 6: 20, 7: 30 }, MID_TOT = 125;
+const KEY = 'sepApp.v1';
+
+/* ---------- state: each entry [value, time]; later time wins when merging ---------- */
+const blank = () => ({ seen: {}, tf: {}, ok: {}, mid: {}, wrong: { list: [], t: 0 }, reset: 0 });
+let S = blank();
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.seen) S = Object.assign(blank(), s); } catch (e) {}
+const merge = (a, b) => {
+  const r = blank(); r.reset = Math.max(a.reset || 0, b.reset || 0);
+  for (const f of ['seen', 'tf', 'mid']) for (const src of [a[f] || {}, b[f] || {}]) for (const [k, v] of Object.entries(src)) if (v[1] > r.reset && (!r[f][k] || v[1] > r[f][k][1])) r[f][k] = v;
+  for (const src of [a.ok || {}, b.ok || {}]) for (const [k, t] of Object.entries(src)) if (t > r.reset && (!r.ok[k] || t < r.ok[k])) r.ok[k] = t;
+  const w = [a.wrong, b.wrong].filter(x => x && x.t > r.reset).sort((x, y) => y.t - x.t)[0]; if (w) r.wrong = w;
+  return r;
+};
+let remoteSave = null, saveT = 0;
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (remoteSave) { clearTimeout(saveT); saveT = setTimeout(() => { if (remoteSave) Promise.resolve(remoteSave(JSON.parse(JSON.stringify(S)))).catch(() => {}); }, 1200); }
+};
+const on = m => Object.entries(m).filter(([, v]) => v[0]).map(([k]) => k);
+
+/* ---------- progress ---------- */
+function calc() {
+  const seen = new Set(on(S.seen)), ok = new Set(Object.keys(S.ok)), ans = new Set(Object.keys(S.tf));
+  const nSeen = NOTES.filter(([k]) => seen.has(k)).length;
+  const nOk = TF_ALL.filter(id => ok.has(id)).length, nAns = TF_ALL.filter(id => ans.has(id)).length;
+  const midDone = on(S.mid), pts = midDone.reduce((s, n) => s + (MID_PTS[n] || 0), 0);
+  const p = [nSeen / NOTES.length, nOk / TF_ALL.length, pts / MID_TOT];
+  const ch = CHS.map(([c]) => { const u = NOTES.filter(([k]) => k.startsWith(c + '-')), q = TF[c] || [];
+    return { u: u.length, us: u.filter(([k]) => seen.has(k)).length, q: q.length, qo: q.filter(id => ok.has(id)).length }; });
+  return { nSeen, nOk, nAns, pts, midDone, p, all: (p[0] + p[1] + p[2]) / 3, ch, seen };
+}
+const pc = x => Math.round(x * 100) + '%';
+function render() {
+  const c = calc();
+  $('gPct').textContent = pc(c.all); $('hPct').textContent = pc(c.all);
+  const segs = [['#3cc7bf', c.p[0]], ['#89a5ff', c.p[1]], ['#ffd166', c.p[2]]];
+  $('gBar').innerHTML = segs.map(([col, v]) => `<i style="width:${v / 3 * 100}%;background:${col}"></i>`).join('');
+  $('gSub').innerHTML = `<span style="--d:#3cc7bf">講義已讀 ${c.nSeen}/${NOTES.length}</span><span style="--d:#89a5ff">是非題答對 ${c.nOk}/${TF_ALL.length}</span><span style="--d:#ffd166">期中考已會 ${c.pts}/${MID_TOT} 分</span>`;
+  const mods = [
+    ['互動複習', `已讀 ${c.nSeen} / ${NOTES.length} 個單元。單元停在畫面上 8 秒會自動記為已讀，也可以手動按「標記為已讀」。`, c.p[0], '--c6', 'notes'],
+    ['是非題', `答對過 ${c.nOk} / ${TF_ALL.length} 題，已作答 ${c.nAns} 題，錯題本 ${S.wrong.list.length} 題。`, c.p[1], '--c7', 'quiz'],
+    ['期中考詳解', `已會 ${c.midDone.length} / 7 題，共 ${c.pts} / ${MID_TOT} 分。`, c.p[2], '--ok', 'midterm']];
+  $('mods').innerHTML = mods.map(([t, d, v, k, go]) => `<div class="mod" style="--k:var(${k})"><div><h3>${t}　${pc(v)}</h3><p>${d}</p></div><button data-go="${go}">${v ? '繼續' : '開始'}</button><span class="tr"><i style="width:${v * 100}%"></i></span></div>`).join('');
+  $('chs').innerHTML = CHS.map(([id, nm, k], i) => { const x = c.ch[i], tot = (x.us + x.qo) / (x.u + x.q);
+    return `<div class="chb" style="--k:var(${k})"><h3>${id} ${nm}　${pc(tot)}</h3>
+      <div class="row"><span>講義</span><span class="tr"><i style="width:${x.us / x.u * 100}%"></i></span><span>${x.us}/${x.u}</span></div>
+      <div class="row"><span>是非題答對</span><span class="tr"><i style="width:${x.qo / x.q * 100}%"></i></span><span>${x.qo}/${x.q}</span></div>
+      <button data-goch="${id.toLowerCase()}" style="justify-self:start;min-height:38px">讀 ${id}</button></div>`; }).join('');
+  const nx = NOTES.filter(([k]) => !c.seen.has(k)).slice(0, 4);
+  $('next').innerHTML = nx.length ? nx.map(([k, t]) => { const ch = CHS.find(x => k.startsWith(x[0] + '-'));
+    return `<li><button data-unit="${k}" style="--k:var(${ch[2]})"><i></i>${ch[0]}　${t.replace(/[<>&]/g, '')}</button></li>`; }).join('')
+    : '<li class="note">講義單元全部讀完了。可以到是非題練錯題本，或做期中考詳解。</li>';
+  $('mBar').style.width = c.pts / MID_TOT * 100 + '%'; $('mPct').textContent = `${c.pts} / ${MID_TOT}`;
+  document.querySelectorAll('.pb').forEach(p => { const d = !!(S.mid[p.dataset.n] && S.mid[p.dataset.n][0]); p.classList.toggle('done', d);
+    const g = p.querySelector('.got'); g.setAttribute('aria-pressed', d); g.textContent = d ? '✓ 我會了' : '我會了'; });
+}
+
+/* ---------- frames ---------- */
+const F = { notes: $('fNotes'), quiz: $('fQuiz') };
+let pending = null;
+const post = (f, m) => { try { f.contentWindow.postMessage(Object.assign({ __sep: 1 }, m), '*'); } catch (e) {} };
+const theme = () => document.documentElement.getAttribute('data-theme') || '';
+function load(v) { const f = F[v]; if (f && !f.src) f.src = f.dataset.src; }
+addEventListener('message', e => {
+  const m = e.data; if (!m || m.__sep !== 1) return;
+  const f = Object.values(F).find(x => x.contentWindow === e.source); if (!f) return;
+  const t = Date.now();
+  if (m.kind === 'ready') {
+    post(f, { kind: 'theme', v: theme() });
+    if (m.page === 'notes') { post(f, { kind: 'init', seen: on(S.seen) }); if (pending) { post(f, pending); pending = null; } }
+    if (m.page === 'tf') post(f, { kind: 'init', store: { wrong: S.wrong.list.slice() } });
+  } else if (m.kind === 'seen' && typeof m.k === 'string') { S.seen[m.k] = [!!m.v, t]; save(); render(); }
+  else if (m.kind === 'tf' && typeof m.id === 'string') { S.tf[m.id] = [!!m.ok, t]; if (m.ok && !S.ok[m.id]) S.ok[m.id] = t; save(); render(); }
+  else if (m.kind === 'store' && m.store && Array.isArray(m.store.wrong)) { S.wrong = { list: m.store.wrong.filter(x => typeof x === 'string'), t }; save(); render(); }
+});
+new MutationObserver(() => Object.values(F).forEach(f => f.src && post(f, { kind: 'theme', v: theme() }))).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const goNotes = msg => { location.hash = 'notes'; view(); if (F.notes.dataset.ready) setTimeout(() => post(F.notes, msg), 60); else pending = msg; };
+
+/* ---------- views ---------- */
+const VIEWS = ['home', 'notes', 'quiz', 'midterm'];
+function view() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  load(v); if (v === 'midterm') typesetMid();
+  if (v !== 'notes' && v !== 'quiz') scrollTo(0, 0);
+}
+addEventListener('hashchange', view);
+const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', $('hdr').offsetHeight + 'px')); ro.observe($('hdr'));
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { location.hash = g.dataset.go; return; }
+  const ch = e.target.closest('[data-goch]'); if (ch) { goNotes({ kind: 'goto', id: ch.dataset.goch }); return; }
+  const u = e.target.closest('[data-unit]'); if (u) { goNotes({ kind: 'goto', k: u.dataset.unit }); return; }
+  const tg = e.target.closest('.tog'); if (tg) { const s = tg.closest('.pb').querySelector('.sol'); s.hidden = !s.hidden; tg.textContent = s.hidden ? '看詳解' : '收起詳解'; if (!s.hidden) typeset(s); return; }
+  const got = e.target.closest('.got'); if (got) { const n = got.closest('.pb').dataset.n, cur = !!(S.mid[n] && S.mid[n][0]); S.mid[n] = [!cur, Date.now()]; save(); render(); }
+});
+$('rst').addEventListener('click', () => $('rstC').classList.add('on'));
+$('rstN').addEventListener('click', () => $('rstC').classList.remove('on'));
+$('rstY').addEventListener('click', () => { const t = Date.now(); S = blank(); S.reset = t; S.wrong.t = t; save(); render(); $('rstC').classList.remove('on');
+  Object.values(F).forEach(f => { if (f.src) { f.dataset.ready = ''; f.src = 'about:blank'; f.removeAttribute('src'); } }); });
+
+/* ---------- math ---------- */
+const typeset = el => { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); };
+let midDone = false;
+function typesetMid() { if (midDone || !window.renderMathInElement) return; midDone = true; document.querySelectorAll('#v-midterm .q, #v-midterm .note').forEach(typeset); }
+addEventListener('load', () => { if (!$('v-midterm').hidden) typesetMid(); });
+
+/* reaction sketch */
+{
+  const W = 560, H = 240, x0 = 60, x1 = 530, y0 = 205, y1 = 30, k1 = 2, k2 = 1, T = 2.4;
+  const X = t => x0 + t / T * (x1 - x0), Y = c => y0 - c * (y0 - y1);
+  const A = t => (k2 + k1 * Math.exp(-(k1 + k2) * t)) / (k1 + k2);
+  const pts = f => Array.from({ length: 61 }, (_, i) => { const t = i / 60 * T; return `${X(t).toFixed(1)},${Y(f(t)).toFixed(1)}`; }).join(' ');
+  $('rxn').innerHTML = `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="currentColor"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1 - 8}" stroke="currentColor"/>
+    <line x1="${x0}" y1="${Y(1)}" x2="${x1}" y2="${Y(1)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/><text x="${x0 - 8}" y="${Y(1) + 4}" text-anchor="end">C_T</text>
+    <line x1="${x0}" y1="${Y(1 / 3)}" x2="${x1}" y2="${Y(1 / 3)}" stroke="#2d54d8" stroke-dasharray="3 5" opacity=".6"/><text x="${x0 - 8}" y="${Y(1 / 3) + 4}" text-anchor="end">[A]eq</text>
+    <line x1="${x0}" y1="${Y(2 / 3)}" x2="${x1}" y2="${Y(2 / 3)}" stroke="#d1495b" stroke-dasharray="3 5" opacity=".6"/><text x="${x0 - 8}" y="${Y(2 / 3) + 4}" text-anchor="end">[B]eq</text>
+    <polyline points="${pts(A)}" fill="none" stroke="#2d54d8" stroke-width="3.5"/><polyline points="${pts(t => 1 - A(t))}" fill="none" stroke="#d1495b" stroke-width="3.5"/>
+    <text x="${X(.12)}" y="${Y(.93)}" fill="#2d54d8" font-weight="700">[A]</text><text x="${X(.12)}" y="${Y(.14)}" fill="#d1495b" font-weight="700">[B]</text>
+    <text x="${x1}" y="${y0 + 22}" text-anchor="end">時間 t</text>`;
+}
+
+/* ---------- cross-device save (Firebase plugs in through sync.bundle.js) ---------- */
+window.sepSync = {
+  setNote: t => { $('syncNote').textContent = t; },
+  setSaver: fn => { remoteSave = fn; if (fn) save(); },
+  mergeRemote: data => {
+    if (!data || typeof data !== 'object') return;
+    S = merge(S, data);
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    render();
+    Object.values(F).forEach(f => { if (f.dataset.ready) post(f, f === F.quiz ? { kind: 'init', store: { wrong: S.wrong.list.slice() } } : { kind: 'init', seen: on(S.seen) }); });
+  },
+};
+
+addEventListener('message', e => { const m = e.data; if (m && m.__sep === 1 && m.kind === 'ready') { const f = Object.values(F).find(x => x.contentWindow === e.source); if (f) f.dataset.ready = 1; } });
+/* goto by unit key handled in the notes page */
+render(); view();
+}
+</script>
+<script src="firebase-config.js"></script>
+<script type="module" src="sync.bundle.js"></script>
+</body>
+</html>
